@@ -245,3 +245,5 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .lhead p{margin:2px 0 0;color:var(--src);font-size:15.5px}
 .lesson .chev{color:var(--wine);font-size:24px;line-height:1;margin-right:-2px}
 .pages{margin:0 auto 34px}.hero h1{padding-top:6px}
+
+.askbox .hl{font-style:normal;color:var(--wine)}.askbox small.wine{color:var(--wine);font-weight:600}
