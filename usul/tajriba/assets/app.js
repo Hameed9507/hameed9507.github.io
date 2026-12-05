@@ -30,6 +30,16 @@ var LESSONS = {
 };
 var SEC_NAMES = {sharh:'الشرح', muraja:'المراجعة', ikhtibar:'الاختبار'};
 
+
+/* الكلمة الرابطة تلتصق بما بعدها، فلا يُختم بها سطر */
+var GLUE=/(^|[\s«(])([وف]?(?:في|من|على|عن|إلى|أن|إن|ما|لا|لم|لن|قد|ثم|أو|أي|مع|يا|بل|كما|التي|الذي|هو|هي))\s+/g;
+function glue(t){ return String(t).replace(GLUE,function(m,a,w){return a+w+'\u00A0'}).replace(/\s+ﷺ/g,'\u00A0ﷺ'); }
+function glueNodes(root){
+  if(!root) return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('.matn,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  var n; while((n=w.nextNode())){ var v=glue(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
+}
+
 /* حفظ التقدم في المتصفح، مع تحمّل غيابه */
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
@@ -192,13 +202,13 @@ function lesson(){
     var opts=shuffle(q.o.map(function(t,j){return {t:t,ok:j===0}}));
     var h='<div class="qn"><span>السؤال '+ar(i+1)+' من '+ar(order.length)+'</span>'+(wrongOnly?'<span>مراجعة ما أخطأت فيه</span>':'')+'</div>'+
       '<div class="bar"><i style="width:'+(i/order.length*100)+'%"></i></div>'+
-      '<p class="qt">'+q.q+'</p><div class="opts">';
-    opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+o.t+'</button>'});
+      '<p class="qt">'+glue(q.q)+'</p><div class="opts">';
+    opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+glue(o.t)+'</button>'});
     h+='</div><div id="fbk"></div>';
     box.innerHTML=h;
     var bs=[].slice.call(box.querySelectorAll('.opt'));
     bs.forEach(function(b){b.addEventListener('click',function(){pick(b,k)})});
-    if(k in answers){ var pb=bs.filter(function(b){return b.textContent===picked[k]})[0]||bs[0]; show(pb,k); }
+    if(k in answers){ var pb=bs.filter(function(b){return b.textContent.replace(/\u00A0/g,' ')===String(picked[k]).replace(/\u00A0/g,' ')})[0]||bs[0]; show(pb,k); }
   }
   function pick(b,k){
     answers[k]=b.getAttribute('data-ok')==='1'; picked[k]=b.textContent; persist(); show(b,k);
@@ -209,7 +219,7 @@ function lesson(){
     if(!ok) b.classList.add('wrong');
     box.querySelector('.bar i').style.width=((i+1)/order.length*100)+'%';
     document.getElementById('fbk').innerHTML=
-      '<div class="fbk '+(ok?'ok':'bad')+'"><b>'+(ok?'إجابة صحيحة':'الجواب الصحيح: '+q.o[0])+'</b>'+q.w+'</div>'+
+      '<div class="fbk '+(ok?'ok':'bad')+'"><b>'+(ok?'إجابة صحيحة':'الجواب الصحيح')+'</b>'+(ok?'':'<strong class="ra">'+glue(q.o[0])+'</strong>')+'<span>'+glue(q.w)+'</span></div>'+
       '<div class="qnav"><button class="btn btn-main" id="qnext">'+(i+1<order.length?'السؤال التالي':'عرض النتيجة')+'</button>'+
       '<a href="#" class="btn btn-line" data-go="'+q.a+'" data-fromquiz>اقرأ العبارة في الدرس</a></div>';
     document.getElementById('qnext').addEventListener('click',function(){
@@ -247,5 +257,5 @@ function lesson(){
   if(!resume()) start();
 }
 
-document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); });
+document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
 })();
