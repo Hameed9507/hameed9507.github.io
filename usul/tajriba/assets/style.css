@@ -175,3 +175,9 @@ body.present .src{font-size:.7em}
 .mark .tx{flex:1;line-height:1.6}
 .mark .tx small{display:block;color:var(--src);font-size:14px}
 .mark .btn{padding:10px 16px;font-size:17px}
+
+/* توازن الأسطر: لا كلمة وحيدة في آخر سطر، ولا انقطاع في اسم */
+h1,h2,h3,h4,.hero p,.ask,.lfrom,.crumb,.qq,.qt,.where,.mark .tx,.lesson .t,.seg-h,.fbk b,.result p,.note{text-wrap:balance}
+p,li,.opt,.ans p{text-wrap:pretty}
+.ln{display:inline-block}
+.hero p .ln,.hero .ask .ln{display:block}
