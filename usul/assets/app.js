@@ -1,0 +1,287 @@
+/* ثلاثة الأصول: منطق الموقع المشترك */
+(function(){
+"use strict";
+var BASE = document.documentElement.getAttribute('data-base') || './';
+var FEEDBACK_URL = 'https://forms.gle/aD7tdsUDp1bom9Nc7'; // مؤقت: نموذج «أرحنا بها»
+var FEEDBACK_PREFILL = ''; // رابط التعبئة المسبقة لنموذج الموقع، وفيه {WHERE} مكان الموضع
+var KEY = 'usul-v1';
+var AR = '٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+
+var GROUPS = [
+ {t:'المقدمات', l:[1,2]},
+ {t:'الأصل الأول: معرفة العبد ربه', l:[3,4]},
+ {t:'الأصل الثاني: معرفة الدين', l:[5,6,7,8]},
+ {t:'الأصل الثالث: معرفة النبي ﷺ', l:[9,10,11,12]}
+];
+/* p: صفحات المتن في «متون طالب العلم، المستوى الثاني» */
+var LESSONS = {
+ 1:{t:'المقدمة والمسائل الأربع', url:'d1/', p:'١٩–٢٠'},
+ 2:{t:'المسائل الثلاث والحنيفية', url:'d2/', p:'٢١–٢٣'},
+ 3:{t:'معرفة العبد ربه'},
+ 4:{t:'أنواع العبادة وأدلتها'},
+ 5:{t:'معرفة الدين ومراتبه وأركان الإسلام'},
+ 6:{t:'الإيمان وأركانه (١)'},
+ 7:{t:'الإيمان وأركانه (٢)'},
+ 8:{t:'الإحسان وحديث جبريل', url:'d8/', p:'٣٧–٤٠'},
+ 9:{t:'معرفة النبي ﷺ'},
+ 10:{t:'الهجرة ووفاة النبي ﷺ'},
+ 11:{t:'البعث والحساب'},
+ 12:{t:'دعوة الرسل والطاغوت والخاتمة'}
+};
+var SEC_NAMES = {sharh:'الشرح', muraja:'المراجعة', ikhtibar:'الاختبار'};
+
+
+/* الكلمة الرابطة تلتصق بما بعدها، فلا يُختم بها سطر */
+var GLUE=/(^|[\s«(])([وف]?(?:في|من|على|عن|إلى|أن|إن|ما|لا|لم|لن|قد|ثم|أو|أي|أم|إلا|إذا|لو|مع|يا|بل|كما|التي|الذي|هو|هي))\s+/g;
+function glue(t){ return String(t).replace(GLUE,function(m,a,w){return a+w+'\u00A0'}).replace(/\s+ﷺ/g,'\u00A0ﷺ'); }
+function glueNodes(root){
+  if(!root) return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('.q,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  var n; while((n=w.nextNode())){ var v=glue(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
+}
+
+/* حفظ التقدم في المتصفح، مع تحمّل غيابه */
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var S = load(); S.l = S.l || {};
+
+function toast(msg){
+  var t=document.querySelector('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on')},2600);
+}
+function copy(text,msg){
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast(text)})}else{toast(text)}
+}
+
+/* فهرس الدروس */
+function renderIndex(el, here){
+  var h='';
+  GROUPS.forEach(function(g){
+    h+='<section class="group"><h2>'+g.t+'</h2><ul class="lessons">';
+    g.l.forEach(function(n){
+      var L=LESSONS[n], st=S.l[n]||{}, cls='lesson', s='يُضاف قريبًا';
+      if(L.url){ s = st.done ? ('أتممته، '+ar(st.score)+' من ١٠') : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
+      else cls+=' soon';
+      if(here===n) cls+=' here';
+      var inner='<span class="n">'+ar(n)+'</span><span class="t">'+L.t+'</span><span class="s">'+s+'</span>'+(L.url?'<span class="chev" aria-hidden="true">‹</span>':'');
+      h+= L.url ? '<li><a class="'+cls+'" href="'+BASE+L.url+'">'+inner+'</a></li>' : '<li><div class="'+cls+'" aria-disabled="true">'+inner+'</div></li>';
+    });
+    h+='</ul></section>';
+  });
+  h+='<section class="group"><h2>بعد الدروس</h2><ul class="lessons"><li><div class="lesson soon"><span class="n">✓</span><span class="t">الاختبار الشامل</span><span class="s">يُضاف قريبًا</span></div></li></ul></section>';
+  el.innerHTML=h;
+}
+
+/* الرئيسية */
+function home(){
+  var idx=document.getElementById('index'); if(idx) renderIndex(idx);
+  var cta=document.getElementById('cta'); if(!cta) return;
+  var last=S.last, first=null;
+  for(var n=1;n<=12;n++){ if(LESSONS[n].url){first=n;break} }
+  if(last && LESSONS[last.n] && LESSONS[last.n].url){
+    var L=LESSONS[last.n], short=L.t.replace(/ وحديث جبريل$/,'');
+    var qa=S.l[last.n]&&S.l[last.n].qa, done=S.l[last.n]&&S.l[last.n].done;
+    var small = (last.sec==='ikhtibar'&&qa&&qa.order) ? 'توقفت عند السؤال '+ar(Math.min(qa.i+1,qa.order.length))+' من '+ar(qa.order.length)+' في اختبار'
+              : last.sec==='ikhtibar' ? 'توقفت عند اختبار' : last.sec==='muraja' ? 'توقفت عند مراجعة' : 'توقفت عند شرح';
+    if(done && !(qa&&qa.order)) small='أتممت';
+    var book='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.6 4 5v13c3.5-.4 6 0 8 1.5 2-1.5 4.5-1.9 8-1.5V5c-3.5-.4-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>';
+    cta.innerHTML='<div class="mark"><span class="rib" aria-hidden="true">'+book+'</span><span class="tx"><small class="lead">'+small+'</small><strong>درس '+short+'</strong><small>الدرس '+ar(last.n)+' من ١٢</small><small>تقدّمك محفوظ على هذا الجهاز</small></span>'+
+      '<a class="btn btn-main" href="'+BASE+L.url+(last.sec?'#'+last.sec:'')+'">تابع من هنا</a></div>';
+  }else{
+    var lbl = first===1 ? 'ابدأ الدرس الأول' : 'ابدأ الدرس التجريبي';
+    cta.innerHTML='<a class="btn btn-main" href="'+BASE+LESSONS[first].url+'">'+lbl+'</a>'+
+      '<span class="where">الدرس '+ar(first)+': '+LESSONS[first].t+'</span>';
+  }
+}
+
+/* الدرس */
+function lesson(){
+  var body=document.body, N=+body.getAttribute('data-lesson'); if(!N) return;
+  var side=document.getElementById('side-index'); if(side) renderIndex(side,N);
+  var st=S.l[N]=S.l[N]||{};
+  function remember(sec){ st.sec=sec; S.last={n:N,sec:sec}; save(S); }
+  remember(st.sec||'sharh');
+
+  /* شريط الأقسام وتتبع موضع القراءة */
+  var links=[].slice.call(document.querySelectorAll('.steps a'));
+  var secs=['sharh','muraja','ikhtibar'].map(function(id){return document.getElementById(id)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){
+        links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});
+        remember(e.target.id);
+      }});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){s&&io.observe(s)});
+  }
+
+  /* قراءة المتن متصلًا */
+  var wb=document.getElementById('whole-btn');
+  if(wb) wb.addEventListener('click',function(){
+    var on=body.classList.toggle('whole-on'); wb.setAttribute('aria-pressed',on);
+    wb.textContent = on ? 'عرض الشرح مع المتن' : 'قراءة المتن متصلًا';
+  });
+
+  /* عرض للطلاب */
+  var pb=document.getElementById('present-btn');
+  if(pb) pb.addEventListener('click',function(){
+    var on=body.classList.toggle('present'); pb.setAttribute('aria-pressed',on);
+    pb.textContent = on ? 'إنهاء العرض' : 'عرض للطلاب';
+    showCard(0);
+  });
+
+  /* مشاركة الدرس */
+  var sb=document.getElementById('share-btn');
+  if(sb) sb.addEventListener('click',function(){
+    var q=body.getAttribute('data-share'), url=location.href.split('#')[0];
+    if(navigator.share){ navigator.share({title:document.title,text:q,url:url}).catch(function(){}); }
+    else copy(q+'\n'+url,'نُسخ السؤال والرابط');
+  });
+
+  /* ملاحظة على فقرة */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.fb'); if(!b) return;
+    var where='ثلاثة الأصول · الدرس '+ar(N)+' · '+b.getAttribute('data-where');
+    if(FEEDBACK_PREFILL){ window.open(FEEDBACK_PREFILL.replace('{WHERE}',encodeURIComponent(where)),'_blank','noopener'); return; }
+    copy(where,'نُسخ موضع الفقرة، الصقه في ملاحظتك');
+    setTimeout(function(){window.open(FEEDBACK_URL,'_blank','noopener')},500);
+  });
+
+  /* بطاقات تذكّر */
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(c){
+    c.querySelector('.show').addEventListener('click',function(){c.classList.add('open')});
+  });
+  var ci=0;
+  function showCard(i){ if(!cards.length) return; ci=(i+cards.length)%cards.length;
+    cards.forEach(function(c,k){c.classList.toggle('cur',k===ci); if(k===ci) c.classList.remove('open')}); }
+  var pp=document.getElementById('pprev'), pn=document.getElementById('pnext');
+  if(pp) pp.addEventListener('click',function(){showCard(ci-1)});
+  if(pn) pn.addEventListener('click',function(){showCard(ci+1)});
+
+  /* الانتقال إلى موضع في الدرس مع إبراز قصير */
+  var backq=document.getElementById('backq');
+  function goTo(id, fromQuiz){
+    var el=document.getElementById(id); if(!el) return;
+    if(body.classList.contains('whole-on')) wb.click();
+    var det=el.closest('details'); if(det) det.open=true;
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+14;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-off;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    setTimeout(function(){el.classList.remove('flash')},1900);
+    if(fromQuiz){ backq.classList.add('on'); }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-go]'); if(!a) return; e.preventDefault();
+    goTo(a.getAttribute('data-go'), a.hasAttribute('data-fromquiz'));
+  });
+  if(backq) backq.addEventListener('click',function(){
+    backq.classList.remove('on');
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
+    window.scrollTo({top:box.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+  });
+
+  /* الاختبار */
+  var Q=window.QUIZ||[], box=document.getElementById('quiz'); if(!box||!Q.length) return;
+  var order, i, answers, picked, wrongOnly=false;
+  function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+  function persist(){ st.qa={order:order,i:i,answers:answers,picked:picked,wrongOnly:wrongOnly}; save(S); }
+  function start(only){
+    order = only ? only : Q.map(function(_,k){return k});
+    wrongOnly=!!only; i=0; answers={}; picked={};
+    persist(); draw();
+  }
+  function resume(){
+    var q=st.qa; if(!q||!q.order||q.i>=q.order.length) return false;
+    order=q.order; i=q.i; answers=q.answers||{}; picked=q.picked||{}; wrongOnly=!!q.wrongOnly;
+    draw(); return true;
+  }
+  function draw(){
+    if(i>=order.length) return finish();
+    var k=order[i], q=Q[k];
+    var opts=shuffle(q.o.map(function(t,j){return {t:t,ok:j===0}}));
+    var h='<div class="qn"><span>السؤال '+ar(i+1)+' من '+ar(order.length)+'</span>'+(wrongOnly?'<span>مراجعة ما أخطأت فيه</span>':'')+'</div>'+
+      '<div class="bar"><i style="width:'+(i/order.length*100)+'%"></i></div>'+
+      '<p class="qt">'+glue(q.q)+'</p><div class="opts">';
+    opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+glue(o.t)+'</button>'});
+    h+='</div><div id="fbk"></div>';
+    box.innerHTML=h;
+    var bs=[].slice.call(box.querySelectorAll('.opt'));
+    bs.forEach(function(b){b.addEventListener('click',function(){pick(b,k)})});
+    if(k in answers){ var pb=bs.filter(function(b){return b.textContent.replace(/\u00A0/g,' ')===String(picked[k]).replace(/\u00A0/g,' ')})[0]||bs[0]; show(pb,k); }
+  }
+  function pick(b,k){
+    answers[k]=b.getAttribute('data-ok')==='1'; picked[k]=b.textContent; persist(); show(b,k);
+  }
+  function show(b,k){
+    var q=Q[k], ok=answers[k];
+    [].forEach.call(box.querySelectorAll('.opt'),function(x){x.disabled=true; if(x.getAttribute('data-ok')==='1') x.classList.add('right')});
+    if(!ok) b.classList.add('wrong');
+    box.querySelector('.bar i').style.width=((i+1)/order.length*100)+'%';
+    document.getElementById('fbk').innerHTML=
+      '<div class="fbk '+(ok?'ok':'bad')+'"><b>'+(ok?'إجابة صحيحة':'الجواب الصحيح')+'</b>'+(ok?'':'<strong class="ra">'+glue(q.o[0])+'</strong>')+'<span>'+glue(q.w)+'</span></div>'+
+      '<div class="qnav"><button class="btn btn-main" id="qnext">'+(i+1<order.length?'السؤال التالي':'عرض النتيجة')+'</button>'+
+      '<a href="#" class="btn btn-line" data-go="'+q.a+'" data-fromquiz>اقرأ العبارة في الدرس</a></div>';
+    document.getElementById('qnext').addEventListener('click',function(){
+      i++; persist(); draw();
+      var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
+      window.scrollTo({top:box.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+    });
+    var bq=document.getElementById('backq'); if(bq) bq.textContent='عُد إلى السؤال '+ar(i+1);
+  }
+  function finish(){
+    var wrong=order.filter(function(k){return !answers[k]});
+    if(!wrongOnly){
+      var score=order.length-wrong.length;
+      st.done=true; st.score=Math.max(score, st.score||0); st.wrong=wrong; save(S);
+    }
+    var total=Q.length, sc=wrongOnly ? (total-wrong.length) : (order.length-wrong.length);
+    var h='<div class="result">';
+    if(!wrongOnly){
+      h+='<div class="big">'+(wrong.length? 'أتممت الدرس' : 'ما شاء الله، أحسنت')+'</div>'+
+        '<p>أجبت عن '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';
+    }else{
+      h+='<div class="big">'+(wrong.length?'بقي ما تحتاج إلى مراجعته':'أحسنت، صوّبت ما أخطأت فيه')+'</div>';
+    }
+    h+='<p class="saved">تقدّمك محفوظ على هذا الجهاز</p><div class="row">';
+    if(wrong.length) h+='<button class="btn btn-main" id="rw">راجع ما أخطأت فيه ('+ar(wrong.length)+')</button>';
+    var next=body.getAttribute('data-next');
+    h+= next ? '<a class="btn btn-line" href="'+next+'">انتقل إلى الدرس التالي</a>' : '<span class="btn btn-quiet" aria-disabled="true">الدرس التالي قريبًا</span>';
+    h+='<button class="btn btn-quiet" id="again">أعد الاختبار كاملًا</button></div></div>';
+    box.innerHTML=h;
+    var rw=document.getElementById('rw'); if(rw) rw.addEventListener('click',function(){start(wrong)});
+    document.getElementById('again').addEventListener('click',function(){start()});
+    st.qa=null; save(S);
+    renderIndex(side,N);
+  }
+  if(!resume()) start();
+}
+
+
+/* الاستماع إلى المتن: مشغّل واحد، ويتوقف عند نهاية المقطع */
+function audio(){
+  var boxes=[].slice.call(document.querySelectorAll('.aud')); if(!boxes.length) return;
+  var A=new Audio(); A.preload='none'; var cur=null, list=[], li=0;
+  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused); b.classList.toggle('on',on); b.querySelector('.aud-b').textContent=on?'❚❚':'▶'; b.querySelector('.aud-b').setAttribute('aria-label',on?'إيقاف':'تشغيل'); }); }
+  function prog(){ if(!cur) return; var bar=cur.querySelector('.aud-p i'); var d=A.duration||0, part=d?A.currentTime/d:0; var n=list.length||1; bar.style.width=((li+part)/n*100)+'%'; }
+  function load(b){ cur=b; list=(b.getAttribute('data-list')||b.getAttribute('data-src')).split('|'); li=0; A.src=list[0]; }
+  boxes.forEach(function(b){
+    b.querySelector('.aud-b').addEventListener('click',function(){
+      if(cur!==b){ if(cur){A.pause(); cur.querySelector('.aud-p i').style.width='0'} load(b); A.play(); }
+      else if(A.paused) A.play(); else A.pause();
+    });
+    b.querySelector('.aud-r').addEventListener('click',function(){
+      if(cur!==b){ if(cur){A.pause(); cur.querySelector('.aud-p i').style.width='0'} load(b); }
+      else { li=0; if(A.src.indexOf(list[0].replace('../',''))<0) A.src=list[0]; }
+      A.currentTime=0; A.play();
+    });
+  });
+  A.addEventListener('play',ui); A.addEventListener('pause',ui); A.addEventListener('timeupdate',prog);
+  A.addEventListener('ended',function(){ if(li+1<list.length){ li++; A.src=list[li]; A.play(); } else { ui(); prog(); } });
+}
+
+document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); audio(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
+})();
