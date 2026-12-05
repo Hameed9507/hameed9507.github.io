@@ -248,3 +248,4 @@ p,li,.opt,.ans p{text-wrap:pretty}
 
 .askbox .hl{font-style:normal;color:var(--wine)}.askbox small.wine{color:var(--wine);font-weight:600}
 .aud-t small a{color:var(--src);text-underline-offset:3px}
+.foot .srcs{font-size:14px;line-height:1.9;margin:0 0 10px}
