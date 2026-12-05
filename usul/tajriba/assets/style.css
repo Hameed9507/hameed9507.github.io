@@ -247,3 +247,4 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .pages{margin:0 auto 34px}.hero h1{padding-top:6px}
 
 .askbox .hl{font-style:normal;color:var(--wine)}.askbox small.wine{color:var(--wine);font-weight:600}
+.aud-t small a{color:var(--src);text-underline-offset:3px}
