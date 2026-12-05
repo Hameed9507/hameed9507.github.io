@@ -208,3 +208,39 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .ev .q.blk{display:block;text-align:center;text-wrap:balance;margin:2px 0 10px}
 .ev .q.blk .ref{display:inline-block}
 .ev .q.blk .ref{display:block;font-size:.55em;margin-top:2px}
+
+/* مشغّل الاستماع إلى المتن */
+.aud{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;overflow:hidden}
+.aud-b{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:17px;display:grid;place-items:center;padding:0 3px 0 0}
+.aud.on .aud-b{padding:0}
+.aud-t{flex:1;display:flex;flex-direction:column;line-height:1.5}
+.aud-t b{font-size:16px}
+.aud-t small{font-size:13.5px;color:var(--src)}
+.aud-r{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--wine);font-size:19px}
+.aud-p{position:absolute;bottom:0;right:0;left:0;height:3px;background:transparent}
+.aud-p i{display:block;height:100%;width:0;background:var(--wine);margin-right:0;margin-left:auto;transition:width .25s linear}
+.aud.on{border-color:var(--wine)}
+.matn .dl{display:block;margin-top:4px}
+
+/* الواجهة: قوس خفيف، إطار السؤال، علامة الكتاب، عنوان الدروس */
+.hero::before{content:"";position:absolute;z-index:-1;top:clamp(10px,3vw,24px);left:50%;transform:translateX(-50%);width:min(92%,560px);height:min(560px,120vw);border-radius:999px 999px 28px 28px;background:linear-gradient(#F3EADA,rgba(243,234,218,0))}
+.hero{isolation:isolate}
+.askbox{position:relative;max-width:520px;margin:24px auto 0;padding:18px 22px 14px;border:1px solid #E2D3BA;border-radius:22px;background:linear-gradient(#FFFBF3,#F8F0E2);box-shadow:0 6px 22px rgba(80,50,20,.06)}
+.askbox::before,.askbox::after{content:"";position:absolute;top:50%;width:14px;height:44px;margin-top:-22px;border:1px solid #E2D3BA;border-radius:14px;background:var(--paper)}
+.askbox::before{right:-8px}.askbox::after{left:-8px}
+.askbox .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:-4px 0 2px}
+.askbox .orn i{width:70px;height:1.5px;background:var(--wine);opacity:.7}
+.askbox .orn b{font:700 34px/1 Amiri,serif;color:var(--wine)}
+.askbox .ask{margin:0;font-size:clamp(24px,6.6vw,30px)}
+.askbox small{display:block;font-size:14.5px;color:var(--src);margin-top:4px}
+.mark{padding:16px 16px 16px 14px;box-shadow:0 6px 22px rgba(80,50,20,.07)}
+.mark .rib{width:44px;height:60px;display:grid;place-items:start center;padding-top:9px}
+.mark .tx .lead{font-size:15px;color:var(--ink2)}
+.mark .tx strong{font:700 clamp(22px,6vw,27px)/1.4 Amiri,serif;color:var(--ink)}
+.mark .tx small:not(.lead){font-size:13px;color:var(--src)}
+.lhead{margin:34px 0 0}
+.lhead h2{display:flex;align-items:center;gap:10px;font:700 26px/1.4 Amiri,serif;color:var(--ink);margin:0}
+.lhead h2 svg{color:var(--wine);flex:none}
+.lhead h2::after{content:"";flex:1;height:1px;background:var(--line);margin-right:8px}
+.lhead p{margin:2px 0 0;color:var(--src);font-size:15.5px}
+.lesson .chev{color:var(--wine);font-size:24px;line-height:1;margin-right:-2px}
