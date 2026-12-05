@@ -2,7 +2,8 @@
 (function(){
 "use strict";
 var BASE = document.documentElement.getAttribute('data-base') || './';
-var FEEDBACK_URL = 'https://forms.gle/aD7tdsUDp1bom9Nc7'; // يُستبدل بنموذج الموقع حين يُنشأ
+var FEEDBACK_URL = 'https://forms.gle/aD7tdsUDp1bom9Nc7'; // مؤقت: نموذج «أرحنا بها»
+var FEEDBACK_PREFILL = ''; // رابط التعبئة المسبقة لنموذج الموقع، وفيه {WHERE} مكان الموضع
 var KEY = 'usul-tajriba-v1';
 var AR = '٠١٢٣٤٥٦٧٨٩';
 function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
@@ -69,7 +70,8 @@ function home(){
   for(var n=1;n<=12;n++){ if(LESSONS[n].url){first=n;break} }
   if(last && LESSONS[last.n] && LESSONS[last.n].url){
     var L=LESSONS[last.n], short=L.t.replace(/ وحديث جبريل$/,'');
-    var where = last.sec==='ikhtibar' ? 'اختبار درس '+short : last.sec==='muraja' ? 'مراجعة درس '+short : 'شرح درس '+short;
+    var qa=S.l[last.n]&&S.l[last.n].qa;
+    var where = (last.sec==='ikhtibar'&&qa&&qa.order) ? 'السؤال '+ar(Math.min(qa.i+1,qa.order.length))+' من '+ar(qa.order.length)+' في اختبار درس '+short : last.sec==='ikhtibar' ? 'اختبار درس '+short : last.sec==='muraja' ? 'مراجعة درس '+short : 'شرح درس '+short;
     if(S.l[last.n] && S.l[last.n].done) where='أتممت درس '+short;
     cta.innerHTML='<div class="mark"><span class="rib" aria-hidden="true"></span><span class="tx">توقفت عند '+where+'<small>الدرس '+ar(last.n)+' من ١٢، وتقدّمك محفوظ على هذا الجهاز</small></span>'+
       '<a class="btn btn-main" href="'+BASE+L.url+(last.sec?'#'+last.sec:'')+'">تابع من هنا</a></div>';
@@ -128,6 +130,7 @@ function lesson(){
   document.addEventListener('click',function(e){
     var b=e.target.closest('.fb'); if(!b) return;
     var where='ثلاثة الأصول · الدرس '+ar(N)+' · '+b.getAttribute('data-where');
+    if(FEEDBACK_PREFILL){ window.open(FEEDBACK_PREFILL.replace('{WHERE}',encodeURIComponent(where)),'_blank','noopener'); return; }
     copy(where,'نُسخ موضع الفقرة، الصقه في ملاحظتك');
     setTimeout(function(){window.open(FEEDBACK_URL,'_blank','noopener')},500);
   });
@@ -150,8 +153,12 @@ function lesson(){
     var el=document.getElementById(id); if(!el) return;
     if(body.classList.contains('whole-on')) wb.click();
     var det=el.closest('details'); if(det) det.open=true;
-    el.scrollIntoView({behavior:'smooth',block:'center'});
-    el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash')},1800);
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+14;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-off;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    setTimeout(function(){el.classList.remove('flash')},1900);
     if(fromQuiz){ backq.classList.add('on'); }
   }
   document.addEventListener('click',function(e){
@@ -160,17 +167,24 @@ function lesson(){
   });
   if(backq) backq.addEventListener('click',function(){
     backq.classList.remove('on');
-    document.getElementById('ikhtibar').scrollIntoView({behavior:'smooth',block:'start'});
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
+    window.scrollTo({top:box.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
   });
 
   /* الاختبار */
   var Q=window.QUIZ||[], box=document.getElementById('quiz'); if(!box||!Q.length) return;
-  var order, i, answers, wrongOnly=false;
+  var order, i, answers, picked, wrongOnly=false;
   function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+  function persist(){ st.qa={order:order,i:i,answers:answers,picked:picked,wrongOnly:wrongOnly}; save(S); }
   function start(only){
     order = only ? only : Q.map(function(_,k){return k});
-    wrongOnly=!!only; i=0; answers={};
-    st.qa=null; save(S); draw();
+    wrongOnly=!!only; i=0; answers={}; picked={};
+    persist(); draw();
+  }
+  function resume(){
+    var q=st.qa; if(!q||!q.order||q.i>=q.order.length) return false;
+    order=q.order; i=q.i; answers=q.answers||{}; picked=q.picked||{}; wrongOnly=!!q.wrongOnly;
+    draw(); return true;
   }
   function draw(){
     if(i>=order.length) return finish();
@@ -179,14 +193,18 @@ function lesson(){
     var h='<div class="qn"><span>السؤال '+ar(i+1)+' من '+ar(order.length)+'</span>'+(wrongOnly?'<span>مراجعة ما أخطأت فيه</span>':'')+'</div>'+
       '<div class="bar"><i style="width:'+(i/order.length*100)+'%"></i></div>'+
       '<p class="qt">'+q.q+'</p><div class="opts">';
-    opts.forEach(function(o,j){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+o.t+'</button>'});
+    opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+o.t+'</button>'});
     h+='</div><div id="fbk"></div>';
     box.innerHTML=h;
-    [].forEach.call(box.querySelectorAll('.opt'),function(b){b.addEventListener('click',function(){pick(b,k)})});
+    var bs=[].slice.call(box.querySelectorAll('.opt'));
+    bs.forEach(function(b){b.addEventListener('click',function(){pick(b,k)})});
+    if(k in answers){ var pb=bs.filter(function(b){return b.textContent===picked[k]})[0]||bs[0]; show(pb,k); }
   }
   function pick(b,k){
-    var q=Q[k], ok=b.getAttribute('data-ok')==='1';
-    answers[k]=ok;
+    answers[k]=b.getAttribute('data-ok')==='1'; picked[k]=b.textContent; persist(); show(b,k);
+  }
+  function show(b,k){
+    var q=Q[k], ok=answers[k];
     [].forEach.call(box.querySelectorAll('.opt'),function(x){x.disabled=true; if(x.getAttribute('data-ok')==='1') x.classList.add('right')});
     if(!ok) b.classList.add('wrong');
     box.querySelector('.bar i').style.width=((i+1)/order.length*100)+'%';
@@ -194,7 +212,11 @@ function lesson(){
       '<div class="fbk '+(ok?'ok':'bad')+'"><b>'+(ok?'إجابة صحيحة':'الجواب الصحيح: '+q.o[0])+'</b>'+q.w+'</div>'+
       '<div class="qnav"><button class="btn btn-main" id="qnext">'+(i+1<order.length?'السؤال التالي':'عرض النتيجة')+'</button>'+
       '<a href="#" class="btn btn-line" data-go="'+q.a+'" data-fromquiz>اقرأ العبارة في الدرس</a></div>';
-    document.getElementById('qnext').addEventListener('click',function(){i++;draw();box.scrollIntoView({behavior:'smooth',block:'start'})});
+    document.getElementById('qnext').addEventListener('click',function(){
+      i++; persist(); draw();
+      var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
+      window.scrollTo({top:box.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+    });
     var bq=document.getElementById('backq'); if(bq) bq.textContent='عُد إلى السؤال '+ar(i+1);
   }
   function finish(){
@@ -219,9 +241,10 @@ function lesson(){
     box.innerHTML=h;
     var rw=document.getElementById('rw'); if(rw) rw.addEventListener('click',function(){start(wrong)});
     document.getElementById('again').addEventListener('click',function(){start()});
+    st.qa=null; save(S);
     renderIndex(side,N);
   }
-  start();
+  if(!resume()) start();
 }
 
 document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); });
