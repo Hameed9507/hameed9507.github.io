@@ -32,11 +32,11 @@ var SEC_NAMES = {sharh:'الشرح', muraja:'المراجعة', ikhtibar:'الا
 
 
 /* الكلمة الرابطة تلتصق بما بعدها، فلا يُختم بها سطر */
-var GLUE=/(^|[\s«(])([وف]?(?:في|من|على|عن|إلى|أن|إن|ما|لا|لم|لن|قد|ثم|أو|أي|مع|يا|بل|كما|التي|الذي|هو|هي))\s+/g;
+var GLUE=/(^|[\s«(])([وف]?(?:في|من|على|عن|إلى|أن|إن|ما|لا|لم|لن|قد|ثم|أو|أي|أم|إلا|إذا|لو|مع|يا|بل|كما|التي|الذي|هو|هي))\s+/g;
 function glue(t){ return String(t).replace(GLUE,function(m,a,w){return a+w+'\u00A0'}).replace(/\s+ﷺ/g,'\u00A0ﷺ'); }
 function glueNodes(root){
   if(!root) return;
-  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('.matn,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('.q,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
   var n; while((n=w.nextNode())){ var v=glue(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
 }
 

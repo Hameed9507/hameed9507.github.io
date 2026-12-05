@@ -192,3 +192,19 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .qq,.card .ans p,.qt,.opt,.fbk{text-wrap:balance}
 
 .fbk b{color:var(--src);font-size:.85em}.fbk .ra{display:block;text-wrap:balance;margin:2px 0 4px}.fbk span{display:block;text-wrap:balance}
+
+/* الشرح: القائل في سطر، ثم كلامه، ثم المصدر */
+.pt p,.more .in p{margin:0 0 10px;text-wrap:pretty}
+.who{display:block;font-size:.82em;color:var(--wine);font-weight:700;line-height:1.7;margin-bottom:2px}
+.quote{font-size:1.06em;line-height:2}
+.src{margin-top:4px}
+.pt h4{margin-bottom:4px;text-wrap:balance}
+.main p,.main li{hyphens:none;overflow-wrap:normal}
+
+/* أدلة القرآن: التمهيد في سطر، والآية في الوسط بأسطر متوازنة */
+.matn{text-wrap:pretty}
+.ev .lab{display:block;margin-top:6px}
+.ev .lab:first-child{margin-top:0}
+.ev .q.blk{display:block;text-align:center;text-wrap:balance;margin:2px 0 10px}
+.ev .q.blk .ref{display:inline-block}
+.ev .q.blk .ref{display:block;font-size:.55em;margin-top:2px}
