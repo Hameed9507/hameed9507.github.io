@@ -249,3 +249,35 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .askbox .hl{font-style:normal;color:var(--wine)}.askbox small.wine{color:var(--wine);font-weight:600}
 .aud-t small a{color:var(--src);text-underline-offset:3px}
 .foot .srcs{font-size:14px;line-height:1.9;margin:0 0 10px}
+
+/* كتابا الدروس */
+.kgrid{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0 0}
+.kcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 18px;display:flex;flex-direction:column}
+.ktag{align-self:flex-start;font-size:14.5px;line-height:1.7;color:var(--wine);background:var(--wine-soft);border-radius:99px;padding:1px 14px;margin-bottom:8px}
+.kcard h3{font:700 clamp(25px,6.6vw,28px)/1.45 Amiri,serif;color:var(--ink);margin:0;text-wrap:balance}
+.kby{margin:4px 0 0;font-size:18px;line-height:1.75;color:var(--ink2);text-wrap:balance}
+.ksrc{margin:4px 0 0;font-size:16px;line-height:1.8;color:var(--src);text-wrap:balance}
+.kbtns{display:flex;gap:10px;margin:16px 0 0}
+.kbtns .btn,.kcard .kfull{min-height:48px;padding:8px 18px;font-size:18px}
+.kbtns .btn{flex:1}
+.kcard .kfull{margin-top:16px;width:100%}
+.btn:focus-visible,.klink:focus-visible,.src-link:focus-visible{outline:3px solid var(--wine2);outline-offset:3px}
+.klink{display:inline-block;margin:12px auto 0;font-size:16px;text-align:center}
+.kmatn .klink{margin-top:auto;padding-top:12px}
+/* شريط العلامة في زاوية بطاقة المتن */
+.kbm{position:absolute;top:-1px;left:22px;width:26px;height:46px;background:var(--wine);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+/* بطاقة الشرح: النص يمينًا والغلاف يسارًا */
+.krow{display:flex;gap:16px;align-items:center}
+.ktext{flex:1;display:flex;flex-direction:column}
+.kcover{flex:0 0 auto;width:clamp(84px,23vw,128px);margin:0;position:relative;border-radius:3px 6px 6px 3px;box-shadow:0 2px 3px rgba(31,26,20,.18),0 10px 22px rgba(31,26,20,.22)}
+.kcover img{display:block;width:100%;height:auto;border-radius:inherit}
+/* حافة الكعب في الجهة اليمنى لتوحي بكتاب حقيقي */
+.kcover::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(270deg,rgba(0,0,0,.38) 0,rgba(255,255,255,.14) 3%,rgba(0,0,0,.12) 6%,transparent 11%)}
+.knote{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:16px;line-height:1.8;color:var(--src);text-align:center}
+.ksharh .knote{margin-top:auto}
+.ksharh .krow{margin-bottom:16px}
+.ksharh .kby{font-size:clamp(15.5px,4.2vw,18px)}
+@media (max-width:350px){.kcover{width:72px}.ksharh .kby{font-size:14.5px}.krow{gap:12px}}
+.src-link{white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.kbtns .btn,.kcard .kfull{transition:background .12s ease,transform .15s ease}}
