@@ -258,14 +258,11 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .kby{margin:4px 0 0;font-size:18px;line-height:1.75;color:var(--ink2);text-wrap:balance}
 .ksrc{margin:4px 0 0;font-size:16px;line-height:1.8;color:var(--src);text-wrap:balance}
 .kbtns{display:flex;gap:10px;margin:16px 0 0}
+.krow .kbtns .btn{padding:8px 10px}
 .kbtns .btn,.kcard .kfull{min-height:48px;padding:8px 18px;font-size:18px}
 .kbtns .btn{flex:1}
 .kcard .kfull{margin-top:16px;width:100%}
 .btn:focus-visible,.klink:focus-visible,.src-link:focus-visible{outline:3px solid var(--wine2);outline-offset:3px}
-.klink{display:inline-block;margin:12px auto 0;font-size:16px;text-align:center}
-.kmatn .klink{margin-top:auto;padding-top:12px}
-/* شريط العلامة في زاوية بطاقة المتن */
-.kbm{position:absolute;top:-1px;left:22px;width:26px;height:46px;background:var(--wine);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
 /* بطاقة الشرح: النص يمينًا والغلاف يسارًا */
 .krow{display:flex;gap:16px;align-items:center}
 .ktext{flex:1;display:flex;flex-direction:column}
@@ -275,9 +272,12 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .kcover::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(270deg,rgba(0,0,0,.38) 0,rgba(255,255,255,.14) 3%,rgba(0,0,0,.12) 6%,transparent 11%)}
 .knote{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:16px;line-height:1.8;color:var(--src);text-align:center}
-.ksharh .knote{margin-top:auto}
-.ksharh .krow{margin-bottom:16px}
-.ksharh .kby{font-size:clamp(15.5px,4.2vw,18px)}
-@media (max-width:350px){.kcover{width:72px}.ksharh .kby{font-size:14.5px}.krow{gap:12px}}
+.kcard .knote{margin-top:auto}
+.kcard .krow{margin-bottom:16px}
+.ksharh .kby,.kmatn .kby{font-size:clamp(15.5px,4.2vw,18px)}
+@media (max-width:350px){.kcover{width:72px}.kcard .kby{font-size:14.5px}.krow{gap:12px}}
 .src-link{white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){.kbtns .btn,.kcard .kfull{transition:background .12s ease,transform .15s ease}}
+
+.kcover.kwhite{box-shadow:0 0 0 1px var(--line),0 2px 3px rgba(31,26,20,.12),0 10px 22px rgba(31,26,20,.16)}
+.kcover.kwhite::after{background:linear-gradient(270deg,rgba(0,0,0,.16) 0,rgba(255,255,255,.3) 3%,rgba(0,0,0,.05) 6%,transparent 11%)}
