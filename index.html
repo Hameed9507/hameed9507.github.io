@@ -50,10 +50,10 @@ a.site:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .top{display:flex;align-items:center;gap:10px}
 .ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--card))}
 .ico svg{width:44px;height:44px;display:block}
-.site h2{font:700 32px/1.25 Amiri,serif;margin:0}
+.site h2{font:700 32px/1.25 Amiri,serif;margin:0;white-space:nowrap;flex:none;font-size:clamp(25px,7.4vw,32px)}.site.soon h2{white-space:normal;flex:initial}
 .lines{display:flex;flex-direction:column;gap:2px}
 .l1{font-weight:700;font-size:clamp(16px,4.6vw,18px);line-height:1.5;white-space:nowrap}
-.l2{font-weight:500;font-size:clamp(13.5px,3.85vw,15px);white-space:nowrap;line-height:1.5;color:var(--soft)}
+.l2{font-weight:500;font-size:clamp(13.5px,3.85vw,15px);white-space:normal;text-wrap:balance;line-height:1.5;color:var(--soft)}
 .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:15px;line-height:1;color:#fff;background:var(--c);border-radius:999px;padding:10px 16px 9px;min-height:40px}
 .go svg{width:16px;height:16px}
 .site.soon{background:transparent;border:2px dashed var(--line);box-shadow:none}
@@ -118,11 +118,19 @@ footer{text-align:center;padding:36px 16px 44px}
    icon من الأيقونات في ICONS بالأسفل، وimg اختيارية */
 const SITES = [
  {title:"أرِحنا بها", lines:["سلسلة في أحكام الصلاة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/", color:"#E0663A", icon:"mihrab", img:"https://hameed9507.github.io/arihna/ep1.jpg"},
+ {title:"مفتاح الصلاة", lines:["أحكام الطهارة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/tahara/", color:"#0063E6", icon:"drop", img:"https://hameed9507.github.io/arihna/tahara/ep1.jpg"},
  {title:"ثلاثة الأصول", lines:["دروس في متن ثلاثة الأصول","من شرح الشيخ ابن عثيمين رحمه الله مع اختبار لكل درس"], url:"https://hameed9507.github.io/usul/", color:"#6E1F2B", icon:"book"},
 ];
 
 /* أيقونات مرسومة بإضاءة دافئة */
 const ICONS = {
+ /* قطرة ماء صافية */
+ drop:`<defs>
+  <linearGradient id="dG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC8FF"/><stop offset="1" stop-color="#0063E6"/></linearGradient>
+  <radialGradient id="dF" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9BD3FF" stop-opacity=".9"/><stop offset="1" stop-color="#9BD3FF" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="24" cy="44" rx="15" ry="3" fill="url(#dF)"/>
+  <path d="M24 4C24 4 10 20 10 29a14 14 0 0 0 28 0C38 20 24 4 24 4z" fill="url(#dG)"/>
+  <path d="M17 30a8 8 0 0 0 6 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>`,
  /* محراب يخرج منه ضوء */
  mihrab:`<defs>
   <linearGradient id="mS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A8"/><stop offset="1" stop-color="#D39A5B"/></linearGradient>
