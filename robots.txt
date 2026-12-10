@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /arihna/src/
+
+Sitemap: https://hameed9507.github.io/sitemap.xml
