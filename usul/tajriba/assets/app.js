@@ -127,7 +127,7 @@ function lesson(){
   var wb0=document.getElementById('whole-btn'), pb0=document.getElementById('present-btn'), sb0=document.getElementById('share-btn');
   if(wb0){ setChip(wb0,'lines','قراءة المتن متصلًا'); wb0.classList.add('lead'); }
   if(pb0) setChip(pb0,'screen','عرض للطلاب');
-  if(sb0) setChip(sb0,'share','شارك الدرس');
+  if(sb0) setChip(sb0,'share',sb0.textContent.trim()||'شارك الدرس');
 
   /* موضع الطالب: المقطع كذا من كذا */
   var segs=[].slice.call(document.querySelectorAll('#sharh .seg'));
