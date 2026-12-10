@@ -515,3 +515,10 @@ body.present .pos{display:none}
 .top a{white-space:nowrap}
 @media (max-width:420px){.top{font-size:14px;gap:8px;padding-left:10px;padding-right:12px}.rmk-b{padding:4px 12px 4px 10px;font-size:14px}}
 @media (max-width:420px){.top{gap:14px}}
+/* زر الاستماع: حلقة ذهبية وخلفية فاتحة، و«استمع» بالأخضر، ويمتلئ أثناء التشغيل */
+.aud-b{width:auto;height:44px;border-radius:99px;padding:0 16px 0 14px;gap:6px;display:inline-flex;align-items:center;background:var(--card);color:var(--wine);font-weight:700;font-size:16px;box-shadow:inset 0 0 0 2px var(--gold)}
+.aud.on .aud-b{padding:0 16px 0 14px;background:var(--wine);color:#fff}
+.aud-b svg,.aud-r svg{flex:none}
+.aud-r{display:grid;place-items:center;color:var(--wine);border-radius:99px}
+.aud.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.aud-p i{background:var(--gold)}

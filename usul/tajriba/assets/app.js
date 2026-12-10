@@ -316,7 +316,11 @@ function lesson(){
 function audio(){
   var boxes=[].slice.call(document.querySelectorAll('.aud')); if(!boxes.length) return;
   var A=new Audio(); A.preload='none'; var cur=null, list=[], li=0;
-  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused); b.classList.toggle('on',on); b.querySelector('.aud-b').textContent=on?'❚❚':'▶'; b.querySelector('.aud-b').setAttribute('aria-label',on?'إيقاف':'تشغيل'); }); }
+  var PLAY='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2c-.7-.4-1.5.1-1.5.9v11.8c0 .8.8 1.3 1.5.9l10-5.9c.7-.4.7-1.4 0-1.8z"/></svg><span>استمع</span>';
+  var PAUSE='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.4"/></svg><span>إيقاف</span>';
+  var AGAIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
+  boxes.forEach(function(b){ var pb=b.querySelector('.aud-b'); pb.innerHTML=PLAY; pb.setAttribute('aria-label','استمع إلى المقطع'); b.querySelector('.aud-r').innerHTML=AGAIN; });
+  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused), pb=b.querySelector('.aud-b'); b.classList.toggle('on',on); var want=on?'on':'off'; if(pb.getAttribute('data-st')!==want){ pb.innerHTML=on?PAUSE:PLAY; pb.setAttribute('data-st',want); } pb.setAttribute('aria-label',on?'إيقاف':'استمع إلى المقطع'); }); }
   function mmss(t){ t=Math.max(0,Math.floor(t||0)); return ar(Math.floor(t/60))+':'+ar(('0'+(t%60)).slice(-2)); }
   boxes.forEach(function(b){ var t=b.querySelector('.aud-t'); var tm=document.createElement('span'); tm.className='aud-time'; t.appendChild(tm);
     var er=document.createElement('span'); er.className='aud-err'; er.innerHTML='تعذّر تحميل الصوت <button class="aud-retry" type="button">أعد المحاولة</button>'; t.appendChild(er);
