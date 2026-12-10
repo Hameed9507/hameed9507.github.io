@@ -499,3 +499,18 @@ body.present .pos{display:none}
 .cta .mark .btn{min-height:46px}
 .cta .mark + .ilink{flex-basis:100%;justify-content:center}
 @media (min-width:900px){.home .cta .mark + .ilink{justify-content:flex-start}}
+/* علامة «تابع» في الشريط العلوي */
+.top{position:relative}
+.rmk{position:relative;margin-right:auto}
+.rmk-b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px 4px 12px;border:1px solid var(--wine);border-radius:99px;background:var(--card);color:var(--wine);font-size:15px;font-weight:600}
+.rmk-b svg{color:var(--gold)}
+.rmk-b[aria-expanded=true]{background:var(--wine);color:#fff}
+.rmk-p{position:absolute;z-index:40;top:calc(100% + 10px);left:0;width:min(300px,86vw);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(36,44,35,.18);padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;text-align:right;animation:fadein .16s ease}
+.rmk-p[hidden]{display:none}
+.rmk-p small{font-size:14px;color:var(--src);line-height:1.6}
+.rmk-p strong{font:700 22px/1.5 Amiri,serif;color:var(--ink);text-wrap:balance}
+.rmk-p .btn{margin-top:10px;min-height:46px;font-size:17px}
+.lesson .s .stop{display:inline-block;background:var(--gold-soft);color:#5E4A1C;border-radius:99px;padding:0 10px;font-weight:600}
+.top .rmk-p .btn-main,.rmk-p .btn-main{color:#fff}
+.top a{white-space:nowrap}
+@media (max-width:420px){.top{font-size:14px;gap:8px;padding-left:10px;padding-right:12px}.rmk-b{padding:4px 12px 4px 10px;font-size:14px}}

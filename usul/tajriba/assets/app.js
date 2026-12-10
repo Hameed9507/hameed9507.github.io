@@ -55,6 +55,7 @@ function glueNodes(root){
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 var S = load(); S.l = S.l || {};
+var PREV = S.last ? JSON.parse(JSON.stringify(S.last)) : null;
 
 function toast(msg){
   var t=document.querySelector('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
@@ -74,6 +75,7 @@ function renderIndex(el, here){
       if(L.url){ s = st.done ? ('أتممته، '+ar(st.score)+' من '+ar(st.total||10)) : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
       else cls+=' soon';
       if(here===n) cls+=' here';
+      if(L.url && PREV && PREV.n===n && !st.done) s='<span class="stop">هنا توقفت</span>';
       var inner='<span class="n">'+ar(n)+'</span><span class="t">'+L.t+'</span><span class="s">'+s+'</span>'+(L.url?'<span class="chev" aria-hidden="true">‹</span>':'');
       h+= L.url ? '<li><a class="'+cls+'" href="'+BASE+L.url+'">'+inner+'</a></li>' : '<li><div class="'+cls+'" aria-disabled="true">'+inner+'</div></li>';
     });
@@ -94,7 +96,7 @@ function home(){
   var ilink='<a class="ilink" href="#index">فهرس الدروس</a>';
   var last=S.last, first=null;
   for(var n=1;n<=12;n++){ if(LESSONS[n].url){first=n;break} }
-  if(last && LESSONS[last.n] && LESSONS[last.n].url){
+  if(false){
     var L=LESSONS[last.n], short=L.t.replace(/ وحديث جبريل$/,'');
     var qa=S.l[last.n]&&S.l[last.n].qa, done=S.l[last.n]&&S.l[last.n].done;
     var small = (last.sec==='ikhtibar'&&qa&&qa.order) ? 'توقفت عند السؤال '+ar(Math.min(qa.i+1,qa.order.length))+' من '+ar(qa.order.length)+' في اختبار'
@@ -339,5 +341,26 @@ function audio(){
   A.addEventListener('ended',function(){ if(li+1<list.length){ li++; A.src=list[li]; A.play(); } else { ui(); prog(); } });
 }
 
-document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); audio(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
+/* علامة «تابع»: لمن بدأ درسًا، تفتح نافذة صغيرة بآخر موضع */
+function resumeMark(){
+  var last=PREV, top=document.querySelector('.top'); if(!top||!last||!LESSONS[last.n]||!LESSONS[last.n].url) return;
+  var L=LESSONS[last.n], st=S.l[last.n]||{}, qa=st.qa;
+  var where = (last.sec==='ikhtibar'&&qa&&qa.order) ? 'السؤال '+ar(Math.min(qa.i+1,qa.order.length))+' من '+ar(qa.order.length)+' في الاختبار'
+            : last.sec==='ikhtibar' ? 'الاختبار' : last.sec==='muraja' ? 'المراجعة' : (last.segt ? 'الشرح: '+last.segt : 'الشرح');
+  var hash = (last.sec==='sharh' && last.seg) ? '#'+last.seg : (last.sec?'#'+last.sec:'');
+  var rib='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+  var w=document.createElement('div'); w.className='rmk';
+  w.innerHTML='<button class="rmk-b" type="button" aria-expanded="false" aria-controls="rmk-p">'+rib+'<span>تابع</span></button>'+
+    '<div class="rmk-p" id="rmk-p" role="dialog" aria-label="آخر موضع وصلت إليه" hidden>'+
+      '<small>توقفت عند '+where+'</small><strong>'+L.t+'</strong><small>الدرس '+ar(last.n)+' من ١٢</small>'+
+      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع الدرس</a></div>';
+  top.appendChild(w);
+  var b=w.querySelector('.rmk-b'), pnl=w.querySelector('.rmk-p');
+  function set(on){ pnl.hidden=!on; b.setAttribute('aria-expanded',on); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); set(pnl.hidden); });
+  document.addEventListener('click',function(e){ if(!w.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+}
+
+document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); audio(); resumeMark(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
 })();
