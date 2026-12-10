@@ -24,10 +24,10 @@ var LESSONS = {
  6:{t:'الإيمان وأركانه (١)', url:'d6/', p:'٣٦'},
  7:{t:'الإيمان وأركانه (٢)', url:'d7/', p:'٣٦'},
  8:{t:'الإحسان وحديث جبريل', url:'d8/', p:'٣٧–٤٠'},
- 9:{t:'معرفة النبي ﷺ'},
- 10:{t:'الهجرة ووفاة النبي ﷺ'},
- 11:{t:'البعث والحساب'},
- 12:{t:'دعوة الرسل والطاغوت والخاتمة'}
+ 9:{t:'معرفة النبي ﷺ', url:'d9/', p:'٤١–٤٣'},
+ 10:{t:'الهجرة ووفاة النبي ﷺ', url:'d10/', p:'٤٣–٤٦'},
+ 11:{t:'البعث والحساب', url:'d11/', p:'٤٦'},
+ 12:{t:'دعوة الرسل والطاغوت والخاتمة', url:'d12/', p:'٤٧–٤٩'}
 };
 var SEC_NAMES = {sharh:'الشرح', muraja:'المراجعة', ikhtibar:'الاختبار'};
 
@@ -61,7 +61,7 @@ function renderIndex(el, here){
     h+='<section class="group"><h2>'+g.t+'</h2><ul class="lessons">';
     g.l.forEach(function(n){
       var L=LESSONS[n], st=S.l[n]||{}, cls='lesson', s='يُضاف قريبًا';
-      if(L.url){ s = st.done ? ('أتممته، '+ar(st.score)+' من ١٠') : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
+      if(L.url){ s = st.done ? ('أتممته، '+ar(st.score)+' من '+ar(st.total||10)) : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
       else cls+=' soon';
       if(here===n) cls+=' here';
       var inner='<span class="n">'+ar(n)+'</span><span class="t">'+L.t+'</span><span class="s">'+s+'</span>'+(L.url?'<span class="chev" aria-hidden="true">‹</span>':'');
@@ -69,7 +69,8 @@ function renderIndex(el, here){
     });
     h+='</ul></section>';
   });
-  h+='<section class="group"><h2>بعد الدروس</h2><ul class="lessons"><li><div class="lesson soon"><span class="n">✓</span><span class="t">الاختبار الشامل</span><span class="s">يُضاف قريبًا</span></div></li></ul></section>';
+  var T=S.l[13]||{}, tc='lesson'+(T.done?' done':'')+(here===13?' here':''), ts=T.done?('أتممته، '+ar(T.score)+' من '+ar(T.total||24)):'٢٤ سؤالًا من الدروس كلها';
+  h+='<section class="group"><h2>بعد الدروس</h2><ul class="lessons"><li><a class="'+tc+'" href="'+BASE+'shamil/"><span class="n">✓</span><span class="t">الاختبار الشامل</span><span class="s">'+ts+'</span><span class="chev" aria-hidden="true">‹</span></a></li></ul></section>';
   el.innerHTML=h;
 }
 
@@ -100,7 +101,8 @@ function lesson(){
   var body=document.body, N=+body.getAttribute('data-lesson'); if(!N) return;
   var side=document.getElementById('side-index'); if(side) renderIndex(side,N);
   var st=S.l[N]=S.l[N]||{};
-  function remember(sec){ st.sec=sec; S.last={n:N,sec:sec}; save(S); }
+  var TEST=(N===13);
+  function remember(sec){ if(TEST) return; st.sec=sec; S.last={n:N,sec:sec}; save(S); }
   remember(st.sec||'sharh');
 
   /* شريط الأقسام وتتبع موضع القراءة */
@@ -203,7 +205,7 @@ function lesson(){
     if(i>=order.length) return finish();
     var k=order[i], q=Q[k];
     var opts=shuffle(q.o.map(function(t,j){return {t:t,ok:j===0}}));
-    var h='<div class="qn"><span>السؤال '+ar(i+1)+' من '+ar(order.length)+'</span>'+(wrongOnly?'<span>مراجعة ما أخطأت فيه</span>':'')+'</div>'+
+    var h='<div class="qn"><span>السؤال '+ar(i+1)+' من '+ar(order.length)+'</span>'+(q.l?'<span>من الدرس '+ar(q.l)+'</span>':'')+(wrongOnly?'<span>مراجعة ما أخطأت فيه</span>':'')+'</div>'+
       '<div class="bar"><i style="width:'+(i/order.length*100)+'%"></i></div>'+
       '<p class="qt">'+glue(q.q)+'</p><div class="opts">';
     opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+glue(o.t)+'</button>'});
@@ -224,7 +226,7 @@ function lesson(){
     document.getElementById('fbk').innerHTML=
       '<div class="fbk '+(ok?'ok':'bad')+'"><b>'+(ok?'إجابة صحيحة':'الجواب الصحيح')+'</b>'+(ok?'':'<strong class="ra">'+glue(q.o[0])+'</strong>')+'<span>'+glue(q.w)+'</span></div>'+
       '<div class="qnav"><button class="btn btn-main" id="qnext">'+(i+1<order.length?'السؤال التالي':'عرض النتيجة')+'</button>'+
-      '<a href="#" class="btn btn-line" data-go="'+q.a+'" data-fromquiz>اقرأ العبارة في الدرس</a></div>';
+      (q.a.indexOf('/')>=0 ? '<a class="btn btn-line" href="'+q.a+'">اقرأ العبارة في الدرس '+ar(q.l)+'</a>' : '<a href="#" class="btn btn-line" data-go="'+q.a+'" data-fromquiz>اقرأ العبارة في الدرس</a>')+'</div>';
     document.getElementById('qnext').addEventListener('click',function(){
       i++; persist(); draw();
       var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
@@ -236,20 +238,25 @@ function lesson(){
     var wrong=order.filter(function(k){return !answers[k]});
     if(!wrongOnly){
       var score=order.length-wrong.length;
-      st.done=true; st.score=Math.max(score, st.score||0); st.wrong=wrong; save(S);
+      st.done=true; st.score=Math.max(score, st.score||0); st.total=order.length; st.wrong=wrong; save(S);
     }
     var total=Q.length, sc=wrongOnly ? (total-wrong.length) : (order.length-wrong.length);
     var h='<div class="result">';
     if(!wrongOnly){
-      h+='<div class="big">'+(wrong.length? 'أتممت الدرس' : 'ما شاء الله، أحسنت')+'</div>'+
+      h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الدرس') : 'ما شاء الله، أحسنت')+'</div>'+
         '<p>أجبت عن '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';
+      if(TEST && wrong.length){
+        var ls=[]; wrong.forEach(function(k){ var n=Q[k].l; if(ls.indexOf(n)<0) ls.push(n); }); ls.sort(function(a,b){return a-b});
+        h+='<p>راجع هذه الدروس<br><span style="white-space:nowrap">'+ls.map(function(n){return '<a href="'+BASE+LESSONS[n].url+'">'+ar(n)+'</a>'}).join('، ')+'</span></p>';
+      }
     }else{
       h+='<div class="big">'+(wrong.length?'بقي ما تحتاج إلى مراجعته':'أحسنت، صوّبت ما أخطأت فيه')+'</div>';
     }
     h+='<p class="saved">تقدّمك محفوظ على هذا الجهاز</p><div class="row">';
     if(wrong.length) h+='<button class="btn btn-main" id="rw">راجع ما أخطأت فيه ('+ar(wrong.length)+')</button>';
     var next=body.getAttribute('data-next');
-    h+= next ? '<a class="btn btn-line" href="'+next+'">انتقل إلى الدرس التالي</a>' : '<span class="btn btn-quiet" aria-disabled="true">الدرس التالي قريبًا</span>';
+    if(next) h+='<a class="btn btn-line" href="'+next+'">'+(body.getAttribute('data-next-label')||'انتقل إلى الدرس التالي')+'</a>';
+    else if(!TEST) h+='<span class="btn btn-quiet" aria-disabled="true">الدرس التالي قريبًا</span>';
     h+='<button class="btn btn-quiet" id="again">أعد الاختبار كاملًا</button></div></div>';
     box.innerHTML=h;
     var rw=document.getElementById('rw'); if(rw) rw.addEventListener('click',function(){start(wrong)});
