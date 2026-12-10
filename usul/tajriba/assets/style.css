@@ -493,3 +493,9 @@ body.present .pos{display:none}
 .askbox.mini small{font-size:14px;margin-top:2px}
 @media (min-width:900px){.home .askbox.mini{margin:20px 0 0 auto;margin-right:0;max-width:520px;text-align:right}.home .askbox.mini .orn{justify-content:flex-start}}
 .home .lhead{margin-top:22px}
+/* للعائد: بطاقة أصغر، ورابط الفهرس ظاهر تحتها */
+.cta .mark{margin-top:6px;padding:12px 14px}
+.cta .mark .tx strong{font-size:clamp(20px,5.4vw,24px)}
+.cta .mark .btn{min-height:46px}
+.cta .mark + .ilink{flex-basis:100%;justify-content:center}
+@media (min-width:900px){.home .cta .mark + .ilink{justify-content:flex-start}}

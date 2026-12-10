@@ -104,7 +104,7 @@ function home(){
     var hash = (last.sec==='sharh' && last.seg) ? '#'+last.seg : (last.sec?'#'+last.sec:'');
     var book='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.6 4 5v13c3.5-.4 6 0 8 1.5 2-1.5 4.5-1.9 8-1.5V5c-3.5-.4-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>';
     cta.innerHTML='<div class="mark"><span class="rib" aria-hidden="true">'+book+'</span><span class="tx"><small class="lead">'+small+'</small><strong>درس '+short+'</strong>'+segt+'<small>الدرس '+ar(last.n)+' من ١٢</small><small>تقدّمك محفوظ على هذا الجهاز</small></span>'+
-      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع الدرس</a></div><span class="where">'+ilink+'</span>';
+      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع الدرس</a></div>'+ilink;
   }else{
     var lbl = first===1 ? 'ابدأ الدرس الأول' : 'ابدأ الدرس التجريبي';
     cta.innerHTML='<a class="btn btn-main" href="'+BASE+LESSONS[first].url+'">'+lbl+'</a>'+ilink+
