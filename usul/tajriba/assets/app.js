@@ -350,10 +350,10 @@ function resumeMark(){
   var hash = (last.sec==='sharh' && last.seg) ? '#'+last.seg : (last.sec?'#'+last.sec:'');
   var rib='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
   var w=document.createElement('div'); w.className='rmk';
-  w.innerHTML='<button class="rmk-b" type="button" aria-expanded="false" aria-controls="rmk-p">'+rib+'<span>تابع</span></button>'+
+  w.innerHTML='<button class="rmk-b" type="button" aria-expanded="false" aria-controls="rmk-p">'+rib+'<span>تابع الدرس</span></button>'+
     '<div class="rmk-p" id="rmk-p" role="dialog" aria-label="آخر موضع وصلت إليه" hidden>'+
       '<small>توقفت عند '+where+'</small><strong>'+L.t+'</strong><small>الدرس '+ar(last.n)+' من ١٢</small>'+
-      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع الدرس</a></div>';
+      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع من حيث توقفت</a></div>';
   top.appendChild(w);
   var b=w.querySelector('.rmk-b'), pnl=w.querySelector('.rmk-p');
   function set(on){ pnl.hidden=!on; b.setAttribute('aria-expanded',on); }
