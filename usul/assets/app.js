@@ -42,13 +42,129 @@ var I = {
 function setChip(b,icon,label){ b.innerHTML=ico(I[icon],19)+'<span>'+label+'</span>'; }
 
 
-/* الكلمة الرابطة تلتصق بما بعدها، فلا يُختم بها سطر */
-var GLUE=/(^|[\s«(])([وف]?(?:في|من|على|عن|إلى|أن|إن|ما|لا|لم|لن|قد|ثم|أو|أي|أم|إلا|إذا|لو|مع|يا|بل|كما|التي|الذي|هو|هي))\s+/g;
-function glue(t){ return String(t).replace(GLUE,function(m,a,w){return a+w+'\u00A0'}).replace(/\s+ﷺ/g,'\u00A0ﷺ'); }
-function glueNodes(root){
+/* ===== التنضيد: لا يتغير حرف من النص، وإنما تُحاط الكلمات المتلازمة بعنصر لا ينكسر ===== */
+function glue(t){ return String(t); }
+var HARAKAT=/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
+var PUNCT=/[«»()\[\]{}،؛:.؟!"'…\-–—]/g;
+function bare(w){ return w.replace(HARAKAT,'').replace(PUNCT,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي'); }
+/* كلمات قصيرة لا يُختم بها سطر: تلتصق بما بعدها */
+var BEFORE=('في من علي عن الي ان ما لا لم لن قد ثم او اي ام الا اذا لو مع يا بل كما كي ص ابن بن ابو ابي ابا عبد ذو ذي').split(' ');
+/* ألفاظ تلتصق بما قبلها: «رحمه الله»، «عز وجل»، «رضي الله عنه»، «ﷺ» */
+var AFTER=('عز جل الله تعالي وتعالي وجل وعلا عنه عنها عنهما عنهم السلام وسلم ﷺ بن به بها بهم له لها لهم لك بك لي بي لنا بنا فيه فيها منه منها').split(' ');
+function isNum(w){ return /^[«(\[]?[٠-٩\d]+[٠-٩\d–\-\/هـ]*[)\]»،؛:.]*$/.test(w); }
+function endsPunct(w){ return /[،؛:.؟!»)\]–]$/.test(w); }
+function joinNext(a,b){
+  if(endsPunct(a)) return false;
+  var x=bare(a), y=bare(b), x2=x.replace(/^[وف]/,'');
+  if(AFTER.indexOf(y)>=0 || b==='ﷺ' || isNum(b)) return true;
+  if(BEFORE.indexOf(x)>=0 || BEFORE.indexOf(x2)>=0) return true;
+  if(x.length && x.length<=2 && ['هو','هي','هم','ها','هن'].indexOf(x2)<0 && AFTER.indexOf(x)<0 && AFTER.indexOf(x2)<0) return true;
+  return false;
+}
+var SKIP='script,style,svg,.nw,.aud-time,.vn,.ref,textarea,input';
+function protectText(n){
+  var t=n.nodeValue, orn=/[\uFD3E\uFD3F]/.test(t); if(!orn && !/\S\s+\S/.test(t)) return;
+  var parts=t.split(/(\s+)/); /* كلمة، فراغ، كلمة... */
+  var words=[]; for(var i=0;i<parts.length;i+=2) words.push(parts[i]);
+  var J=[]; for(i=0;i<words.length-1;i++) J.push(!!(words[i]&&words[i+1]&&joinNext(words[i],words[i+1])));
+  /* السلسلة الطويلة (كالنسب) تُقسم قبل «بن» أو بعد لفظ الجلالة، لا بعد أداة */
+  for(i=0;i<J.length;){ if(!J[i]){i++;continue;} var a=i; while(i<J.length&&J[i]) i++;
+    var len=0; for(var k=a;k<=i;k++) len+=bare(words[k]).length;
+    if(len>24){ var cut=-1; for(k=a;k<i;k++){ var nx=bare(words[k+1]); if(nx==='بن'||(bare(words[k])==='الله'&&BEFORE.indexOf(nx)>=0)) cut=k; } if(cut>=0) J[cut]=false; } }
+  /* آخر كلمتين في الفقرة لا تفترقان إذا قصرتا */
+  var last=words.length-1; if(!words[last]) last--;
+  if(last>=1 && !n.nextSibling && bare(words[last]+words[last-1]).length<=13 && !endsPunct(words[last-1])) J[last-1]=true;
+  if(J.indexOf(true)<0 && !orn) return;
+  var f=document.createDocumentFragment(), i0=0;
+  function flush(a,b){ /* الكلمات a..b متلازمة */
+    var s=''; for(var k=a;k<=b;k++){ s+=parts[2*k]; if(k<b) s+=parts[2*k+1]; }
+    if(!s) return;
+    if(a===b && !/[\uFD3E\uFD3F]/.test(s)){ f.appendChild(document.createTextNode(s)); return; } /* قوس الآية لا ينفصل عن كلمته */
+    var sp=document.createElement('span'); sp.className='nw'; sp.textContent=s; f.appendChild(sp);
+  }
+  for(i=0;i<words.length;i++){
+    if(i<words.length-1 && J[i]) continue;
+    flush(i0,i); if(i<words.length-1) f.appendChild(document.createTextNode(parts[2*i+1])); i0=i+1;
+  }
+  /* في الحاوية المرنة يبقى النص عنصرًا واحدًا حتى لا تتباعد كلماته */
+  var par=n.parentNode, d=getComputedStyle(par).display;
+  if(/flex|grid/.test(d)){ var box=document.createElement('span'); box.className='tw'; box.appendChild(f); par.replaceChild(box,n); }
+  else par.replaceChild(f,n);
+}
+function protect(root){
   if(!root) return;
-  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('.q,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
-  var n; while((n=w.nextNode())){ var v=glue(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; }
+  /* رقم الآية والمرجع يلتصقان بالكلمة قبلهما */
+  [].forEach.call(root.querySelectorAll('.vn,.ref'),function(el){
+    if(el.closest('.q.blk')&&el.classList.contains('ref')) return;
+    if(el.parentNode.classList&&el.parentNode.classList.contains('nw')) return;
+    var p=el.previousSibling, tail; while(p&&p.nodeType===3&&!p.nodeValue){ var e0=p; p=p.previousSibling; e0.parentNode.removeChild(e0); }
+    if(p&&p.nodeType===3){ var m=p.nodeValue.match(/(\S+\s*)$/); if(!m) return;
+      var keep=p.nodeValue.slice(0,p.nodeValue.length-m[1].length), grab=m[1], mw;
+      /* وما قبلها من أداة تلازمها: «مَا لَمْ يَعْلَمْ (٥)» */
+      while((mw=keep.match(/(\S+)(\s+)$/)) && joinNext(mw[1],grab.trim().split(/\s+/)[0])){ grab=mw[0]+grab; keep=keep.slice(0,keep.length-mw[0].length); }
+      p.nodeValue=keep; tail=document.createTextNode(grab); }
+    else if(p&&p.nodeType===1&&p.classList.contains('nw')){ tail=p; }
+    else if(p&&p.nodeType===1&&p.classList.contains('q')&&el.classList.contains('ref')){ tail=null; }
+    else return;
+    var sp=document.createElement('span'); sp.className='nw'; el.parentNode.insertBefore(sp,el);
+    if(tail){ if(tail.parentNode) tail.parentNode.removeChild(tail); sp.appendChild(tail); }
+    sp.appendChild(el);
+    /* قوس الآية الخاتم وما يلاصقه من علامة لا ينفصل */
+    var nx=sp.nextSibling; if(nx&&nx.nodeType===1&&nx.classList.contains('nw')&&/^[\uFD3E\uFD3F]/.test(nx.textContent)&&!/\s/.test(nx.textContent.charAt(0))){ sp.appendChild(document.createTextNode(nx.textContent)); nx.parentNode.removeChild(nx); }
+    else if(nx&&nx.nodeType===3){ var mm=nx.nodeValue.match(/^[^\s]+/); if(mm){ nx.nodeValue=nx.nodeValue.slice(mm[0].length); sp.appendChild(document.createTextNode(mm[0])); } }
+  });
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode; return (p.closest&&p.closest(SKIP))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+  var list=[],n; while((n=w.nextNode())) list.push(n);
+  list.forEach(protectText);
+}
+/* المتن: يُكسر السطر عند تمام المعنى (بعد الفاصلة والنقطتين والنقطة، وبعد الجملة المعترضة بين شرطتين)، لا في وسط العبارة */
+var BND=/([،؛:.؟!»]+|–\s*:?)(\s+)/g;
+function units(box){
+  var kids=[].slice.call(box.childNodes), cur=[], dash=0;
+  function wc(){ return cur.map(function(x){return x.textContent}).join('').trim().split(/\s+/).filter(Boolean).length; }
+  function flush(force){
+    if(!cur.length) return true;
+    var txt=cur.map(function(x){return x.textContent}).join('');
+    if(!txt.trim()){ cur=[]; return true; }
+    if(!force && wc()<2) return false;
+    var s=document.createElement('span'); s.className='mu'; box.insertBefore(s,cur[0]);
+    cur.forEach(function(x){ s.appendChild(x); }); cur=[]; return true;
+  }
+  kids.forEach(function(k){
+    if(k.nodeType===1){
+      var cs=k.classList;
+      if(k.tagName==='BR' || cs.contains('blk') || cs.contains('lab') || cs.contains('dl')){ flush(true); if(cs.contains('lab')||cs.contains('dl')) units(k); return; }
+      if((k.tagName==='B'||k.tagName==='STRONG') && /[،؛:.؟–]\s/.test(k.textContent)){ flush(true); units(k); return; }
+      cur.push(k); return;
+    }
+    if(k.nodeType!==3){ cur.push(k); return; }
+    var t=k.nodeValue, last=0, m, pieces=[];
+    BND.lastIndex=0;
+    while((m=BND.exec(t))){
+      var isDash=m[1].charAt(0)==='–';
+      if(isDash){ dash++; if(dash%2===1) continue; }
+      else if(dash%2===1) continue; /* داخل الجملة المعترضة */
+      pieces.push({s:t.slice(last,m.index+m[1].length),cut:true}); pieces.push({s:m[2],sp:true}); last=m.index+m[0].length;
+    }
+    if(!pieces.length){ cur.push(k); return; }
+    pieces.push({s:t.slice(last)});
+    var frag=[]; pieces.forEach(function(p){ if(p.s){ var tn=document.createTextNode(p.s); frag.push({n:tn,p:p}); } });
+    frag.forEach(function(o){ box.insertBefore(o.n,k); }); box.removeChild(k);
+    var pendingCut=false;
+    frag.forEach(function(o){
+      if(o.p.sp){ if(pendingCut && flush(false)){ pendingCut=false; return; } pendingCut=false; cur.push(o.n); return; }
+      cur.push(o.n); if(o.p.cut) pendingCut=true;
+    });
+  });
+  /* الوحدة الأخيرة إن كانت كلمة واحدة تلحق بما قبلها، فلا تنفرد بسطر */
+  if(cur.length && wc()<2){ var pv=cur[0].previousSibling; while(pv&&pv.nodeType===3&&!pv.nodeValue.trim()) pv=pv.previousSibling;
+    if(pv&&pv.nodeType===1&&pv.classList.contains('mu')){ var mid=[]; var x=pv.nextSibling; while(x&&x!==cur[0]){ mid.push(x); x=x.nextSibling; } mid.concat(cur).forEach(function(y){ pv.appendChild(y); }); cur=[]; } }
+  flush(true);
+}
+function typeset(root){
+  root=root||document.body;
+  [].forEach.call(root.querySelectorAll('.matn'),function(m){ if(!m.getAttribute('data-ts')){ m.setAttribute('data-ts','1'); units(m); } });
+  protect(root);
 }
 
 /* حفظ التقدم في المتصفح، مع تحمّل غيابه */
@@ -254,7 +370,7 @@ function lesson(){
       '<p class="qt">'+glue(q.q)+'</p><div class="opts">';
     opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+glue(o.t)+'</button>'});
     h+='</div><div id="fbk"></div>';
-    box.innerHTML=h;
+    box.innerHTML=h; typeset(box);
     var bs=[].slice.call(box.querySelectorAll('.opt'));
     bs.forEach(function(b){b.addEventListener('click',function(){pick(b,k)})});
     if(k in answers){ var pb=bs.filter(function(b){return b.textContent.replace(/\u00A0/g,' ')===String(picked[k]).replace(/\u00A0/g,' ')})[0]||bs[0]; show(pb,k); }
@@ -271,6 +387,7 @@ function lesson(){
       '<div class="fbk '+(ok?'ok':'bad')+'"><b><span class="sym" aria-hidden="true">'+(ok?'✓':'✗')+'</span>'+(ok?'إجابة صحيحة':'ليست هذه، والجواب الصحيح')+'</b>'+(ok?'':'<strong class="ra">'+glue(q.o[0])+'</strong>')+'<span>'+glue(q.w)+'</span></div>'+
       '<div class="qnav"><button class="btn btn-main" id="qnext">'+(i+1<order.length?'السؤال التالي':'عرض النتيجة')+'</button>'+
       (q.a.indexOf('/')>=0 ? '<a class="btn btn-line" href="'+q.a+'">اقرأ العبارة في الدرس '+ar(q.l)+'</a>' : '<a href="#" class="btn btn-line" data-go="'+q.a+'" data-fromquiz>اقرأ العبارة في الدرس</a>')+'</div>';
+    typeset(document.getElementById('fbk'));
     document.getElementById('qnext').addEventListener('click',function(){
       i++; persist(); draw();
       var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
@@ -302,7 +419,7 @@ function lesson(){
     if(next) h+='<a class="btn btn-line" href="'+next+'">'+(body.getAttribute('data-next-label')||'انتقل إلى الدرس التالي')+'</a>';
     else if(!TEST) h+='<span class="btn btn-quiet" aria-disabled="true">الدرس التالي قريبًا</span>';
     h+='<button class="btn btn-quiet" id="again">أعد الاختبار كاملًا</button></div></div>';
-    box.innerHTML=h;
+    box.innerHTML=h; typeset(box);
     var rw=document.getElementById('rw'); if(rw) rw.addEventListener('click',function(){start(wrong)});
     document.getElementById('again').addEventListener('click',function(){start()});
     st.qa=null; save(S);
@@ -319,8 +436,8 @@ function audio(){
   var PLAY='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2c-.7-.4-1.5.1-1.5.9v11.8c0 .8.8 1.3 1.5.9l10-5.9c.7-.4.7-1.4 0-1.8z"/></svg><span>استمع</span>';
   var PAUSE='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.4"/></svg><span>إيقاف</span>';
   var AGAIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
-  boxes.forEach(function(b){ var pb=b.querySelector('.aud-b'); pb.innerHTML=PLAY; pb.setAttribute('aria-label','استمع إلى المقطع'); b.querySelector('.aud-r').innerHTML=AGAIN; });
-  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused), pb=b.querySelector('.aud-b'); b.classList.toggle('on',on); var want=on?'on':'off'; if(pb.getAttribute('data-st')!==want){ pb.innerHTML=on?PAUSE:PLAY; pb.setAttribute('data-st',want); } pb.setAttribute('aria-label',on?'إيقاف':'استمع إلى المقطع'); }); }
+  boxes.forEach(function(b){ var pb=b.querySelector('.aud-b'); pb.innerHTML=PLAY; pb.setAttribute('aria-label','استمع: '+(b.getAttribute('data-title')||'المقطع')); b.querySelector('.aud-r').innerHTML=AGAIN; });
+  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused), pb=b.querySelector('.aud-b'); b.classList.toggle('on',on); var want=on?'on':'off'; if(pb.getAttribute('data-st')!==want){ pb.innerHTML=on?PAUSE:PLAY; pb.setAttribute('data-st',want); } pb.setAttribute('aria-label',on?'إيقاف':'استمع: '+(b.getAttribute('data-title')||'المقطع')); }); }
   function mmss(t){ t=Math.max(0,Math.floor(t||0)); return ar(Math.floor(t/60))+':'+ar(('0'+(t%60)).slice(-2)); }
   boxes.forEach(function(b){ var t=b.querySelector('.aud-t'); var tm=document.createElement('span'); tm.className='aud-time'; t.appendChild(tm);
     var er=document.createElement('span'); er.className='aud-err'; er.innerHTML='تعذّر تحميل الصوت <button class="aud-retry" type="button">أعد المحاولة</button>'; t.appendChild(er);
@@ -380,5 +497,5 @@ function themeBtn(){
   lab(); top.appendChild(b);
 }
 
-document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); audio(); resumeMark(); themeBtn(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
+document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); document.documentElement.classList.add('ts'); });
 })();
