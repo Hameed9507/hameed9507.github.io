@@ -55,6 +55,7 @@ function glueNodes(root){
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
 var S = load(); S.l = S.l || {};
+var PREV = S.last ? JSON.parse(JSON.stringify(S.last)) : null;
 
 function toast(msg){
   var t=document.querySelector('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
@@ -74,6 +75,7 @@ function renderIndex(el, here){
       if(L.url){ s = st.done ? ('أتممته، '+ar(st.score)+' من '+ar(st.total||10)) : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
       else cls+=' soon';
       if(here===n) cls+=' here';
+      if(L.url && PREV && PREV.n===n && !st.done) s='<span class="stop">هنا توقفت</span>';
       var inner='<span class="n">'+ar(n)+'</span><span class="t">'+L.t+'</span><span class="s">'+s+'</span>'+(L.url?'<span class="chev" aria-hidden="true">‹</span>':'');
       h+= L.url ? '<li><a class="'+cls+'" href="'+BASE+L.url+'">'+inner+'</a></li>' : '<li><div class="'+cls+'" aria-disabled="true">'+inner+'</div></li>';
     });
@@ -94,7 +96,7 @@ function home(){
   var ilink='<a class="ilink" href="#index">فهرس الدروس</a>';
   var last=S.last, first=null;
   for(var n=1;n<=12;n++){ if(LESSONS[n].url){first=n;break} }
-  if(last && LESSONS[last.n] && LESSONS[last.n].url){
+  if(false){
     var L=LESSONS[last.n], short=L.t.replace(/ وحديث جبريل$/,'');
     var qa=S.l[last.n]&&S.l[last.n].qa, done=S.l[last.n]&&S.l[last.n].done;
     var small = (last.sec==='ikhtibar'&&qa&&qa.order) ? 'توقفت عند السؤال '+ar(Math.min(qa.i+1,qa.order.length))+' من '+ar(qa.order.length)+' في اختبار'
@@ -104,7 +106,7 @@ function home(){
     var hash = (last.sec==='sharh' && last.seg) ? '#'+last.seg : (last.sec?'#'+last.sec:'');
     var book='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.6 4 5v13c3.5-.4 6 0 8 1.5 2-1.5 4.5-1.9 8-1.5V5c-3.5-.4-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>';
     cta.innerHTML='<div class="mark"><span class="rib" aria-hidden="true">'+book+'</span><span class="tx"><small class="lead">'+small+'</small><strong>درس '+short+'</strong>'+segt+'<small>الدرس '+ar(last.n)+' من ١٢</small><small>تقدّمك محفوظ على هذا الجهاز</small></span>'+
-      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع الدرس</a></div><span class="where">'+ilink+'</span>';
+      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع الدرس</a></div>'+ilink;
   }else{
     var lbl = first===1 ? 'ابدأ الدرس الأول' : 'ابدأ الدرس التجريبي';
     cta.innerHTML='<a class="btn btn-main" href="'+BASE+LESSONS[first].url+'">'+lbl+'</a>'+ilink+
@@ -314,7 +316,11 @@ function lesson(){
 function audio(){
   var boxes=[].slice.call(document.querySelectorAll('.aud')); if(!boxes.length) return;
   var A=new Audio(); A.preload='none'; var cur=null, list=[], li=0;
-  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused); b.classList.toggle('on',on); b.querySelector('.aud-b').textContent=on?'❚❚':'▶'; b.querySelector('.aud-b').setAttribute('aria-label',on?'إيقاف':'تشغيل'); }); }
+  var PLAY='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2c-.7-.4-1.5.1-1.5.9v11.8c0 .8.8 1.3 1.5.9l10-5.9c.7-.4.7-1.4 0-1.8z"/></svg><span>استمع</span>';
+  var PAUSE='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.4"/></svg><span>إيقاف</span>';
+  var AGAIN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
+  boxes.forEach(function(b){ var pb=b.querySelector('.aud-b'); pb.innerHTML=PLAY; pb.setAttribute('aria-label','استمع إلى المقطع'); b.querySelector('.aud-r').innerHTML=AGAIN; });
+  function ui(){ boxes.forEach(function(b){ var on=(b===cur && !A.paused), pb=b.querySelector('.aud-b'); b.classList.toggle('on',on); var want=on?'on':'off'; if(pb.getAttribute('data-st')!==want){ pb.innerHTML=on?PAUSE:PLAY; pb.setAttribute('data-st',want); } pb.setAttribute('aria-label',on?'إيقاف':'استمع إلى المقطع'); }); }
   function mmss(t){ t=Math.max(0,Math.floor(t||0)); return ar(Math.floor(t/60))+':'+ar(('0'+(t%60)).slice(-2)); }
   boxes.forEach(function(b){ var t=b.querySelector('.aud-t'); var tm=document.createElement('span'); tm.className='aud-time'; t.appendChild(tm);
     var er=document.createElement('span'); er.className='aud-err'; er.innerHTML='تعذّر تحميل الصوت <button class="aud-retry" type="button">أعد المحاولة</button>'; t.appendChild(er);
@@ -339,5 +345,40 @@ function audio(){
   A.addEventListener('ended',function(){ if(li+1<list.length){ li++; A.src=list[li]; A.play(); } else { ui(); prog(); } });
 }
 
-document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); audio(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
+/* علامة «تابع»: لمن بدأ درسًا، تفتح نافذة صغيرة بآخر موضع */
+function resumeMark(){
+  var last=PREV, top=document.querySelector('.top'); if(!top||!last||!LESSONS[last.n]||!LESSONS[last.n].url) return;
+  var L=LESSONS[last.n], st=S.l[last.n]||{}, qa=st.qa;
+  var where = (last.sec==='ikhtibar'&&qa&&qa.order) ? 'السؤال '+ar(Math.min(qa.i+1,qa.order.length))+' من '+ar(qa.order.length)+' في الاختبار'
+            : last.sec==='ikhtibar' ? 'الاختبار' : last.sec==='muraja' ? 'المراجعة' : (last.segt ? 'الشرح: '+last.segt : 'الشرح');
+  var hash = (last.sec==='sharh' && last.seg) ? '#'+last.seg : (last.sec?'#'+last.sec:'');
+  var rib='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+  var w=document.createElement('div'); w.className='rmk';
+  w.innerHTML='<button class="rmk-b" type="button" aria-expanded="false" aria-controls="rmk-p">'+rib+'<span>تابع الدرس</span></button>'+
+    '<div class="rmk-p" id="rmk-p" role="dialog" aria-label="آخر موضع وصلت إليه" hidden>'+
+      '<small>توقفت عند '+where+'</small><strong>'+L.t+'</strong><small>الدرس '+ar(last.n)+' من ١٢</small>'+
+      '<a class="btn btn-main" href="'+BASE+L.url+hash+'">تابع من حيث توقفت</a></div>';
+  top.appendChild(w);
+  var b=w.querySelector('.rmk-b'), pnl=w.querySelector('.rmk-p');
+  function set(on){ pnl.hidden=!on; b.setAttribute('aria-expanded',on); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); set(pnl.hidden); });
+  document.addEventListener('click',function(e){ if(!w.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+}
+
+/* الوضع الليلي: يتبع إعداد الجهاز، ويمكن تبديله ويُحفظ الاختيار */
+function themeBtn(){
+  var top=document.querySelector('.top'); if(!top) return;
+  var H=document.documentElement, mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function dark(){ var t=H.getAttribute('data-theme'); return t ? t==='dark' : !!(mq&&mq.matches); }
+  var b=document.createElement('button'); b.type='button'; b.className='thm';
+  b.innerHTML='<svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>'+
+              '<svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>';
+  function lab(){ b.setAttribute('aria-label', dark()?'الوضع النهاري':'الوضع الليلي'); b.title=b.getAttribute('aria-label'); }
+  b.addEventListener('click',function(){ var t=dark()?'light':'dark'; H.setAttribute('data-theme',t); try{localStorage.setItem('usul-theme',t)}catch(e){} lab(); });
+  if(mq&&mq.addEventListener) mq.addEventListener('change',lab);
+  lab(); top.appendChild(b);
+}
+
+document.addEventListener('DOMContentLoaded',function(){ glueNodes(document.body); home(); lesson(); audio(); resumeMark(); themeBtn(); glueNodes(document.getElementById('index')); glueNodes(document.getElementById('side-index')); });
 })();
