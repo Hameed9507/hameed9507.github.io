@@ -247,7 +247,7 @@ function lesson(){
         '<p>أجبت عن '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';
       if(TEST && wrong.length){
         var ls=[]; wrong.forEach(function(k){ var n=Q[k].l; if(ls.indexOf(n)<0) ls.push(n); }); ls.sort(function(a,b){return a-b});
-        h+='<p>راجع هذه الدروس: '+ls.map(function(n){return '<a href="'+BASE+LESSONS[n].url+'">'+ar(n)+'</a>'}).join('، ')+'</p>';
+        h+='<p>راجع هذه الدروس<br><span style="white-space:nowrap">'+ls.map(function(n){return '<a href="'+BASE+LESSONS[n].url+'">'+ar(n)+'</a>'}).join('، ')+'</span></p>';
       }
     }else{
       h+='<div class="big">'+(wrong.length?'بقي ما تحتاج إلى مراجعته':'أحسنت، صوّبت ما أخطأت فيه')+'</div>';
