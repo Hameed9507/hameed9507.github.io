@@ -269,10 +269,10 @@
     // آخر كلمتين لا تفترقان، فلا تبقى كلمة وحدها في سطر
     var g2 = function (t) { if (t.length <= 22) return t.replace(/ /g, '\u00A0'); var i = t.lastIndexOf(' '); return i > 0 && t.length - i <= 12 ? t.slice(0, i) + '\u00A0' + t.slice(i + 1) : t; };
     var pg = function (c) { return 'ص ' + AD(c.p) + (c.p2 ? ' و' + AD(c.p2) : '') + (c.tkp && c.tkp !== c.p ? '، والتخريج ص ' + AD(c.tkp) : ''); };
-    // الدليل في سطر واحد: النص ثم التخريج، بوسم واحد. واسم الحديث (nq) بلا علامتي تنصيص لأنه ليس لفظًا منقولًا
+    // الدليل في سطر واحد: النص ثم التخريج برقمه. واسم الحديث (nq) بلا علامتي تنصيص لأنه ليس لفظًا منقولًا
     var dal = function (c) {
       return '<span class="zq zone"><span class="zseg">' + (c.nq ? '' : '«') + esc(c.q) + (c.nq ? '' : '»') + '،</span> <span class="zseg">' + esc(c.tk) + '</span></span>' +
-        '<span class="zp">' + pg(c) + '<span class="zcut">مختصر</span></span>';
+        '<span class="zp">' + pg(c) + '</span>';
     };
     var cell = function (c) {
       if (c.tk) return dal(c);
