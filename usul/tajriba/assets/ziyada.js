@@ -115,7 +115,7 @@
   function glue(h) {
     GP.forEach(function (r) { h = h.replace(r, '$1 $2'); });
     h = h.replace(/ ((?:<[^>]+>)*ﷺ)/g, ' $1');
-    var i = h.lastIndexOf(' '); if (i > 0 && h.indexOf('<', i) < 0 && h.length - i < 14) h = h.slice(0, i) + ' ' + h.slice(i + 1);
+    var i = h.lastIndexOf(' '); if (i > 0 && h.slice(i).replace(/<[^>]+>/g, '').length < 14) h = h.slice(0, i) + ' ' + h.slice(i + 1);
     return h;
   }
   function hl(text, qs) {
@@ -144,14 +144,16 @@
     var G = [], at = {};
     list.forEach(function (x) { var g = at[x[0]]; if (!g) { g = at[x[0]] = { n: x[0], ks: [] }; G.push(g); } if (g.ks.length < 3) g.ks.push(x[1]); });
     return G.map(function (g) {
-      var e = LES[g.n], url = lessonUrl(g.n);
+      var e = LES[g.n], url = lessonUrl(g.n), best = g.ks[0];
+      // بنود «من المراجعة» أولًا ثم «تذكّر»، ويبقى ترتيب الصلة داخل كل نوع
+      g.ks = g.ks.filter(function (k) { return k[0] !== 'c'; }).concat(g.ks.filter(function (k) { return k[0] === 'c'; }));
       return '<article class="sx-c"><div class="sx-h"><b>' + AD(e.n) + '</b><span><strong>' + esc(e.t) + '</strong><small>الدرس ' + ORD[e.n - 1] + '</small></span></div>' +
         g.ks.map(function (k) {
           var x = itemText(e, k), isC = k[0] === 'c';
           return '<div class="sx-i"><span class="sx-tag">' + (isC ? 'تذكّر' : 'من المراجعة') + '</span>' +
             '<p class="sx-t">' + glue(isC ? '<b>' + hl(x[0], qs) + '</b> ' + hl(x[1], qs) : '<b>' + hl(x[0], qs) + '</b>، ' + hl(x[1], qs)) + '</p></div>';
         }).join('') +
-        '<div class="sx-a"><a class="sx-w" href="' + url + '#' + g.ks[0] + '" data-n="' + e.n + '" data-k="' + g.ks[0] + '">افتح الدرس على هذه المسألة</a></div></article>';
+        '<div class="sx-a"><a class="sx-w" href="' + url + '#' + best + '" data-n="' + e.n + '" data-k="' + best + '">افتح الدرس على هذه المسألة</a></div></article>';
     }).join('');
   }
   function words(n) { return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : AD(n) + ' دروس'; }

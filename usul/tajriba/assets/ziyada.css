@@ -126,3 +126,13 @@ html[data-theme=dark] .zfm section{background:var(--card)}
 
 @media(prefers-reduced-motion:reduce){.zrel.zw .zrc{opacity:1;transform:none}.zhit{animation:none}}
 @media print{.zsx,.zsh,.zshc,.zrel,.sx{display:none!important}.zfarq .zfb{display:block}}
+
+/* «تابع الدرس» لا يغطي زر البحث: لا ينكمش غلافه، وفي الشاشات الضيقة يصير أيقونة وحدها (والاسم باقٍ لقارئ الشاشة) */
+.rmk{flex:none}
+@media (max-width:520px){
+  .rmk-b{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;gap:0;border-radius:50%}
+  .rmk-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+}
+/* شارة «نسخة تجريبية» موجودة في التجربة وحدها، فلا يعمل هذا في الموقع المنشور */
+@media (max-width:600px){.top:has(.trial) > a:not(:first-child){display:none}}
+.top:has(.trial) > a{min-width:0;overflow:hidden;text-overflow:ellipsis}
