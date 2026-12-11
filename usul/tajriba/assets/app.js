@@ -302,7 +302,7 @@ function lesson(){
     var b=e.target.closest('.fb'); if(!b) return;
     var where='ثلاثة الأصول · الدرس '+ar(N)+' · '+b.getAttribute('data-where');
     if(FEEDBACK_PREFILL){ window.open(FEEDBACK_PREFILL.replace('{WHERE}',encodeURIComponent(where)),'_blank','noopener'); return; }
-    copy(where,'نُسخ موضع الفقرة، الصقه في ملاحظتك');
+    copy(where,'نُسخ موضع الفقرة، ألصقه في ملاحظتك');
     setTimeout(function(){window.open(FEEDBACK_URL,'_blank','noopener')},500);
   });
 

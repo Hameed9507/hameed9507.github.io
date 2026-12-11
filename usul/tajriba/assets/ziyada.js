@@ -268,23 +268,33 @@
   if (F && F.n === N && sharh) {
     // آخر كلمتين لا تفترقان، فلا تبقى كلمة وحدها في سطر
     var g2 = function (t) { if (t.length <= 22) return t.replace(/ /g, '\u00A0'); var i = t.lastIndexOf(' '); return i > 0 && t.length - i <= 12 ? t.slice(0, i) + '\u00A0' + t.slice(i + 1) : t; };
-    var cell = function (c) {
-      // الدليل في سطر واحد: النص ثم التخريج، بوسم واحد
-      if (c.tk) return '<span class="zq zone"><span class="zseg">«' + esc(c.q) + '»،</span> <span class="zseg">' + esc(c.tk) + '</span></span>' +
-        '<span class="zp">ص ' + AD(c.p) + (c.tkp && c.tkp !== c.p ? '، والتخريج ص ' + AD(c.tkp) : '') + '<span class="zcut">مختصر</span></span>';
-      return '<span class="zq">' + (c.q.indexOf('|') >= 0 ? c.q.split('|').map(function (x, i, a) { return '<span class="zseg">' + (i ? '' : '«') + esc(x) + (i === a.length - 1 ? '»' : '') + '</span>'; }).join(' ') : '«' + esc(g2(c.q)) + '»') + (c.matn ? '<span class="zmt">من نص المتن</span>' : '') + (c.cut ? '<span class="zcut">مختصر</span>' : '') + '</span>' +
-        (c.tk ? '<span class="zq">' + esc(g2(c.tk)) + '<span class="zcut">مختصر</span></span>' : '') +
-        '<span class="zp">ص ' + AD(c.p) + (c.tkp && c.tkp !== c.p ? '، والتخريج ص ' + AD(c.tkp) : '') + '</span>';
+    var pg = function (c) { return 'ص ' + AD(c.p) + (c.p2 ? ' و' + AD(c.p2) : '') + (c.tkp && c.tkp !== c.p ? '، والتخريج ص ' + AD(c.tkp) : ''); };
+    // الدليل في سطر واحد: النص ثم التخريج، بوسم واحد. واسم الحديث (nq) بلا علامتي تنصيص لأنه ليس لفظًا منقولًا
+    var dal = function (c) {
+      return '<span class="zq zone"><span class="zseg">' + (c.nq ? '' : '«') + esc(c.q) + (c.nq ? '' : '»') + '،</span> <span class="zseg">' + esc(c.tk) + '</span></span>' +
+        '<span class="zp">' + pg(c) + '<span class="zcut">مختصر</span></span>';
     };
+    var cell = function (c) {
+      if (c.tk) return dal(c);
+      return '<span class="zq">' + (c.q.indexOf('|') >= 0 ? c.q.split('|').map(function (x, i, a) { return '<span class="zseg">' + (i ? '' : '«') + esc(x) + (i === a.length - 1 ? '»' : '') + '</span>'; }).join(' ') : '«' + esc(g2(c.q)) + '»') + (c.matn ? '<span class="zmt">من نص المتن</span>' : '') + (c.cut ? '<span class="zcut">مختصر</span>' : '') + '</span>' +
+        '<span class="zp">' + pg(c) + '</span>' +
+        // دليل على ما في الخانة (كدليل العدد خمسة) يأتي تحتها بفاصل
+        (c.d ? '<span class="zsub"><span class="zsl">ودليله</span>' + dal(c.d) + '</span>' : '');
+    };
+    var same = function (x, y) { return x && y && x.q === y.q && x.tk === y.tk && x.p === y.p; };
+    // صف خلاياه كلها واحدة: في الجوال يأتي مرة واحدة تحت المراتب، لا مكررًا في كل مرتبة
+    var whole = function (r) { return r[1].every(function (c) { return same(c, r[1][0]); }); };
     var t = '<table class="zft"><thead><tr><td></td>' + F.cols.map(function (c) { return '<th scope="col">' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
       F.rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r[1].map(function (c, j) {
         // خليتان متتاليتان بالنص نفسه تُدمجان في خلية واحدة، فيأتي السطر كاملًا دون تكرار
-        var p = r[1][j - 1], same = function (x, y) { return x && y && x.q === y.q && x.tk === y.tk && x.p === y.p; };
+        var p = r[1][j - 1];
         if (same(p, c)) return '';
         var n = 1; while (same(c, r[1][j + n])) n++;
         return '<td' + (n > 1 ? ' colspan="' + n + '" class="zspan"' : '') + '>' + cell(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
     var m = '<div class="zfm">' + F.cols.map(function (c, j) {
-      return '<section><h4>' + c + '</h4><dl>' + F.rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + cell(r[1][j]) + '</dd></div>'; }).join('') + '</dl></section>';
+      return '<section><h4>' + c + '</h4><dl>' + F.rows.filter(function (r) { return !whole(r); }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + cell(r[1][j]) + '</dd></div>'; }).join('') + '</dl></section>';
+    }).join('') + F.rows.filter(whole).map(function (r) {
+      return '<section class="zall"><h4>' + r[0] + ' على المراتب الثلاث</h4><div class="zalld">' + cell(r[1][0]) + '</div></section>';
     }).join('') + '</div>';
     var d = document.createElement('details'); d.className = 'zfarq'; d.id = 'maratib';
     d.innerHTML = '<summary><span style="flex:1"><strong>' + F.t + '</strong><small>«' + F.sub + '» ص ' + AD(F.subp) + '</small></span><span class="zfa"><span class="zo">افتح المقارنة</span><span class="zc">أغلق</span>' + I.dn + '</span></summary>' +

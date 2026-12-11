@@ -136,3 +136,11 @@ html[data-theme=dark] .zfm section{background:var(--card)}
 /* شارة «نسخة تجريبية» موجودة في التجربة وحدها، فلا يعمل هذا في الموقع المنشور */
 @media (max-width:600px){.top:has(.trial) > a:not(:first-child){display:none}}
 .top:has(.trial) > a{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* دليل تحت الخانة (دليل العدد خمسة) بفاصل خفيف */
+.zsub{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.zsl{display:block;font-size:12.5px;color:var(--gold-ink);font-weight:700;line-height:1.6}
+html[data-theme=dark] .zsl{color:var(--gold)}
+/* صف واحد للمراتب الثلاث في الجوال */
+.zfm .zall{text-align:center}
+.zfm .zall h4{font-size:17px}
+.zalld{font:400 15.5px/1.8 'Noto Naskh Arabic',serif}
