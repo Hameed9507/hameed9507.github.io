@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ورقة عمل: البعث والحساب · ثلاثة الأصول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+/* ورقة العمل: خلفية بيضاء، والزيتوني والذهبي في اللمسات فقط، والذهبي يُغمَّق في الطباعة ليبقى واضحًا بالأبيض والأسود */
+:root{--a:#2D4634;--g:#B09149;--gp:#6E5621;--ink:#1B211A;--mute:#3A4438}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E8EBE2;color:var(--ink);font:400 12.5pt/1.8 'Noto Naskh Arabic',Amiri,serif}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:flex-start;padding:10px;background:#F3F4EE;border-bottom:2px solid var(--g)}
+.bar button,.bar a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--a);background:#fff;color:var(--a);font:600 15.5px 'Noto Naskh Arabic',serif;text-decoration:none;cursor:pointer}
+.bar button.main{background:var(--a);color:#fff}
+.bar svg{width:19px;height:19px;flex:none}
+.bar label{display:inline-flex;align-items:center;gap:6px;font:400 14.5px 'Noto Naskh Arabic',serif;color:var(--mute);min-height:40px;cursor:pointer}
+.bar input{width:19px;height:19px;accent-color:var(--a)}
+.bar .grp{display:flex;flex-direction:column;align-items:center}
+.sheet{width:min(210mm,100%);min-height:297mm;margin:14px auto;padding:14mm 15mm;background:#fff;box-shadow:0 2px 14px rgba(36,44,35,.16)}
+@media(max-width:600px){.sheet{padding:7mm 6mm;min-height:0}body{font-size:12pt}}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:2px solid var(--g)}
+.br b{display:block;font:700 24pt/1.15 Amiri,serif;color:var(--a)}
+.br .sb{display:block;font:700 12pt/1.5 'Noto Naskh Arabic',serif;color:var(--gp)}
+.qr{margin:0;text-align:center;flex:none}
+.qr svg{width:20mm;height:20mm;display:block;margin:0 auto}
+.qr figcaption{font:400 8pt 'Noto Naskh Arabic',serif;color:var(--mute);margin-top:2px}
+.tt{text-align:center;margin:6px 0 4px}
+.tt small{display:block;font:400 10.5pt 'Noto Naskh Arabic',serif;color:var(--mute)}
+.tt h1{font:700 21pt/1.3 Amiri,serif;margin:0;color:var(--a);text-wrap:balance}
+.who{display:flex;flex-wrap:wrap;column-gap:6mm;row-gap:1mm;margin:2px 0 4px;font:600 11.5pt 'Noto Naskh Arabic',serif}
+.who .f{display:flex;align-items:flex-end;gap:5px;flex:1 1 40%}.who .fn{flex:1 1 55%}.who .f:nth-child(2){flex:0 1 35%}
+.who i{flex:1;border-bottom:1.5px dotted #000;height:7mm}
+.who .fg i{flex:0 0 16mm}.who .nw{white-space:nowrap}
+@media screen and (max-width:600px){body:not(.ms) .who .fn{flex-basis:100%}body:not(.ms) .who .f:nth-child(2){flex:1 1 40%}}
+h2{font:700 13.5pt 'Noto Naskh Arabic',serif;margin:8px 0 3px;padding:0 0 3px;color:var(--a);border-bottom:1.5px solid var(--g);break-after:avoid}
+.qs,.ky,.it{list-style:none;margin:0;padding:0}
+.qs>li,.ky>li{display:flex;gap:9px;padding:calc(4px * var(--k,1)) 0;border-bottom:1px solid #DADDD5;break-inside:avoid}
+.n{flex:none;width:calc(7mm * var(--k,1));height:calc(7mm * var(--k,1));border:1.6px solid var(--a);color:var(--a);border-radius:50%;display:grid;place-items:center;font:700 calc(10.5pt * var(--k,1)) 'Noto Naskh Arabic',serif;margin-top:3px}
+.qs>li>div,.ky>li>div{flex:1;min-width:0}
+.qs p{margin:0;font:700 calc(12.5pt * var(--k,1))/1.55 'Noto Naskh Arabic',serif;color:#000;text-wrap:pretty}
+.op{list-style:none;margin:0;padding:0;display:grid;column-gap:5mm;row-gap:0}
+.op.g4{grid-template-columns:repeat(4,1fr)}.op.g2{grid-template-columns:1fr 1fr}.op.w{display:flex;flex-wrap:wrap;column-gap:7mm}
+@media screen and (max-width:600px){body:not(.ms) .op.g4{grid-template-columns:1fr 1fr}body:not(.ms) .op.g2{grid-template-columns:1fr}}
+.op li{display:flex;gap:1.5mm;align-items:baseline;font:400 calc(12pt * var(--k,1))/1.5 'Noto Naskh Arabic',serif;text-wrap:pretty}
+.l{flex:none;font:700 calc(12pt * var(--k,1)) 'Noto Naskh Arabic',serif;color:#000;min-width:6.5mm;text-align:center}
+.it{columns:2;column-gap:9mm}
+.it li{display:flex;gap:6px;break-inside:avoid;padding:calc(2px * var(--k,1)) 0;font:400 calc(11.5pt * var(--k,1))/1.7 'Noto Naskh Arabic',serif;text-wrap:pretty}
+.it b{flex:none;min-width:5mm;color:var(--gp);font-weight:700}
+.it strong,.tz strong{color:var(--a)}
+.tz{margin-top:calc(8px * var(--k,1));border:1.6px solid var(--g);border-radius:3mm;padding:4px 12px 7px;break-inside:avoid}
+.tz h3{margin:0 0 2px;font:700 calc(15pt * var(--k,1)) Amiri,serif;color:var(--a)}
+.tz ul{margin:0;padding-inline-start:18px}
+.tz li{padding:calc((var(--k,1) - 1) * 3px) 0;font:400 calc(11.5pt * var(--k,1))/1.7 'Noto Naskh Arabic',serif;text-wrap:pretty}
+.src{font:400 calc(10pt * var(--k,1))/1.6 'Noto Naskh Arabic',serif;color:var(--mute);margin:8px 0 0;text-wrap:balance}
+.ft{margin-top:8px;padding-top:5px;border-top:1px solid var(--g);font:400 9.5pt 'Noto Naskh Arabic',serif;text-align:center;color:var(--mute);text-wrap:balance}
+.ft .url{white-space:nowrap}
+.kq{margin:0;font:700 calc(11.5pt * var(--k,1))/1.6 'Noto Naskh Arabic',serif;text-wrap:pretty}
+.ka{margin:1px 0 0;display:flex;gap:2mm;align-items:baseline;font:700 calc(11.5pt * var(--k,1))/1.6 'Noto Naskh Arabic',serif;color:var(--a)}
+.ka .l{color:var(--a)}
+.kx{margin:0;font:400 calc(10pt * var(--k,1))/1.55 'Noto Naskh Arabic',serif;color:var(--mute);text-wrap:pretty}
+.kk{display:flex;flex-wrap:wrap;justify-content:center;margin:6px 0 4px;border:1.5px solid var(--g);border-radius:2mm;overflow:hidden}
+.kk span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;text-align:center;border-inline-start:1px solid #D5DBD0}
+.kk span:first-child{border-inline-start:0}
+.kk i{font:400 9.5pt 'Noto Naskh Arabic',serif;font-style:normal;color:var(--mute);border-bottom:1px solid #D5DBD0;padding:1px 0}
+.kk b{font:700 13pt 'Noto Naskh Arabic',serif;color:var(--a);padding:1px 0}
+.saw{font-family:Amiri,serif}
+.sum h2{font-size:calc(13.5pt * var(--k,1))}
+@media(max-width:600px){.it{columns:1}}
+body.nosum .stu .sum,body.nosum .stu .n1{display:none}
+@media screen and (max-width:600px){.bar{position:static}}
+/* وضع القياس: يحاكي عرض صفحة A4 المطبوعة ليُحسب حجم الخط الذي يملأ الصفحة */
+body.ms .sheet{width:186mm!important;padding:0!important;margin:0!important;min-height:0!important;box-shadow:none}
+body.ms .bar{display:none}
+body.ms .sum.one .it{columns:1}
+@page{size:A4;margin:11mm 12mm 13mm}
+@media print{
+ :root{--g:var(--gp)}
+ body{background:#fff}
+ .bar{display:none}
+ .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+ body.p-stu .key,body.p-key .stu{display:none}
+ .sheet+.sheet{break-before:page}
+ .it{columns:2}
+ .sum.one .it{columns:1}
+ .sum{break-before:page}
+}
+</style>
+</head>
+<body>
+<nav class="bar"><div class="grp"><button class="main" type="button" data-p="stu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>اطبع ورقة الطالب</button><label><input type="checkbox" id="sum" checked>مع ملخص الدرس</label></div><button type="button" data-p="key"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>اطبع نموذج الإجابة</button><a href="../">عُد إلى الدرس</a></nav>
+<section class="sheet stu"><div class="p1"><header class="hd"><div class="br"><b>ثلاثة الأصول</b><span class="sb">ورقة عمل</span></div><figure class="qr"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#000000" d="M0 0.5h7m1 0h2m1 0h4m1 0h2m1 0h3m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h3m2 0h1m2 0h1m1 0h1m4 0h2m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m2 0h2m5 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m2 0h3m3 0h3m3 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h3m6 0h1m2 0h1m2 0h1M0 8.5h1m1 0h2m1 0h3m2 0h2m2 0h1m1 0h4m1 0h2m3 0h1m2 0h1m1 0h2M4 9.5h2m3 0h1m1 0h1m2 0h1m3 0h3m1 0h2m2 0h2m1 0h2m1 0h1M1 10.5h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m3 0h4m2 0h3m2 0h1M0 11.5h4m1 0h1m1 0h1m1 0h3m1 0h3m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1M0 12.5h5m1 0h2m1 0h2m1 0h1m5 0h1m2 0h1m3 0h1m1 0h3m1 0h2M7 13.5h6m3 0h1m1 0h1m2 0h1m5 0h1m2 0h2M3 14.5h2m1 0h2m3 0h1m2 0h3m5 0h1m3 0h1m2 0h2M0 15.5h2m1 0h1m5 0h2m1 0h1m3 0h1m1 0h5m2 0h3m1 0h2M0 16.5h1m1 0h3m1 0h2m3 0h1m2 0h2m2 0h4m1 0h1m1 0h2m1 0h1m1 0h1M7 17.5h1m5 0h3m1 0h2m1 0h2m1 0h4m1 0h2m1 0h2M2 18.5h1m1 0h3m1 0h3m1 0h1m1 0h4m4 0h1m4 0h2m1 0h2M2 19.5h1m1 0h2m1 0h8m4 0h1m1 0h1m1 0h2m3 0h1m2 0h2M1 20.5h3m2 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h2M0 21.5h1m2 0h2m6 0h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h1M2 22.5h2m2 0h1m2 0h2m1 0h3m1 0h3m3 0h3m3 0h2m1 0h2M1 23.5h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m1 0h2m3 0h3m3 0h1m1 0h2M0 24.5h1m3 0h1m1 0h1m1 0h5m2 0h1m1 0h1m5 0h6m2 0h2M8 25.5h3m1 0h1m1 0h4m1 0h2m1 0h3m3 0h2m1 0h1M0 26.5h7m1 0h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m3 0h3m1 0h1m2 0h6m3 0h5M0 28.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h3m2 0h1m3 0h1m3 0h2M0 30.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h1m2 0h1m1 0h2m1 0h2M0 31.5h1m5 0h1m2 0h1m1 0h1m2 0h4m1 0h1m3 0h2m1 0h3m3 0h1M0 32.5h7m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m5 0h1m1 0h1"/></svg>
+<figcaption>امسح الرمز لقراءة الدرس</figcaption></figure></header>
+<div class="tt"><small>الدرس الحادي عشر من اثني عشر</small><h1>البعث والحساب</h1></div>
+<div class="who"><span class="f fn"><span>الاسم:</span><i></i></span><span class="f"><span>الفصل:</span><i></i></span><span class="f"><span>التاريخ:</span><i></i></span><span class="f fg"><span>الدرجة:</span><i></i><span class="nw">من ١٠</span></span></div>
+<h2><span class="n1">أولًا: </span>ضع دائرة حول حرف الإجابة الصحيحة</h2>
+<ol class="qs"><li><b class="n">١</b><div><p>ما الدليل الذي ذكره المتن على أن الناس إذا ماتوا يُبعثون؟</p><ul class="op w"><li><span class="l">أ</span><span>﴿مِنْهَا خَلَقْنَاكُمْ وَفِيهَا نُعِيدُكُمْ وَمِنْهَا نُخْرِجُكُمْ تَارَةً أُخْرَى﴾</span></li><li><span class="l">ب</span><span>﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾</span></li><li><span class="l">ج</span><span>﴿يَا عِبَادِيَ الَّذِينَ آمَنُوا إِنَّ أَرْضِي وَاسِعَةٌ﴾</span></li><li><span class="l">د</span><span>﴿قُلْ يَا أَيُّهَا النَّاسُ إِنِّي رَسُولُ اللَّهِ إِلَيْكُمْ جَمِيعًا﴾</span></li></ul></div></li><li><b class="n">٢</b><div><p>ما معنى ﴿وَفِيهَا نُعِيدُكُمْ﴾ كما قال الشيخ؟</p><ul class="op w"><li><span class="l">أ</span><span>بالدفن بعد الموت</span></li><li><span class="l">ب</span><span>بالرجوع إلى الدنيا بعد الموت</span></li><li><span class="l">ج</span><span>بالبعث يوم القيامة</span></li><li><span class="l">د</span><span>بالنوم في كل ليلة</span></li></ul></div></li><li><b class="n">٣</b><div><p>ما النتيجة من إرسال الرسل كما قال الشيخ؟</p><ul class="op w"><li><span class="l">أ</span><span>أن تُعمَر الدنيا وحدها</span></li><li><span class="l">ب</span><span>أن يعمل الإنسان ليوم البعث والنشور</span></li><li><span class="l">ج</span><span>أن يكثر الجدال بين الناس</span></li><li><span class="l">د</span><span>أن يعرف الناس أخبار الأمم الماضية فقط</span></li></ul></div></li><li><b class="n">٤</b><div><p>ماذا يكون حال الناس بعد البعث؟</p><ul class="op w"><li><span class="l">أ</span><span>يُعادون إلى الدنيا ليعملوا من جديد</span></li><li><span class="l">ب</span><span>يُجازَون بأنسابهم وأموالهم</span></li><li><span class="l">ج</span><span>يُتركون بلا حساب ولا جزاء</span></li><li><span class="l">د</span><span>يحاسَبون ويجازَون بأعمالهم</span></li></ul></div></li><li><b class="n">٥</b><div><p>عمل رجل حسنة. ما أقل ما يُجزى به عليها؟</p><ul class="op g4"><li><span class="l">أ</span><span>عشر أمثالها</span></li><li><span class="l">ب</span><span>مثلها</span></li><li><span class="l">ج</span><span>خمسة أمثالها</span></li><li><span class="l">د</span><span>ثلاثة أمثالها</span></li></ul></div></li><li><b class="n">٦</b><div><p>إن جوزي رجل على سيئة عملها، فبكم يُجزى عليها؟</p><ul class="op g4"><li><span class="l">أ</span><span>بسبعين مثلها</span></li><li><span class="l">ب</span><span>بمثلها لا أكثر</span></li><li><span class="l">ج</span><span>بعشر أمثالها</span></li><li><span class="l">د</span><span>بمثليها</span></li></ul></div></li><li><b class="n">٧</b><div><p>ما حكم من كذّب بالبعث؟</p><ul class="op g2"><li><span class="l">أ</span><span>كافر</span></li><li><span class="l">ب</span><span>آثم إثمًا صغيرًا</span></li><li><span class="l">ج</span><span>لا شيء عليه إن صلّى وصام</span></li><li><span class="l">د</span><span>فاسق غير كافر</span></li></ul></div></li><li><b class="n">٨</b><div><p>بأيّ آية استدل المتن في مسألة التكذيب بالبعث؟</p><ul class="op w"><li><span class="l">أ</span><span>﴿لِيَجْزِيَ الَّذِينَ أَسَاءُوا بِمَا عَمِلُوا﴾</span></li><li><span class="l">ب</span><span>﴿وَاللَّهُ أَنْبَتَكُمْ مِنَ الْأَرْضِ نَبَاتًا﴾</span></li><li><span class="l">ج</span><span>﴿إِنَّكَ مَيِّتٌ وَإِنَّهُمْ مَيِّتُونَ﴾</span></li><li><span class="l">د</span><span>﴿زَعَمَ الَّذِينَ كَفَرُوا أَنْ لَنْ يُبْعَثُوا قُلْ بَلَى وَرَبِّي لَتُبْعَثُنَّ﴾</span></li></ul></div></li><li><b class="n">٩</b><div><p>أيّ هذه الأدلة ذكره الشيخ في شهادة العقل على إمكان البعث؟</p><ul class="op w"><li><span class="l">أ</span><span>أن الإنسان يتمنى البقاء بعد موته</span></li><li><span class="l">ب</span><span>أن خلق السماوات والأرض أكبر من خلق الناس، فالقادر عليه قادر على إعادتهم</span></li><li><span class="l">ج</span><span>أن أكثر الناس يؤمنون بالبعث</span></li><li><span class="l">د</span><span>أن الرؤى في المنام تدل على البعث</span></li></ul></div></li><li><b class="n">١٠</b><div><p>ماذا يلزم لو لم يكن بعثٌ بعد الموت كما قال الشيخ؟</p><ul class="op w"><li><span class="l">أ</span><span>أن تتوقف حياة الناس في الدنيا</span></li><li><span class="l">ب</span><span>أن تكون الأرض بلا نبات</span></li><li><span class="l">ج</span><span>أن يكون خلق الناس عبثًا لا حكمة منه</span></li><li><span class="l">د</span><span>ألا يكون للأنبياء أتباع</span></li></ul></div></li></ol></div>
+<div class="sum">
+<h2>ثانيًا: ملخص الدرس</h2>
+<ol class="it"><li><b>١</b><span><strong>البعث</strong> الناس إذا ماتوا يبعثهم الله أحياء للجزاء، ودليله آية طه وآيتا سورة نوح</span></li><li><b>٢</b><span><strong>الحساب والجزاء</strong> بعد البعث يحاسَب الناس ويجازَون بأعمالهم، الحسنة بعشر أمثالها إلى أضعاف كثيرة، والسيئة بمثلها</span></li><li><b>٣</b><span><strong>حكم المكذّب</strong> من كذّب بالبعث كفر، ودليله آية التغابن</span></li><li><b>٤</b><span><strong>إقناع المنكرين</strong> بتواتر النقل عن الرسل، وشهادة العقل، وشهادة الحس والواقع، واقتضاء الحكمة</span></li></ol>
+<div class="tz"><h3>تذكّر</h3><ul><li><strong>ما الدليل على أن الناس إذا ماتوا يُبعثون؟</strong> قوله تعالى: ﴿مِنْهَا خَلَقْنَاكُمْ وَفِيهَا نُعِيدُكُمْ وَمِنْهَا نُخْرِجُكُمْ تَارَةً أُخْرَى﴾، وقوله: ﴿وَاللَّهُ أَنْبَتَكُمْ مِنَ الْأَرْضِ نَبَاتًا ثُمَّ يُعِيدُكُمْ فِيهَا وَيُخْرِجُكُمْ إِخْرَاجًا﴾.</li><li><strong>ما معنى ﴿مِنْهَا خَلَقْنَاكُمْ وَفِيهَا نُعِيدُكُمْ﴾؟</strong> من الأرض خلقناكم حين خُلق آدم من تراب، وفيها نعيدكم بالدفن بعد الموت.</li><li><strong>ماذا يكون بعد البعث؟</strong> يحاسَب الناس ويجازَون بأعمالهم.</li><li><strong>بكم تُجزى الحسنة؟ وإن جوزي العبد بسيئته فبكم يُجزى؟</strong> الحسنة بعشر أمثالها إلى سبعمائة ضعف إلى أضعاف كثيرة، والسيئة بمثلها لا أكثر.</li><li><strong>ما حكم من كذّب بالبعث؟ وما دليله؟</strong> كافر، ودليله: ﴿زَعَمَ الَّذِينَ كَفَرُوا أَنْ لَنْ يُبْعَثُوا قُلْ بَلَى وَرَبِّي لَتُبْعَثُنَّ﴾.</li><li><strong>بماذا يُقنَع منكر البعث؟</strong> بتواتر النقل عن الرسل، وشهادة العقل، وشهادة الحس والواقع، واقتضاء الحكمة.</li></ul></div>
+<p class="src">الشرح مستفاد من «شرح ثلاثة الأصول» للشيخ محمد بن صالح العثيمين رحمه الله</p></div>
+<footer class="ft">إعداد: حميد بن علي هزازي · <bdi dir="ltr" class="url">hameed9507.github.io/usul/tajriba/d11</bdi></footer></section>
+<section class="sheet key"><header class="hd"><div class="br"><b>ثلاثة الأصول</b><span class="sb">نموذج الإجابة للمعلم</span></div><figure class="qr"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#000000" d="M0 0.5h7m1 0h2m1 0h4m1 0h2m1 0h3m1 0h1m2 0h7M0 1.5h1m5 0h1m1 0h3m2 0h1m2 0h1m1 0h1m4 0h2m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m2 0h2m5 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m2 0h3m3 0h3m3 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h3m6 0h1m2 0h1m2 0h1M0 8.5h1m1 0h2m1 0h3m2 0h2m2 0h1m1 0h4m1 0h2m3 0h1m2 0h1m1 0h2M4 9.5h2m3 0h1m1 0h1m2 0h1m3 0h3m1 0h2m2 0h2m1 0h2m1 0h1M1 10.5h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m3 0h4m2 0h3m2 0h1M0 11.5h4m1 0h1m1 0h1m1 0h3m1 0h3m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1M0 12.5h5m1 0h2m1 0h2m1 0h1m5 0h1m2 0h1m3 0h1m1 0h3m1 0h2M7 13.5h6m3 0h1m1 0h1m2 0h1m5 0h1m2 0h2M3 14.5h2m1 0h2m3 0h1m2 0h3m5 0h1m3 0h1m2 0h2M0 15.5h2m1 0h1m5 0h2m1 0h1m3 0h1m1 0h5m2 0h3m1 0h2M0 16.5h1m1 0h3m1 0h2m3 0h1m2 0h2m2 0h4m1 0h1m1 0h2m1 0h1m1 0h1M7 17.5h1m5 0h3m1 0h2m1 0h2m1 0h4m1 0h2m1 0h2M2 18.5h1m1 0h3m1 0h3m1 0h1m1 0h4m4 0h1m4 0h2m1 0h2M2 19.5h1m1 0h2m1 0h8m4 0h1m1 0h1m1 0h2m3 0h1m2 0h2M1 20.5h3m2 0h4m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h2M0 21.5h1m2 0h2m6 0h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m1 0h1M2 22.5h2m2 0h1m2 0h2m1 0h3m1 0h3m3 0h3m3 0h2m1 0h2M1 23.5h1m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m1 0h2m3 0h3m3 0h1m1 0h2M0 24.5h1m3 0h1m1 0h1m1 0h5m2 0h1m1 0h1m5 0h6m2 0h2M8 25.5h3m1 0h1m1 0h4m1 0h2m1 0h3m3 0h2m1 0h1M0 26.5h7m1 0h1m3 0h1m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1M0 27.5h1m5 0h1m1 0h1m3 0h3m1 0h1m2 0h6m3 0h5M0 28.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h6m1 0h1m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h3m2 0h1m3 0h1m3 0h2M0 30.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3m1 0h1m2 0h1m1 0h2m1 0h2M0 31.5h1m5 0h1m2 0h1m1 0h1m2 0h4m1 0h1m3 0h2m1 0h3m3 0h1M0 32.5h7m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m5 0h1m1 0h1"/></svg>
+<figcaption>امسح الرمز لقراءة الدرس</figcaption></figure></header>
+<div class="tt"><small>الدرس الحادي عشر من اثني عشر</small><h1>البعث والحساب</h1></div>
+<div class="kk" aria-label="مفتاح الإجابات"><span><i>١</i><b>أ</b></span><span><i>٢</i><b>أ</b></span><span><i>٣</i><b>ب</b></span><span><i>٤</i><b>د</b></span><span><i>٥</i><b>أ</b></span><span><i>٦</i><b>ب</b></span><span><i>٧</i><b>أ</b></span><span><i>٨</i><b>د</b></span><span><i>٩</i><b>ب</b></span><span><i>١٠</i><b>ج</b></span></div>
+<ol class="ky"><li><b class="n">١</b><div><p class="kq">ما الدليل الذي ذكره المتن على أن الناس إذا ماتوا يُبعثون؟</p><p class="ka"><span class="l">أ</span><span>﴿مِنْهَا خَلَقْنَاكُمْ وَفِيهَا نُعِيدُكُمْ وَمِنْهَا نُخْرِجُكُمْ تَارَةً أُخْرَى﴾</span></p><p class="kx">في المتن: «وَالنَّاسُ إِذَا مَاتُوا يُبْعَثُونَ؛ وَالدَّلِيلُ: قَوْلُهُ تَعَالَى: ﴿مِنْهَا خَلَقْنَاكُمْ...﴾».</p></div></li><li><b class="n">٢</b><div><p class="kq">ما معنى ﴿وَفِيهَا نُعِيدُكُمْ﴾ كما قال الشيخ؟</p><p class="ka"><span class="l">أ</span><span>بالدفن بعد الموت</span></p><p class="kx">قال الشيخ: «أي بالدفن بعد الموت» (ص ١٤٣). أما البعث فهو في قوله: ﴿وَمِنْهَا نُخْرِجُكُمْ تَارَةً أُخْرَى﴾.</p></div></li><li><b class="n">٣</b><div><p class="kq">ما النتيجة من إرسال الرسل كما قال الشيخ؟</p><p class="ka"><span class="l">ب</span><span>أن يعمل الإنسان ليوم البعث والنشور</span></p><p class="kx">قال الشيخ: «وهذا هو النتيجة من إرسال الرسل أن يعمل الإنسان لهذا اليوم يوم البعث والنشور» (ص ١٤٣).</p></div></li><li><b class="n">٤</b><div><p class="kq">ماذا يكون حال الناس بعد البعث؟</p><p class="ka"><span class="l">د</span><span>يحاسَبون ويجازَون بأعمالهم</span></p><p class="kx">في المتن: «وَبَعْدَ البَعْثِ مُحَاسَبُونَ وَمَجْزِيُّونَ بِأَعْمَالِهِمْ».</p></div></li><li><b class="n">٥</b><div><p class="kq">عمل رجل حسنة. ما أقل ما يُجزى به عليها؟</p><p class="ka"><span class="l">أ</span><span>عشر أمثالها</span></p><p class="kx">قال الشيخ: «فالحسنة بعشر أمثالها إلى سبعمائة ضعف إلى أضعاف كثيرة فضلًا من الله عز وجل» (ص ١٤٤).</p></div></li><li><b class="n">٦</b><div><p class="kq">إن جوزي رجل على سيئة عملها، فبكم يُجزى عليها؟</p><p class="ka"><span class="l">ب</span><span>بمثلها لا أكثر</span></p><p class="kx">قال الشيخ: «فإن السيئة بمثلها لا يجازي الإنسان بأكثر منها» (ص ١٤٥).</p></div></li><li><b class="n">٧</b><div><p class="kq">ما حكم من كذّب بالبعث؟</p><p class="ka"><span class="l">أ</span><span>كافر</span></p><p class="kx">في المتن: «وَمَنْ كَذَّبَ بِالبَعْثِ كَفَرَ».</p></div></li><li><b class="n">٨</b><div><p class="kq">بأيّ آية استدل المتن في مسألة التكذيب بالبعث؟</p><p class="ka"><span class="l">د</span><span>﴿زَعَمَ الَّذِينَ كَفَرُوا أَنْ لَنْ يُبْعَثُوا قُلْ بَلَى وَرَبِّي لَتُبْعَثُنَّ﴾</span></p><p class="kx">في المتن: «وَمَنْ كَذَّبَ بِالبَعْثِ كَفَرَ؛ وَالدَّلِيلُ: قَوْلُهُ تَعَالَى: ﴿زَعَمَ الَّذِينَ كَفَرُوا...﴾».</p></div></li><li><b class="n">٩</b><div><p class="kq">أيّ هذه الأدلة ذكره الشيخ في شهادة العقل على إمكان البعث؟</p><p class="ka"><span class="l">ب</span><span>أن خلق السماوات والأرض أكبر من خلق الناس، فالقادر عليه قادر على إعادتهم</span></p><p class="kx">قال الشيخ: «فالذي خلقهما قادر على خلق الناس وإعادتهم بالأولى» (ص ١٤٦).</p></div></li><li><b class="n">١٠</b><div><p class="kq">ماذا يلزم لو لم يكن بعثٌ بعد الموت كما قال الشيخ؟</p><p class="ka"><span class="l">ج</span><span>أن يكون خلق الناس عبثًا لا حكمة منه</span></p><p class="kx">قال الشيخ: «ولولا ذلك لكان خلق الناس عبثًا لا قيمة له، ولا حكمة منه» (ص ١٤٧).</p></div></li></ol>
+<p class="src">أرقام الصفحات من «شرح ثلاثة الأصول» للشيخ محمد بن صالح العثيمين رحمه الله، دار الثريا</p>
+<footer class="ft">إعداد: حميد بن علي هزازي · <bdi dir="ltr" class="url">hameed9507.github.io/usul/tajriba/d11</bdi></footer></section>
+<script>
+(function(){
+ var b=document.body,s=document.getElementById('sum');
+ function fit(){
+  var mm=96/25.4, H=273*mm*0.975, done=[];
+  b.classList.add('ms');
+  var ns=b.classList.contains('nosum'), F=13*mm;
+  [['.stu .p1',0.7,1.6,ns?H-F:H],['.stu .sum',1,1.7,H-F],['.key',0.75,1.35,H]].forEach(function(z){
+   var el=document.querySelector(z[0]); if(!el||(ns&&z[0]=='.stu .sum')) return;
+   var go=function(mx){ var lo=z[1], hi=mx||z[2];
+    for(var i=0;i<14;i++){ var m=(lo+hi)/2; el.style.setProperty('--k',m); if(el.scrollHeight<=z[3]) lo=m; else hi=m; }
+    return lo; };
+   el.classList.remove('one'); var lo=go();
+   // الملخص في عمودين لا يملأ الصفحة: يصير عمودًا واحدًا بخط أكبر
+   if(z[0]=='.stu .sum'&&lo>z[2]-0.02){ el.classList.add('one'); lo=go(2.05); }
+   el.style.setProperty('--k',lo);
+   // نموذج إجابة لا يسعه صفحة بخط مقروء (اثنا عشر سؤالًا بشروح طويلة): صفحتان بخط عادي
+   if(z[0]=='.key'&&el.scrollHeight>z[3]){ z=[z[0],0.95,1.35,2*z[3]*0.9]; lo=go(); el.style.setProperty('--k',lo); }
+   done.push(lo);
+  });
+  b.classList.remove('ms'); return done;
+ }
+ function unfit(){ document.querySelectorAll('.stu .p1,.stu .sum,.key').forEach(function(e){e.style.removeProperty('--k');e.classList.remove('one')}); }
+ window.__fit=fit;
+ addEventListener('beforeprint',fit);
+ s.addEventListener('change',function(){b.classList.toggle('nosum',!s.checked)});
+ document.querySelectorAll('[data-p]').forEach(function(x){x.addEventListener('click',function(){
+  b.classList.remove('p-stu','p-key');b.classList.add('p-'+x.getAttribute('data-p'));
+  try{if(location.protocol!=='file:'&&!/\/tajriba\//.test(location.pathname)&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'waraqa/'+location.pathname.split('/').slice(-3,-2)[0]+'/'+x.getAttribute('data-p'),title:'طباعة ورقة عمل',event:true})}catch(_){}
+  window.print();
+ })});
+ addEventListener('afterprint',function(){b.classList.remove('p-stu','p-key');unfit()});
+})();
+</script>
+<script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
