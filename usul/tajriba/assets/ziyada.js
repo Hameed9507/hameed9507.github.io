@@ -298,7 +298,7 @@
     }).join('') + '</div>';
     var d = document.createElement('details'); d.className = 'zfarq'; d.id = 'maratib';
     d.innerHTML = '<summary><span style="flex:1"><strong>' + F.t + '</strong><small>«' + F.sub + '» ص ' + AD(F.subp) + '</small></span><span class="zfa"><span class="zo">افتح المقارنة</span><span class="zc">أغلق</span>' + I.dn + '</span></summary>' +
-      '<div class="zfb">' + t + m + '<p class="zfsrc">النصوص بلفظ «شرح ثلاثة الأصول» للشيخ ابن عثيمين، دار الثريا، وأرقام الصفحات منه</p></div>';
+      '<div class="zfb">' + t + m + '<p class="zfsrc">النصوص بلفظ «شرح ثلاثة الأصول» للشيخ ابن&nbsp;عثيمين، دار&nbsp;الثريا، وأرقام الصفحات منه، وأرقام الأحاديث من&nbsp;الصحيحين</p></div>';
     d.addEventListener('toggle', function () { if (d.open) GC('muqarana/d' + N, 'فتح بطاقة المقارنة'); });
     sharh.appendChild(d);
   }
