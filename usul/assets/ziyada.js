@@ -111,7 +111,7 @@
     res.sort(function (a, b) { return b.sc - a.sc || a.r.n - b.r.n; });
     return { pinned: pinned, rows: res.map(function (x) { return [x.r.n, x.r.k]; }), qs: qs.filter(function (x, j) { return use[j]; }) };
   }
-  var GT = '(?:<[^>]+>)*', GP = [['لا', 'إله'], ['إلا', 'الله'], ['رسول', 'الله'], ['عز', 'وجل'], ['رضي', 'الله'], ['الله', 'عنه'], ['الله', 'تعالى'], ['لا', 'يقدرون'], ['أمر', 'غائب'], ['في', 'غير'], ['غير', 'الإثم'], ['وبالحي', 'الحاضر'], ['في', 'أمر'], ['الحاضر', 'القادر'], ['على', 'مباشرته'], ['أو', 'بالأحياء'], ['أو', 'بهم']].map(function (p) { return new RegExp('(' + p[0] + GT + ') (' + GT + p[1] + ')', 'g'); });
+  var GT = '(?:<[^>]+>)*', GP = [['لا', 'إله'], ['إلا', 'الله'], ['رسول', 'الله'], ['عز', 'وجل'], ['رضي', 'الله'], ['الله', 'عنه'], ['الله', 'تعالى'], ['لا', 'يقدرون'], ['أمر', 'غائب'], ['في', 'غير'], ['غير', 'الإثم'], ['وبالحي', 'الحاضر'], ['في', 'أمر'], ['الحاضر', 'القادر'], ['على', 'مباشرته'], ['أو', 'بالأحياء'], ['أو', 'بهم'], ['على', 'أمر'], ['غير', 'الحاضرين'], ['بالحي', 'الحاضر'], ['على', 'الإثم'], ['الإثم', 'حرام']].map(function (p) { return new RegExp('(' + p[0] + GT + ') (' + GT + p[1] + ')', 'g'); });
   function glue(h) {
     GP.forEach(function (r) { h = h.replace(r, '$1 $2'); });
     h = h.replace(/ ((?:<[^>]+>)*ﷺ)/g, ' $1');
@@ -144,9 +144,11 @@
     var G = [], at = {};
     list.forEach(function (x) { var g = at[x[0]]; if (!g) { g = at[x[0]] = { n: x[0], ks: [] }; G.push(g); } if (g.ks.length < 3) g.ks.push(x[1]); });
     return G.map(function (g) {
-      var e = LES[g.n], url = lessonUrl(g.n), best = g.ks[0];
+      var e = LES[g.n], url = lessonUrl(g.n);
       // بنود «من المراجعة» أولًا ثم «تذكّر»، ويبقى ترتيب الصلة داخل كل نوع
       g.ks = g.ks.filter(function (k) { return k[0] !== 'c'; }).concat(g.ks.filter(function (k) { return k[0] === 'c'; }));
+      // الزر يفتح أول بند معروض بعد الترتيب (ملاحظة ١٢ ديسمبر)
+      var best = g.ks[0];
       return '<article class="sx-c"><div class="sx-h"><b>' + AD(e.n) + '</b><span><strong>' + esc(e.t) + '</strong><small>الدرس ' + ORD[e.n - 1] + '</small></span></div>' +
         g.ks.map(function (k) {
           var x = itemText(e, k), isC = k[0] === 'c';

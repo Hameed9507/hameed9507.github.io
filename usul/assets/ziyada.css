@@ -144,3 +144,10 @@ html[data-theme=dark] .zsl{color:var(--gold)}
 .zfm .zall{text-align:center}
 .zfm .zall h4{font-size:17px}
 .zalld{font:400 15.5px/1.8 'Noto Naskh Arabic',serif}
+
+/* اسم الإعداد في تذييل الصفحة الرئيسية، على طريقة «أرحنا بها» */
+.foot-home .credit{font:700 30px/1.6 Amiri,serif;margin:0 auto 2px;display:table;padding:0 6px;background:linear-gradient(270deg,#2D4634,#B09149);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.5px rgba(176,145,73,.45)}
+html[data-theme=dark] .foot-home .credit{background-image:linear-gradient(270deg,#C2DCBE,#E6CF96);-webkit-text-stroke:.5px rgba(230,207,150,.4)}
+.foot-home .credit-orn{display:block;width:min(78%,300px);height:auto;margin:4px auto 14px}
+.foot-home .srcs{text-align:center}
+.foot-home .srcs a{margin:0}
