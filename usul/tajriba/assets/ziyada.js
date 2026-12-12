@@ -115,6 +115,7 @@
   function glue(h) {
     GP.forEach(function (r) { h = h.replace(r, '$1 $2'); });
     h = h.replace(/ ((?:<[^>]+>)*ﷺ)/g, ' $1');
+    h = h.replace(/﴿[^﴾]*﴾؟?/g, function (m) { return '<span style="display:inline-block">' + m + '</span>'; });
     var i = h.lastIndexOf(' '); if (i > 0 && h.slice(i).replace(/<[^>]+>/g, '').length < 14) h = h.slice(0, i) + ' ' + h.slice(i + 1);
     return h;
   }
