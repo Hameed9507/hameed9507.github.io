@@ -192,7 +192,7 @@ p,li,.opt,.ans p{text-wrap:pretty}
 .sum-r .tx span{color:var(--ink2);text-wrap:balance}
 .qq,.card .ans p,.qt,.opt,.fbk{text-wrap:balance}
 
-.fbk b{color:var(--src);font-size:.85em}.fbk .ra{display:block;text-wrap:balance;margin:2px 0 4px}.fbk span{display:block;text-wrap:balance}
+.fbk b{color:var(--src);font-size:.85em}.fbk .ra{display:block;text-wrap:balance;margin:2px 0 4px}.fbk>span{display:block;text-wrap:balance}
 
 /* الشرح: القائل في سطر، ثم كلامه، ثم المصدر */
 .pt p,.more .in p{margin:0 0 10px;text-wrap:pretty}
