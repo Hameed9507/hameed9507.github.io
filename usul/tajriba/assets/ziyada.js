@@ -151,12 +151,13 @@
         g.ks.map(function (k) {
           var x = itemText(e, k), isC = k[0] === 'c';
           return '<div class="sx-i"><span class="sx-tag">' + (isC ? 'تذكّر' : 'من المراجعة') + '</span>' +
-            '<p class="sx-t">' + glue(isC ? '<b>' + hl(x[0], qs) + '</b> ' + hl(x[1], qs) : '<b>' + hl(x[0], qs) + '</b>، ' + hl(x[1], qs)) + '</p></div>';
+            '<p class="sx-t">' + glue(isC ? '<b>' + hl(x[0], qs) + '</b> ' + hl(x[1], qs) : '<b>' + hl(x[0], qs) + '</b>' + (/[؟?!:.،]$/.test(x[0]) ? ' ' : '، ') + hl(x[1], qs)) + '</p></div>';
         }).join('') +
         '<div class="sx-a"><a class="sx-w" href="' + url + '#' + best + '" data-n="' + e.n + '" data-k="' + best + '">افتح الدرس على هذه المسألة</a></div></article>';
     }).join('');
   }
-  function words(n) { return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : AD(n) + ' دروس'; }
+  // تمييز العدد: من ٣ إلى ١٠ جمع مجرور، ومن ١١ فما فوق مفرد منصوب
+  function words(n) { return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : n <= 10 ? AD(n) + ' دروس' : AD(n) + ' درسًا'; }
 
   var top = document.querySelector('.top'), box = null;
   if (top) {
@@ -179,10 +180,11 @@
       if (nz(q).replace(/\s/g, '').length < 2) { out.innerHTML = ''; cnt.textContent = ''; hint.hidden = false; return; }
       hint.hidden = true;
       var r = search(q), h = '', groups = {};
-      r.pinned.concat(r.rows).forEach(function (x) { groups[x[0]] = 1; });
+      // إذا وافق السؤال عبارة دارجة معتمدة اكتُفي بنتائجها، فلا تظهر دروس بعيدة لاشتراك كلمة واحدة
+      (r.pinned.length ? r.pinned : r.rows).forEach(function (x) { groups[x[0]] = 1; });
       var n = Object.keys(groups).length;
       if (r.pinned.length) h += '<p class="sx-lab">الأقرب لسؤالك</p>' + cards(r.pinned, r.qs);
-      var rest = r.rows.filter(function (x) { return !r.pinned.some(function (p) { return p[0] === x[0]; }); });
+      var rest = r.pinned.length ? [] : r.rows;
       if (rest.length) { if (r.pinned.length) h += '<p class="sx-lab">دروس أخرى فيها كلماتك</p>'; h += cards(rest, r.qs); }
       if (!n) h = '<p class="sx-none">لم أجد هذه الكلمات في مراجعة الدروس.<br>جرّب كلمة أخرى، أو اكتب السؤال باختصار</p>';
       out.innerHTML = h; cnt.textContent = n ? words(n) : '';
@@ -279,7 +281,7 @@
       return '<span class="zq">' + (c.q.indexOf('|') >= 0 ? c.q.split('|').map(function (x, i, a) { return '<span class="zseg">' + (i ? '' : '«') + esc(x) + (i === a.length - 1 ? '»' : '') + '</span>'; }).join(' ') : '«' + esc(g2(c.q)) + '»') + (c.matn ? '<span class="zmt">من نص المتن</span>' : '') + (c.cut ? '<span class="zcut">مختصر</span>' : '') + '</span>' +
         '<span class="zp">' + pg(c) + '</span>' +
         // دليل على ما في الخانة (كدليل العدد خمسة) يأتي تحتها بفاصل
-        (c.d ? '<span class="zsub"><span class="zsl">ودليله</span>' + dal(c.d) + '</span>' : '');
+        (c.d ? '<span class="zsub"><span class="zsl">ودليل العدد</span>' + dal(c.d) + '</span>' : '');
     };
     var same = function (x, y) { return x && y && x.q === y.q && x.tk === y.tk && x.p === y.p; };
     // صف خلاياه كلها واحدة: في الجوال يأتي مرة واحدة تحت المراتب، لا مكررًا في كل مرتبة
@@ -294,7 +296,7 @@
     var m = '<div class="zfm">' + F.cols.map(function (c, j) {
       return '<section><h4>' + c + '</h4><dl>' + F.rows.filter(function (r) { return !whole(r); }).map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + cell(r[1][j]) + '</dd></div>'; }).join('') + '</dl></section>';
     }).join('') + F.rows.filter(whole).map(function (r) {
-      return '<section class="zall"><h4>' + r[0] + ' على المراتب الثلاث</h4><div class="zalld">' + cell(r[1][0]) + '</div></section>';
+      return '<section class="zall"><h4>' + (r[2] || r[0]) + '</h4><div class="zalld">' + cell(r[1][0]) + '</div></section>';
     }).join('') + '</div>';
     var d = document.createElement('details'); d.className = 'zfarq'; d.id = 'maratib';
     d.innerHTML = '<summary><span style="flex:1"><strong>' + F.t + '</strong><small>«' + F.sub + '» ص ' + AD(F.subp) + '</small></span><span class="zfa"><span class="zo">افتح المقارنة</span><span class="zc">أغلق</span>' + I.dn + '</span></summary>' +
