@@ -253,7 +253,7 @@
       forget(); inp.value = ''; run(); hide();
       if (last && last.focus) last.focus({ preventScroll: true });
     };
-    sb.addEventListener('click', open);
+    sb.addEventListener('click', function () { open(); });
     box.querySelector('[data-sxclose]').addEventListener('click', close);
     addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !box.hidden) close(); });
     clr.addEventListener('click', function (ev) { ev.preventDefault(); inp.value = ''; run(); inp.focus(); });
