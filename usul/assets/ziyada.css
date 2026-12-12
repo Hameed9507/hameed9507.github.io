@@ -151,3 +151,24 @@ html[data-theme=dark] .foot-home .credit{background-image:linear-gradient(270deg
 .foot-home .credit-orn{display:block;width:min(78%,300px);height:auto;margin:4px auto 14px}
 .foot-home .srcs{text-align:center}
 .foot-home .srcs a{margin:0}
+
+/* نتيجة الاختبار: «تم تصحيح جميع الأخطاء» تحت النتيجة الأصلية (ملاحظة ١٢ ديسمبر) */
+.lesson .s .zfx{display:block;font-size:13px;color:var(--ok);font-weight:700;margin-top:2px}
+.result p.zfx{color:var(--ok);font-weight:700;margin-top:-2px}
+/* «أفضل نتيجة» (الجولة الثانية): في الجوال وفي الفهرس الجانبي تنزل حالة الدرس المكتمل تحت عنوانه،
+   فيأخذ العنوان العرض كله ولا تبقى فيه كلمة وحدها في سطر */
+.lesson .s .zbest{white-space:nowrap}
+.side .lesson.done{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;row-gap:0}
+.side .lesson.done .n{grid-column:1;grid-row:1/3}
+.side .lesson.done .t{grid-column:2;grid-row:1}
+.side .lesson.done .s{grid-column:2;grid-row:2;white-space:normal;line-height:1.5}
+.side .lesson.done .chev{grid-column:3;grid-row:1/3}
+@media(max-width:600px){
+.lesson.done{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;row-gap:0}
+.lesson.done .n{grid-column:1;grid-row:1/3}
+.lesson.done .t{grid-column:2;grid-row:1}
+.lesson.done .s{grid-column:2;grid-row:2;white-space:normal;line-height:1.5}
+.lesson.done .chev{grid-column:3;grid-row:1/3}
+}
+/* نتيجة «من الشرح» في البحث: مصدر النقل تحته (ملاحظة ١٢ ديسمبر) */
+.sx-s{margin:2px 0 0;font:400 13px/1.6 'Noto Naskh Arabic',serif;color:var(--src)}
