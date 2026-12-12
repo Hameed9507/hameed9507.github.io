@@ -188,7 +188,7 @@ function renderIndex(el, here){
     h+='<section class="group"><h2>'+g.t+'</h2><ul class="lessons">';
     g.l.forEach(function(n){
       var L=LESSONS[n], st=S.l[n]||{}, cls='lesson', s='يُضاف قريبًا';
-      if(L.url){ s = st.done ? ('أتممته، '+ar(st.score)+' من '+ar(st.total||10)+(st.fixed?'<span class="zfx">تم تصحيح <span>جميع الأخطاء</span></span>':'')) : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
+      if(L.url){ s = st.done ? ('أتممته، <span class="zbest">أفضل نتيجة <span>'+ar(st.score)+' من '+ar(st.total||10)+'</span></span>'+(st.fixed?'<span class="zfx">تم تصحيح <span>جميع الأخطاء</span></span>':'')) : (st.sec ? ('وصلت إلى '+SEC_NAMES[st.sec]) : 'متاح'); if(st.done) cls+=' done'; }
       else cls+=' soon';
       if(here===n) cls+=' here';
       if(L.url && PREV && PREV.n===n && !st.done) s='<span class="stop">هنا توقفت</span>';
@@ -197,7 +197,7 @@ function renderIndex(el, here){
     });
     h+='</ul></section>';
   });
-  var T=S.l[13]||{}, tc='lesson'+(T.done?' done':'')+(here===13?' here':''), ts=T.done?('أتممته، '+ar(T.score)+' من '+ar(T.total||24)+(T.fixed?'<span class="zfx">تم تصحيح <span>جميع الأخطاء</span></span>':'')):'٢٤ سؤالًا من الدروس كلها';
+  var T=S.l[13]||{}, tc='lesson'+(T.done?' done':'')+(here===13?' here':''), ts=T.done?('أتممته، <span class="zbest">أفضل نتيجة <span>'+ar(T.score)+' من '+ar(T.total||24)+'</span></span>'+(T.fixed?'<span class="zfx">تم تصحيح <span>جميع الأخطاء</span></span>':'')):'٢٤ سؤالًا من الدروس كلها';
   h+='<section class="group"><h2>بعد الدروس</h2><ul class="lessons"><li><a class="'+tc+'" href="'+BASE+'shamil/"><span class="n">✓</span><span class="t">الاختبار الشامل</span><span class="s">'+ts+'</span><span class="chev" aria-hidden="true">‹</span></a></li></ul></section>';
   el.innerHTML=h;
 }
@@ -399,14 +399,14 @@ function lesson(){
     var wrong=order.filter(function(k){return !answers[k]});
     if(!wrongOnly){
       var score=order.length-wrong.length;
-      st.done=true; st.score=Math.max(score, st.score||0); st.total=order.length; st.wrong=wrong; st.fixed=false; save(S);
+      st.done=true; st.score=Math.max(score, st.score||0); st.last=score; st.total=order.length; st.wrong=wrong; st.fixed=false; save(S);
     }else if(!wrong.length && st.done){ st.fixed=true; save(S); }
     var total=Q.length, sc=wrongOnly ? (total-wrong.length) : (order.length-wrong.length);
     var h='<div class="result"><svg class="tick" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="var(--line)" stroke-width="2"/><path d="M13 23l6 6 12-13" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     if(wrongOnly && !wrong.length && st.done){
       // تبقى النتيجة الأصلية، ويظهر تحتها أن الأخطاء صُحّحت كلها (ملاحظة ١٢ ديسمبر)
       h+='<div class="big">'+(TEST?'أتممت الاختبار الشامل':'أتممت الدرس')+'</div>'+
-        '<p>الإجابات الصحيحة '+ar(st.score)+' من '+ar(st.total||total)+'</p><p class="zfx">تم تصحيح جميع الأخطاء</p>';
+        '<p>الإجابات الصحيحة '+ar(st.last!=null?st.last:st.score)+' من '+ar(st.total||total)+'</p><p class="zfx">تم تصحيح جميع الأخطاء</p>';
     }else if(!wrongOnly){
       h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الدرس') : 'ما شاء الله، أحسنت')+'</div>'+
         '<p>الإجابات الصحيحة '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';

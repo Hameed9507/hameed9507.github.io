@@ -50,7 +50,7 @@
   }
   var nz = function (s) { return nmap(s).s; };
   var STOP = {};
-  'في من على عن الي ما ماذا هل متى وش ايش انا وانا انت هو هي او ثم مع لا لم لن قد اذا ان اني يا لو كان ابي ابغى كيف كم اللي الذي التي هذا هذه'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  'في من على عن الي ما ماذا ماهو ماهي هل متى وش ايش انا وانا انت هو هي او ثم مع لا لم لن قد اذا ان اني يا لو كان ابي ابغى كيف كم اللي الذي التي هذا هذه'.split(' ').forEach(function (w) { STOP[w] = 1; });
   function toks(s) { return nz(s).split(/\s+/).filter(Boolean); }
   function core(q) {
     if (q.length >= 5 && /^(وال|بال|فال|كال|لل)/.test(q)) return q.slice(3);
@@ -65,6 +65,11 @@
   D.L.forEach(function (e) {
     e.S.forEach(function (x, i) { ROWS.push({ n: e.n, k: 's' + (i + 1), w: toks(x[0] + ' ' + x[1]), tw: toks(x[0]), sh: shd(x[0] + ' ' + x[1]) }); });
     e.C.forEach(function (x, i) { ROWS.push({ n: e.n, k: 'c' + (i + 1), w: toks(x[0] + ' ' + x[1]), sh: shd(x[0] + ' ' + x[1]) }); });
+  });
+  ROWS.forEach(function (r) {
+    var e = D.L[r.n - 1], x = itemText(e, r.k), t = toks(x[0]);
+    while (t.length && STOP[t[0]]) t.shift();
+    r.ht = t.map(core);
   });
   var PH = [];
   D.P.forEach(function (p) { p[0].forEach(function (ph) { PH.push({ w: toks(ph).filter(function (x) { return !STOP[x]; }), tg: p[1] }); }); });
@@ -117,22 +122,46 @@
     return { pinned: pinned, rows: res.map(function (x) { return [x.r.n, x.r.k]; }), qs: qs.filter(function (x, j) { return use[j]; }) };
   }
   // أسئلة التعريف: «ما معنى / وش معنى / ما هو / تعريف» تُحذف، ويتقدم البند الذي فيه تعريف المصطلح كما اعتمده حميد (١٢ ديسمبر)
-  var DEFP = [['ما', 'معني'], ['وش', 'معني'], ['ايش', 'معني'], ['معني'], ['ما', 'هو'], ['ما', 'هي'], ['ما', 'تعريف'], ['تعريف']];
+  // ١٢ ديسمبر (الجولة الثانية): صيغ حميد الدارجة، ومنها المتصلة «ماهو/ماهي» و«ما المقصود بـ»
+  var DEFP = [['ما', 'معني'], ['وش', 'معني'], ['ايش', 'معني'], ['معني'], ['ما', 'هو'], ['ما', 'هي'], ['ماهو'], ['ماهي'], ['وش', 'يعني'], ['ايش', 'يعني'], ['وش', 'هو'], ['وش', 'هي'], ['ايش', 'هو'], ['ايش', 'هي'], ['عرف', 'لي'], ['عرفني', 'ب'], ['ما', 'المقصود', 'ب'], ['ما', 'المقصود'], ['وش', 'المقصود', 'ب'], ['وش', 'المقصود'], ['المقصود', 'ب'], ['المقصود'], ['وش', 'معناه'], ['وش', 'معناها'], ['ايش', 'معناه'], ['ايش', 'معناها'], ['ما', 'معناه'], ['ما', 'معناها'], ['ما', 'تعريف'], ['تعريف']];
+  // وتأتي «وش معناه / وش معناها» بعد الكلمة أيضًا: «التوحيد وش معناه»
+  var DEFS = [['وش', 'معناه'], ['وش', 'معناها'], ['ايش', 'معناه'], ['ايش', 'معناها'], ['ما', 'معناه'], ['ما', 'معناها'], ['وش', 'يعني'], ['ايش', 'يعني'], ['يعني', 'ايش'], ['يعني', 'وش'], ['معناه'], ['معناها']];
   var DEFT = {}; (D.DF || []).forEach(function (d) { d[0].forEach(function (t) { DEFT[t] = d[1]; }); });
   function defq(q) {
-    var t = toks(q), n = 0;
+    var t = toks(q), n = 0, rest;
     DEFP.forEach(function (p) { if (!n && p.every(function (w, i) { return t[i] === w; })) n = p.length; });
-    if (!n) return null;
-    var rest = t.slice(n);
+    if (n) rest = t.slice(n);
+    else {
+      DEFS.forEach(function (p) { if (!n && t.length > p.length && p.every(function (w, i) { return t[t.length - p.length + i] === w; })) n = p.length; });
+      if (n) rest = t.slice(0, t.length - n);
+      // المصطلح المعتمد وحده («العبادة») يتقدّم تعريفه
+      else if (t.length === 1 && (DEFT[core(t[0])] || DEFT[t[0]])) rest = t;
+      else return null;
+    }
+    // «بالتوحيد» بعد «ما المقصود»
+    if (rest.length === 1 && /^ب/.test(rest[0]) && !(DEFT[core(rest[0])] || DEFT[rest[0]])) { var nb = rest[0].slice(1); if (DEFT[core(nb)] || DEFT[nb]) rest = [nb]; }
     return { rest: rest, def: rest.length === 1 ? (DEFT[core(rest[0])] || DEFT[rest[0]] || null) : null };
+  }
+  // سؤال عن عنوان بند («ما أركان الإسلام»، «كم مراتب الدين»): البند الذي عنوانه السؤالُ نفسه يتقدّم (١٢ ديسمبر)
+  var QW = { 'ما': 1, 'ماهي': 1, 'ماهو': 1, 'كم': 1, 'وش': 1, 'ايش': 1, 'ماذا': 1, 'هل': 1 };
+  function head(q, r) {
+    var t = toks(q); if (!QW[t[0]] || r.pinned.length) return r;
+    var c = t.filter(function (x) { return !STOP[x] && x !== 'ماهي' && x !== 'ماهو'; }).map(core); if (c.length < 2) return r;
+    var top = [], rest = [];
+    r.rows.forEach(function (x) {
+      var row = ROWS.filter(function (y) { return y.n === x[0] && y.k === x[1]; })[0];
+      (row && c.every(function (w, i) { return row.ht[i] === w; }) ? top : rest).push(x);
+    });
+    if (top.length) r.rows = top.concat(rest);
+    return r;
   }
   function find(q) {
     var r = search(q); if (r.pinned.length) return r;
-    var d = defq(q); if (!d) return r;
+    var d = defq(q); if (!d) return head(q, r);
     if (!d.rest.length) return { pinned: [], rows: [], qs: [], ask: 1 };
-    var r2 = search(d.rest.join(' ')); if (r2.pinned.length) return r2;
+    var r2 = search(d.rest.join(' ')); if (r2.pinned.length) return head(q, r2);
     if (d.def) r2.def = d.def;
-    return r2;
+    return d.def ? r2 : head(q, r2);
   }
   var GT = '(?:<[^>]+>)*', GP = [['لا', 'إله'], ['إلا', 'الله'], ['رسول', 'الله'], ['عز', 'وجل'], ['رضي', 'الله'], ['الله', 'عنه'], ['الله', 'تعالى'], ['لا', 'يقدرون'], ['أمر', 'غائب'], ['في', 'غير'], ['غير', 'الإثم'], ['وبالحي', 'الحاضر'], ['في', 'أمر'], ['الحاضر', 'القادر'], ['على', 'مباشرته'], ['أو', 'بالأحياء'], ['أو', 'بهم'], ['على', 'أمر'], ['غير', 'الحاضرين'], ['بالحي', 'الحاضر'], ['على', 'الإثم'], ['الإثم', 'حرام'], ['غير', 'إثم']].map(function (p) { return new RegExp('(' + p[0] + GT + ') (' + GT + p[1] + ')', 'g'); });
   function glue(h) {
@@ -222,7 +251,7 @@
         var more = r.rows.filter(function (x) { return !dk[x[0] + x[1]]; });
         more.forEach(function (x) { groups[x[0]] = 1; });
         h = '<p class="sx-lab">تعريف المصطلح</p>' + (dl ? cards(dl, r.qs, 1) : xcard(dx, r.qs));
-        if (more.length) h += '<p class="sx-lab">دروس أخرى فيها هذا المصطلح</p>' + cards(more, r.qs);
+        if (more.length) h += '<p class="sx-lab">مواضع أخرى ورد فيها هذا المصطلح</p>' + cards(more, r.qs);
         out.innerHTML = h; cnt.textContent = words(Object.keys(groups).length); return;
       }
       // إذا وافق السؤال عبارة دارجة معتمدة اكتُفي بنتائجها، فلا تظهر دروس بعيدة لاشتراك كلمة واحدة
