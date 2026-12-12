@@ -205,9 +205,6 @@ function renderIndex(el, here){
 /* الرئيسية */
 function home(){
   var idx=document.getElementById('index'); if(idx) renderIndex(idx);
-  var bks=document.querySelector('.books');
-  if(bks){ var seen=false; try{seen=sessionStorage.getItem('usul-books')}catch(e){}
-    if(!seen){ bks.classList.add('enter'); try{sessionStorage.setItem('usul-books','1')}catch(e){} } }
   var cta=document.getElementById('cta'); if(!cta) return;
   var ilink='<a class="ilink" href="#index">فهرس الدروس</a>';
   var last=S.last, first=null;
@@ -501,5 +498,43 @@ function themeBtn(){
   lab(); top.appendChild(b);
 }
 
-document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); document.documentElement.classList.add('ts'); });
+/* لمسات ذهبية: الغلاف أول زيارة، وخط عند الانتقال، ولمعة على الإطارات. لا شيء منها مع تقليل الحركة */
+function haraka(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var H=document.documentElement, B=document.body;
+  /* ١ الغلاف ينفتح في أول زيارة فقط، ويُتذكّر على الجهاز */
+  var bk=document.querySelector('.books .bk.bk-s');
+  if(bk){ try{ if(!localStorage.getItem(KEY+'-cover')){
+    var l=document.createElement('i'); l.className='leaf'; l.setAttribute('aria-hidden','true'); bk.insertBefore(l,bk.firstChild);
+    H.classList.add('cov-open'); localStorage.setItem(KEY+'-cover','1');
+    setTimeout(function(){ H.classList.remove('cov-open'); if(l.parentNode) l.parentNode.removeChild(l); },1200);
+  } }catch(e){} }
+  /* ٢ خط ذهبي رفيع أعلى الشاشة عند الوصول من صفحة أخرى في الموقع */
+  var nt=''; try{ nt=(performance.getEntriesByType('navigation')[0]||{}).type||'' }catch(e){}
+  var fromSite=document.referrer && document.referrer.indexOf(location.origin)===0;
+  if(fromSite && nt!=='reload' && nt!=='back_forward' && !B.classList.contains('present')){
+    var d=document.createElement('div'); d.className='navline'; d.setAttribute('aria-hidden','true'); d.innerHTML='<i></i>'; B.appendChild(d);
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },500);
+  }
+  /* ٣ لمعة تمر مرة واحدة على إطار البطاقة أو خط العنوان حين يظهر، في أول فتح للصفحة فقط، وتُتذكّر على الجهاز */
+  if(!('IntersectionObserver' in window)) return;
+  try{ var GK=KEY+'-glint', seenP=JSON.parse(localStorage.getItem(GK)||'[]'), pg=location.pathname.replace(/index\.html$/,'');
+    if(seenP.indexOf(pg)>-1) return; seenP.push(pg); localStorage.setItem(GK,JSON.stringify(seenP)); }catch(e){ return; }
+  var cards=[].slice.call(document.querySelectorAll('.lesson,.sum-r li,.cards .card')), heads=[].slice.call(document.querySelectorAll('.group h2,.lhead h2'));
+  cards.forEach(function(el){ el.classList.add('gl-host'); var g=document.createElement('span'); g.className='gl'; g.setAttribute('aria-hidden','true'); el.appendChild(g); });
+  heads.forEach(function(el){ el.classList.add('gl-h'); });
+  var q=0, tq=null;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting || B.classList.contains('present')) return;
+      io.unobserve(e.target);
+      var t=e.target, g=t.classList.contains('gl-h') ? t : t.querySelector('.gl');
+      if(g) setTimeout(function(){ g.classList.add('go'); },(q++)*70);
+      clearTimeout(tq); tq=setTimeout(function(){ q=0 },200);
+    });
+  },{threshold:.6});
+  cards.concat(heads).forEach(function(el){ io.observe(el) });
+}
+
+document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); document.documentElement.classList.add('ts'); haraka(); });
 })();
