@@ -59,10 +59,12 @@
   }
   function stem(q) { return q.length >= 4 && /ت$/.test(q) && !/ات$/.test(q) ? q.slice(0, -1) : ''; }
   var itemText = function (e, k) { var i = +k.slice(1) - 1; return k[0] === 's' ? e.S[i] : e.C[i]; };
+  // الكلمة المشددة في النص (مثل «قدّر») فعل في الغالب، فلا تطابق كلمة البحث المعرّفة («القدر») إذا جاءت مجرّدة
+  function shd(s) { var o = {}; s.split(/\s+/).forEach(function (w) { if (/\u0651/.test(w)) toks(w).forEach(function (t) { o[t] = 1; }); }); return o; }
   var ROWS = [];
   D.L.forEach(function (e) {
-    e.S.forEach(function (x, i) { ROWS.push({ n: e.n, k: 's' + (i + 1), w: toks(x[0] + ' ' + x[1]) }); });
-    e.C.forEach(function (x, i) { ROWS.push({ n: e.n, k: 'c' + (i + 1), w: toks(x[0] + ' ' + x[1]) }); });
+    e.S.forEach(function (x, i) { ROWS.push({ n: e.n, k: 's' + (i + 1), w: toks(x[0] + ' ' + x[1]), tw: toks(x[0]), sh: shd(x[0] + ' ' + x[1]) }); });
+    e.C.forEach(function (x, i) { ROWS.push({ n: e.n, k: 'c' + (i + 1), w: toks(x[0] + ' ' + x[1]), sh: shd(x[0] + ' ' + x[1]) }); });
   });
   var PH = [];
   D.P.forEach(function (p) { p[0].forEach(function (ph) { PH.push({ w: toks(ph).filter(function (x) { return !STOP[x]; }), tg: p[1] }); }); });
@@ -91,7 +93,7 @@
     if (!qs.length) qs = all;
     var pins = phraseHits(all.filter(function (x) { return !STOP[x]; })), seen = {}, pinned = [];
     pins.forEach(function (tg) { var key = tg[0] + ':' + tg[1]; if (!seen[key]) { seen[key] = 1; pinned.push(tg); } });
-    var Q = ROWS.map(function (r) { return qs.map(function (x) { return r.w.reduce(function (m, t) { return Math.max(m, quality(t, x)); }, 0); }); });
+    var Q = ROWS.map(function (r) { return qs.map(function (x) { return r.w.reduce(function (m, t) { return (r.sh[t] && t === core(x) && x !== t) ? m : Math.max(m, quality(t, x)); }, 0); }); });
     var strong = qs.map(function (x, j) { return Q.some(function (v) { return v[j] >= 1; }); });
     Q.forEach(function (v) { v.forEach(function (x, j) { if (strong[j] && x < 1) v[j] = 0; else if (!strong[j] && x) v[j] = 1; }); });
     var df = qs.map(function (x, j) { var d = 0; Q.forEach(function (v) { if (v[j]) d++; }); return d; });
@@ -108,10 +110,31 @@
     });
     var mx = res.reduce(function (a, x) { return Math.max(a, x.hit); }, 0);
     if (mx >= 1) res = res.filter(function (x) { return x.hit === mx; });
-    res.sort(function (a, b) { return b.sc - a.sc || a.r.n - b.r.n; });
+    // الدرس الذي يحمل عنوانُ أحد بنود مراجعته كلماتِ البحث هو درس المسألة، فيُقدَّم (ملاحظة ١٢ ديسمبر)
+    var topic = {};
+    if (use.some(Boolean) && !STOP[qs[0]]) ROWS.forEach(function (r) { if (r.tw && qs.every(function (x, j) { return !use[j] || r.tw.some(function (t) { return quality(t, x) >= 1 && !(r.sh[t] && t === core(x) && x !== t); }); })) topic[r.n] = 1; });
+    res.sort(function (a, b) { return (topic[b.r.n] ? 1 : 0) - (topic[a.r.n] ? 1 : 0) || b.sc - a.sc || a.r.n - b.r.n; });
     return { pinned: pinned, rows: res.map(function (x) { return [x.r.n, x.r.k]; }), qs: qs.filter(function (x, j) { return use[j]; }) };
   }
-  var GT = '(?:<[^>]+>)*', GP = [['لا', 'إله'], ['إلا', 'الله'], ['رسول', 'الله'], ['عز', 'وجل'], ['رضي', 'الله'], ['الله', 'عنه'], ['الله', 'تعالى'], ['لا', 'يقدرون'], ['أمر', 'غائب'], ['في', 'غير'], ['غير', 'الإثم'], ['وبالحي', 'الحاضر'], ['في', 'أمر'], ['الحاضر', 'القادر'], ['على', 'مباشرته'], ['أو', 'بالأحياء'], ['أو', 'بهم'], ['على', 'أمر'], ['غير', 'الحاضرين'], ['بالحي', 'الحاضر'], ['على', 'الإثم'], ['الإثم', 'حرام']].map(function (p) { return new RegExp('(' + p[0] + GT + ') (' + GT + p[1] + ')', 'g'); });
+  // أسئلة التعريف: «ما معنى / وش معنى / ما هو / تعريف» تُحذف، ويتقدم البند الذي فيه تعريف المصطلح كما اعتمده حميد (١٢ ديسمبر)
+  var DEFP = [['ما', 'معني'], ['وش', 'معني'], ['ايش', 'معني'], ['معني'], ['ما', 'هو'], ['ما', 'هي'], ['ما', 'تعريف'], ['تعريف']];
+  var DEFT = {}; (D.DF || []).forEach(function (d) { d[0].forEach(function (t) { DEFT[t] = d[1]; }); });
+  function defq(q) {
+    var t = toks(q), n = 0;
+    DEFP.forEach(function (p) { if (!n && p.every(function (w, i) { return t[i] === w; })) n = p.length; });
+    if (!n) return null;
+    var rest = t.slice(n);
+    return { rest: rest, def: rest.length === 1 ? (DEFT[core(rest[0])] || DEFT[rest[0]] || null) : null };
+  }
+  function find(q) {
+    var r = search(q); if (r.pinned.length) return r;
+    var d = defq(q); if (!d) return r;
+    if (!d.rest.length) return { pinned: [], rows: [], qs: [], ask: 1 };
+    var r2 = search(d.rest.join(' ')); if (r2.pinned.length) return r2;
+    if (d.def) r2.def = d.def;
+    return r2;
+  }
+  var GT = '(?:<[^>]+>)*', GP = [['لا', 'إله'], ['إلا', 'الله'], ['رسول', 'الله'], ['عز', 'وجل'], ['رضي', 'الله'], ['الله', 'عنه'], ['الله', 'تعالى'], ['لا', 'يقدرون'], ['أمر', 'غائب'], ['في', 'غير'], ['غير', 'الإثم'], ['وبالحي', 'الحاضر'], ['في', 'أمر'], ['الحاضر', 'القادر'], ['على', 'مباشرته'], ['أو', 'بالأحياء'], ['أو', 'بهم'], ['على', 'أمر'], ['غير', 'الحاضرين'], ['بالحي', 'الحاضر'], ['على', 'الإثم'], ['الإثم', 'حرام'], ['غير', 'إثم']].map(function (p) { return new RegExp('(' + p[0] + GT + ') (' + GT + p[1] + ')', 'g'); });
   function glue(h) {
     GP.forEach(function (r) { h = h.replace(r, '$1 $2'); });
     h = h.replace(/ ((?:<[^>]+>)*ﷺ)/g, ' $1');
@@ -141,13 +164,13 @@
     return o + esc(text.slice(p));
   }
   // بطاقة واحدة لكل درس، فيها ما وُجد من بنوده
-  function cards(list, qs) {
+  function cards(list, qs, keep) {
     var G = [], at = {};
     list.forEach(function (x) { var g = at[x[0]]; if (!g) { g = at[x[0]] = { n: x[0], ks: [] }; G.push(g); } if (g.ks.length < 3) g.ks.push(x[1]); });
     return G.map(function (g) {
       var e = LES[g.n], url = lessonUrl(g.n);
       // بنود «من المراجعة» أولًا ثم «تذكّر»، ويبقى ترتيب الصلة داخل كل نوع
-      g.ks = g.ks.filter(function (k) { return k[0] !== 'c'; }).concat(g.ks.filter(function (k) { return k[0] === 'c'; }));
+      if (!keep) g.ks = g.ks.filter(function (k) { return k[0] !== 'c'; }).concat(g.ks.filter(function (k) { return k[0] === 'c'; }));
       // الزر يفتح أول بند معروض بعد الترتيب (ملاحظة ١٢ ديسمبر)
       var best = g.ks[0];
       return '<article class="sx-c"><div class="sx-h"><b>' + AD(e.n) + '</b><span><strong>' + esc(e.t) + '</strong><small>الدرس ' + ORD[e.n - 1] + '</small></span></div>' +
@@ -158,6 +181,15 @@
         }).join('') +
         '<div class="sx-a"><a class="sx-w" href="' + url + '#' + best + '" data-n="' + e.n + '" data-k="' + best + '">افتح الدرس على هذه المسألة</a></div></article>';
     }).join('');
+  }
+  // نتيجة «من الشرح»: نقلا الشيخ كما هما في الدرس، والزر يفتح موضعهما
+  function xcard(x, qs) {
+    var e = LES[x.n], src = x.it[0].src, same = x.it.every(function (p) { return p.src === src; });
+    return '<article class="sx-c"><div class="sx-h"><b>' + AD(e.n) + '</b><span><strong>' + esc(e.t) + '</strong><small>الدرس ' + ORD[e.n - 1] + '</small></span></div>' +
+      '<div class="sx-i"><span class="sx-tag">من الشرح</span>' + x.it.map(function (p) {
+        return '<p class="sx-t">' + glue('<b>' + esc(p.lab) + '</b> ' + hl(p.q, qs)) + '</p>' + (same ? '' : '<p class="sx-s">' + esc(p.src) + '</p>');
+      }).join('') + (same ? '<p class="sx-s">' + esc(src) + '</p>' : '') + '</div>' +
+      '<div class="sx-a"><a class="sx-w" href="' + lessonUrl(x.n) + '#' + x.id + '" data-n="' + x.n + '" data-k="' + x.id + '">افتح الدرس على هذا الموضع</a></div></article>';
   }
   // تمييز العدد: من ٣ إلى ١٠ جمع مجرور، ومن ١١ فما فوق مفرد منصوب
   function words(n) { return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : n <= 10 ? AD(n) + ' دروس' : AD(n) + ' درسًا'; }
@@ -182,7 +214,17 @@
       var q = inp.value.trim(); clr.hidden = !inp.value;
       if (nz(q).replace(/\s/g, '').length < 2) { out.innerHTML = ''; cnt.textContent = ''; hint.hidden = false; return; }
       hint.hidden = true;
-      var r = search(q), h = '', groups = {};
+      var r = find(q), h = '', groups = {};
+      if (r.ask) { out.innerHTML = '<p class="sx-none">اكتب الكلمة التي تريد معناها،<br>مثل: ما معنى التوحيد</p>'; cnt.textContent = ''; return; }
+      if (r.def) {
+        var dl = Array.isArray(r.def) ? r.def : null, dx = dl ? null : D.X[r.def.slice(2)], dk = {};
+        if (dl) dl.forEach(function (x) { dk[x[0] + x[1]] = 1; groups[x[0]] = 1; }); else groups[dx.n] = 1;
+        var more = r.rows.filter(function (x) { return !dk[x[0] + x[1]]; });
+        more.forEach(function (x) { groups[x[0]] = 1; });
+        h = '<p class="sx-lab">تعريف المصطلح</p>' + (dl ? cards(dl, r.qs, 1) : xcard(dx, r.qs));
+        if (more.length) h += '<p class="sx-lab">دروس أخرى فيها هذا المصطلح</p>' + cards(more, r.qs);
+        out.innerHTML = h; cnt.textContent = words(Object.keys(groups).length); return;
+      }
       // إذا وافق السؤال عبارة دارجة معتمدة اكتُفي بنتائجها، فلا تظهر دروس بعيدة لاشتراك كلمة واحدة
       (r.pinned.length ? r.pinned : r.rows).forEach(function (x) { groups[x[0]] = 1; });
       var n = Object.keys(groups).length;
@@ -192,14 +234,23 @@
       if (!n) h = '<p class="sx-none">لم أجد هذه الكلمات في مراجعة الدروس.<br>جرّب كلمة أخرى، أو اكتب السؤال باختصار</p>';
       out.innerHTML = h; cnt.textContent = n ? words(n) : '';
     };
-    var open = function () {
+    var open = function (back) {
       last = document.activeElement; sy = scrollY;
-      box.hidden = false; body.style.overflow = 'hidden'; sb.setAttribute('aria-expanded', 'true'); inp.focus();
-      GC('bahth/fath', 'فتح البحث');
+      box.hidden = false; body.style.overflow = 'hidden'; sb.setAttribute('aria-expanded', 'true');
+      if (!back) { inp.focus(); GC('bahth/fath', 'فتح البحث'); }
+    };
+    // يبقى البحث عند الرجوع من نتيجة، ولا يُمسح إلا إذا أغلقه المستخدم بنفسه (ملاحظة ١٢ ديسمبر)
+    var bd = box, keep = null, SK = 'usul-sx';
+    var forget = function () { keep = null; try { sessionStorage.removeItem(SK); } catch (_) {} };
+    var hide = function () {
+      clearTimeout(tm); box.hidden = true; body.style.overflow = ''; scrollTo(0, sy); sb.setAttribute('aria-expanded', 'false');
+    };
+    var back = function (k) {
+      open(1); inp.value = k.q; run();
+      requestAnimationFrame(function () { bd.scrollTop = k.y || 0; });
     };
     var close = function () {
-      clearTimeout(tm); inp.value = ''; run();
-      box.hidden = true; body.style.overflow = ''; scrollTo(0, sy); sb.setAttribute('aria-expanded', 'false');
+      forget(); inp.value = ''; run(); hide();
       if (last && last.focus) last.focus({ preventScroll: true });
     };
     sb.addEventListener('click', open);
@@ -211,9 +262,19 @@
     out.addEventListener('click', function (ev) {
       var a = ev.target.closest('a[data-n]'); if (!a) return;
       GC('bahth/natija/d' + a.dataset.n, 'نتيجة بحث');
-      if (+a.dataset.n !== N) return;
-      ev.preventDefault(); close(); hit(a.dataset.k);
+      var st = { p: location.pathname, q: inp.value, y: bd.scrollTop };
+      if (+a.dataset.n !== N) { try { sessionStorage.setItem(SK, JSON.stringify(st)); } catch (_) {} return; }
+      ev.preventDefault(); keep = st; try { history.pushState({ zsx: 1 }, ''); } catch (_) {}
+      hide(); hit(a.dataset.k);
     });
+    addEventListener('popstate', function (ev) {
+      if (keep && box.hidden && !(ev.state && ev.state.zsx)) { var k = keep; keep = null; back(k); }
+    });
+    try {
+      var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var ss = JSON.parse(sessionStorage.getItem(SK) || 'null');
+      if (nv && nv.type === 'back_forward' && ss && ss.p === location.pathname && ss.q) back(ss);
+    } catch (_) {}
     window.ZSX = { open: open, run: function (q) { open(); inp.value = q; run(); } };
   }
 
@@ -242,7 +303,8 @@
   // فتح الدرس على بند بعينه: #s3 بند من المراجعة، #c2 بطاقة «تذكّر» وجوابها ظاهر
   function hit(k) {
     var el = document.getElementById(k); if (!el) return;
-    if (k[0] === 'c') {
+    var det = el.closest('details'); if (det) det.open = true;
+    if (/^c\d/.test(k)) {
       el.classList.add('open');
       if (body.classList.contains('present')) { var all = [].slice.call(document.querySelectorAll('#muraja .card')), want = all.indexOf(el), cur = all.indexOf(document.querySelector('#muraja .card.cur')), nx = document.getElementById('pnext'), pv = document.getElementById('pprev'); var g = 20; while (cur !== want && g--) { (cur < want ? nx : pv).click(); cur = all.indexOf(document.querySelector('#muraja .card.cur')); } el.classList.add('open'); }
     }
@@ -254,8 +316,8 @@
     setTimeout(function () { el.classList.remove('zhit'); }, 4200);
   }
   var h0 = location.hash.slice(1);
-  if (/^[sc]\d+$/.test(h0)) addEventListener('load', function () { setTimeout(function () { hit(h0); }, 150); });
-  addEventListener('hashchange', function () { var h = location.hash.slice(1); if (/^[sc]\d+$/.test(h)) hit(h); });
+  if (/^([sc]\d+|ibada)$/.test(h0)) addEventListener('load', function () { setTimeout(function () { hit(h0); }, 150); });
+  addEventListener('hashchange', function () { var h = location.hash.slice(1); if (/^([sc]\d+|ibada)$/.test(h)) hit(h); });
 
   /* ========== ٤ اسم الدرس التالي بلفظه في الموقع ========== */
   if (body.getAttribute('data-next') && !body.getAttribute('data-next-label') && LES[N + 1]) body.setAttribute('data-next-label', 'الدرس التالي: ' + LES[N + 1].t);

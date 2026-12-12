@@ -151,3 +151,11 @@ html[data-theme=dark] .foot-home .credit{background-image:linear-gradient(270deg
 .foot-home .credit-orn{display:block;width:min(78%,300px);height:auto;margin:4px auto 14px}
 .foot-home .srcs{text-align:center}
 .foot-home .srcs a{margin:0}
+
+/* نتيجة الاختبار: «تم تصحيح جميع الأخطاء» تحت النتيجة الأصلية (ملاحظة ١٢ ديسمبر) */
+.lesson .s .zfx{display:block;font-size:13px;color:var(--ok);font-weight:700;margin-top:2px}
+/* في الجوال يُقسم سطرين حتى لا يضيق عنوان الدرس */
+@media(max-width:600px){.lesson .s .zfx>span{display:block}}
+.result p.zfx{color:var(--ok);font-weight:700;margin-top:-2px}
+/* نتيجة «من الشرح» في البحث: مصدر النقل تحته (ملاحظة ١٢ ديسمبر) */
+.sx-s{margin:2px 0 0;font:400 13px/1.6 'Noto Naskh Arabic',serif;color:var(--src)}
