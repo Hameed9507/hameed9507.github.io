@@ -78,10 +78,35 @@ a.book:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radi
 .book small{display:block;font-weight:500;font-size:13.5px;color:var(--soft)}
 .soonlist{list-style:none;margin:22px 0 0;padding:0}
 
+/* qanat: قناة مفاتيح السعادة */
+.qanat{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-bottom:4px solid #1E9E58;border-radius:22px;padding:22px 18px 20px;box-shadow:0 10px 26px rgba(60,30,10,.08)}
+.qanat .ico{background:color-mix(in srgb,#1E9E58 13%,var(--card))}
+.qanat .ico svg{color:light-dark(#178A4A,#4CC383)}
+.qanat h2{font:700 clamp(23px,6.6vw,30px)/1.35 Amiri,serif;margin:0;text-wrap:balance}
+.qanat p{margin:0;font-weight:700;font-size:clamp(15px,4.3vw,17px);line-height:1.6;color:var(--soft);text-wrap:balance}
+.qanat .go{align-self:center;background:#178A4A;margin-top:4px}
+a.qanat:hover{box-shadow:0 16px 32px rgba(60,30,10,.14)}
+a.qanat:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* footer */
 footer{text-align:center;padding:36px 16px 44px}
 .credit{font:700 30px/1.6 Amiri,serif;margin:0 auto;display:table;padding:0 6px;background:linear-gradient(90deg,light-dark(#C4512A,#F2A27A),light-dark(#C98A12,#F3CF72));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
+/* laptop: wider column and larger type for reading at a distance */
+@media(min-width:1000px){
+ .wrap{max-width:820px;padding:0 28px}
+ .shelf{margin:0 -28px;padding:6px 28px 18px;scroll-padding-inline:28px}
+ body{font-size:19px}
+ .site h2{font-size:38px}.l1{font-size:21px}.l2{font-size:17.5px}
+ .ico{width:62px;height:62px}.ico svg{width:50px;height:50px}
+ .go{font-size:17px;padding:12px 20px 11px;min-height:46px}.go svg{width:18px;height:18px}
+ .thumb{width:124px}
+ .lib-head h2{font-size:50px}.lib-head p{font-size:21px}
+ .shelf li{width:176px}.book b{font-size:18px}.book small{font-size:16px}
+ .site.soon .body{justify-content:center;padding:20px}
+ .site.soon h2{font-size:34px;color:var(--ink);opacity:.8}
+ .qanat{padding:30px 24px 28px}.qanat h2{font-size:38px}.qanat p{font-size:20.5px}
+ .credit{font-size:36px}
+}
 @media(prefers-reduced-motion:reduce){a.site{transition:none}a.site:hover{transform:none}}
 </style>
 </head>
@@ -105,6 +130,12 @@ footer{text-align:center;padding:36px 16px 44px}
   <ul class="shelf" id="shelf"></ul>
  </section>
  <ul class="soonlist" id="soon"></ul>
+ <a class="qanat" href="https://whatsapp.com/channel/0029VbBbxweBFLgVYGaeFb2l" target="_blank" rel="noopener">
+  <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.7.6 3.3 1.6 4.6L4 20.6l4.9-1.5c.9.3 2 .5 3.1.5 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z" fill="currentColor"/><path d="M8.2 10.4h7.6M8.2 13.4h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+  <h2>تابع جديد زاد المسلم والمسلمة</h2>
+  <p>تصلك المقاطع والرسائل الجديدة أولًا بأول<br>في قناة مفاتيح السعادة على الواتساب</p>
+  <span class="go">تابع القناة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
+ </a>
 </main>
 </div>
 
