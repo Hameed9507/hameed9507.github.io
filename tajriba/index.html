@@ -420,7 +420,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  addEventListener('pageshow', e => { if (e.persisted) { bks.forEach(o => { o.el.style.filter = ''; o.cv.style.transform = ''; }); render(); } });
  // أول ظهور: الكتاب الأوسط ثم تخرج الكتب من خلفه وتظهر ظلالها، ثم هزة تلميح واحدة
  function hideHint(){ hint.classList.remove('on'); }
- function playIntro(){ const seen = LS.get('zad:rafSeen'); if (seen || RM) { intro = 1; render(); return; } LS.set('zad:rafSeen', '1');
+ function playIntro(){ const seen = LS.get('zad:rafSeenT'); if (seen || RM) { intro = 1; render(); return; } LS.set('zad:rafSeenT', '1');
   intro = 0; render(); const t0 = performance.now(), p0 = pos;
   (function f(t){ const s = (t - t0) / 1000, a = Math.min(1, s / 1.6);
    intro = a < .5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
@@ -446,7 +446,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  // التشغيل
  shelf.style.display = 'none'; host.hidden = false; measure(); render(); last = cur; warm(cur);
  addEventListener('resize', () => { measure(); render(); });
- if ('IntersectionObserver' in window){ intro = LS.get('zad:rafSeen') || RM ? 1 : 0; render();
+ if ('IntersectionObserver' in window){ intro = LS.get('zad:rafSeenT') || RM ? 1 : 0; render();
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); playIntro(); } }, { threshold: .45 }); io.observe(stage); }
 })();
 </script>
