@@ -96,11 +96,12 @@ a.book:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radi
 .zs-bk{position:absolute;left:50%;bottom:calc(var(--base) - 9px);width:var(--W);height:var(--H);margin-left:calc(var(--W)/-2);
  transform-style:preserve-3d;transform-origin:50% 100%;will-change:transform;--T:14px;cursor:pointer}
 .zs-bk>i{position:absolute;display:block}
+.zs-in img{width:100%;height:100%;object-fit:cover;display:block}
 .zs-cv{inset:0;transform:translateZ(calc(var(--T)/2));transform-origin:100% 50%;transform-style:preserve-3d}
 .zs-cv>b{position:absolute;inset:0;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:2px 5px 5px 2px}
 .zs-f{overflow:hidden;background:#d9c7a8;box-shadow:0 0 0 .5px rgba(60,30,10,.25)}
 .zs-cb{transform:rotateY(180deg);background:linear-gradient(to left,#E6D8BC,#F3EAD7 30%,#EFE4CC);border-radius:5px 2px 2px 5px!important}
-.zs-in{inset:3px 2px 3px 3px;transform:translateZ(calc(var(--T)/2 - 1.5px));border-radius:1px 3px 3px 1px;
+.zs-in{inset:3px 2px 3px 3px;transform:translateZ(calc(var(--T)/2 - 1.5px));border-radius:1px 3px 3px 1px;overflow:hidden;
  background:linear-gradient(to left,rgba(0,0,0,.14),transparent 8%),repeating-linear-gradient(to bottom,transparent 0 13px,rgba(90,60,30,.10) 13px 14px) 0 22%/100% 60% no-repeat,#F7EFDF}
 .zs-f img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .zs-f::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -337,10 +338,10 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  const bks = BOOKS.map((b, i) => {
   const el = document.createElement('div'); el.className = 'zs-bk'; el.dataset.i = i;
   el.style.setProperty('--T', Math.round(10 + b.pages * .45) + 'px');
-  el.innerHTML = `<i class="zs-sp"></i><i class="zs-pg"></i><i class="zs-in"></i><i class="zs-cv"><b class="zs-f"><img alt="غلاف ${esc(b.title)}" width="420" height="747" decoding="async" draggable="false"></b><b class="zs-cb"></b></i><i class="zs-lt"></i>`;
+  el.innerHTML = `<i class="zs-sp"></i><i class="zs-pg"></i><i class="zs-in"><img alt="" decoding="async" draggable="false"></i><i class="zs-cv"><b class="zs-f"><img alt="غلاف ${esc(b.title)}" width="420" height="747" decoding="async" draggable="false"></b><b class="zs-cb"></b></i><i class="zs-lt"></i>`;
   const sh = document.createElement('div'); sh.className = 'zs-sh';
   stage.appendChild(sh); stage.appendChild(el);
-  return { el, sh, img: el.querySelector('img'), lt: el.querySelector('.zs-lt'), cv: el.querySelector('.zs-cv'), loaded: false };
+  return { el, sh, img: el.querySelector('.zs-f img'), lt: el.querySelector('.zs-lt'), cv: el.querySelector('.zs-cv'), pg: el.querySelector('.zs-in img'), loaded: false, warm: false };
  });
  // لون الكعب من حافة الغلاف نفسه
  function spine(k){ const im = k.img; try{ const c = document.createElement('canvas'); c.width = 6; c.height = 24; const x = c.getContext('2d');
@@ -374,10 +375,14 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  // الحركة إلى موضع بتباطؤ طبيعي
  let anim = 0;
  let user = false, last = null;
- function go(to, dur, quiet){ cancelAnimationFrame(anim); const from = pos, t0 = performance.now(); user = !quiet; dur = RM ? 1 : (dur || Math.min(650, 300 + Math.abs(to - from) * 120));
+ function go(to, dur, quiet){ cancelAnimationFrame(anim); const from = pos, t0 = performance.now(); user = !quiet; dur = RM ? 1 : (dur || Math.min(950, 480 + Math.abs(to - from) * 160));
   (function step(t){ const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); pos = from + (to - from) * e; render();
    if (p < 1) anim = requestAnimationFrame(step); else { pos = ((Math.round(to) % N) + N) % N; render(); LS.set('zad:rafPos', pos);
-   if (user && last !== null && last !== pos){ play('rafa', .45); buzz(); } last = pos; } })(t0); }
+   if (user && last !== null && last !== pos){ play('rafa', .45); buzz(); } last = pos; warm(pos); } })(t0); }
+ // الكتاب الذي في الوسط: تُجهَّز صفحته الداخلية وتُحمَّل صفحة قراءته مسبقًا ليُفتح بسرعة
+ let wt = 0;
+ function warm(i){ clearTimeout(wt); wt = setTimeout(() => { const k = bks[i], b = BOOKS[i]; if (!k || k.warm) return; k.warm = true;
+  k.pg.src = `kutub/${b.slug}/02.webp`; [`kutub/${b.slug}/`, `kutub/${b.slug}/01.webp`].forEach(u => { try{ fetch(u, { priority: 'low' }).catch(() => {}) }catch(e){} }); }, 500); }
  const near = i => Math.round(pos) + wrap(i - Math.round(pos));
  // السحب بالإصبع: أفقيًّا فقط، والتمرير الرأسي للصفحة يبقى كما هو
  let drag = null;
@@ -395,28 +400,31 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  document.getElementById('zsPrev').onclick = () => step(-1);
  stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(1); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(-1); } else if (e.key === 'Enter') open(); });
  // فتح الكتاب: يخرج من الرف نحو القارئ ثم تُفتح صفحته
- function open(){ const k = bks[cur], href = `kutub/${BOOKS[cur].slug}/`; LS.set('zad:rafPos', cur);
-  if (RM){ location.href = href; return; } const base = k.el.style.transform, t0 = performance.now(); let sfx = false;
+ function open(){ const k = bks[cur], b = BOOKS[cur], href = `kutub/${b.slug}/`; LS.set('zad:rafPos', cur);
+  if (!k.pg.src) k.pg.src = `kutub/${b.slug}/02.webp`;
+  if (RM){ location.href = href; return; } const base = k.el.style.transform, t0 = performance.now(); let sfx = false, nav = false;
   k.lt.style.opacity = 0;
-  (function f(t){ const ms = t - t0, p = Math.min(1, ms / 220), e = 1 - Math.pow(1 - p, 3);
-   const q = Math.min(1, Math.max(0, (ms - 140) / 420)), c = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
-   k.el.style.transform = base + ` translate3d(0,${-14 * e}px,${70 * e}px)`;
-   k.cv.style.transform = `translateZ(calc(var(--T) / 2)) rotateY(${(118 * c).toFixed(2)}deg)`;
-   k.sh.style.transform = `scale(${1 + .35 * e},${1 + .2 * e})`; k.sh.style.opacity = (1 - .6 * e).toFixed(3);
-   if (!sfx && ms > 120){ sfx = true; play('fath', .6); }
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  (function f(t){ const ms = t - t0, e = io(Math.min(1, ms / 500));
+   const q = Math.min(1, Math.max(0, (ms - 320) / 1100)), c = q < .3 ? q * q / .3 * .5 : .15 + .85 * (1 - Math.pow(1 - (q - .3) / .7, 2.4));
+   k.el.style.transform = base + ` translate3d(0,${-8 * e}px,${32 * e}px)`;
+   k.cv.style.transform = `translateZ(calc(var(--T) / 2)) rotateY(${(112 * Math.min(1, c)).toFixed(2)}deg)`;
+   k.sh.style.transform = `scale(${1 + .25 * e},${1 + .15 * e})`; k.sh.style.opacity = (1 - .5 * e).toFixed(3);
+   if (!sfx && ms > 330){ sfx = true; play('fath', .6); }
+   if (!nav && ms > 1650){ nav = true; location.href = href; }
    bks.forEach(o => { if (o !== k && o.el.style.display !== 'none') o.el.style.filter = `brightness(${1 - .3 * e})`; });
-   if (ms < 640) requestAnimationFrame(f); else location.href = href; })(t0); }
+   if (ms < 1700) requestAnimationFrame(f); })(t0); }
  $read.addEventListener('click', e => { e.preventDefault(); if (Math.abs(wrap(cur - pos)) > .01) return; open(); });
  addEventListener('pageshow', e => { if (e.persisted) { bks.forEach(o => { o.el.style.filter = ''; o.cv.style.transform = ''; }); render(); } });
  // أول ظهور: الكتاب الأوسط ثم تخرج الكتب من خلفه وتظهر ظلالها، ثم هزة تلميح واحدة
  function hideHint(){ hint.classList.remove('on'); }
  function playIntro(){ const seen = LS.get('zad:rafSeen'); if (seen || RM) { intro = 1; render(); return; } LS.set('zad:rafSeen', '1');
   intro = 0; render(); const t0 = performance.now(), p0 = pos;
-  (function f(t){ const s = (t - t0) / 1000;
-   intro = Math.min(1, s / .8); intro = 1 - Math.pow(1 - intro, 3);
-   const n = s > 1 && s < 1.9 ? Math.sin((s - 1) / .9 * Math.PI) * .3 : 0; pos = p0 + n; render();
-   if (s > 1 && !hint.dataset.done){ hint.dataset.done = 1; hint.classList.add('on'); setTimeout(hideHint, 2600); }
-   if (s < 1.9) anim = requestAnimationFrame(f); else { pos = p0; render(); } })(t0); }
+  (function f(t){ const s = (t - t0) / 1000, a = Math.min(1, s / 1.6);
+   intro = a < .5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
+   const n = s > 1.9 && s < 3.3 ? Math.sin((s - 1.9) / 1.4 * Math.PI) * .28 : 0; pos = p0 + n; render();
+   if (s > 1.9 && !hint.dataset.done){ hint.dataset.done = 1; hint.classList.add('on'); setTimeout(hideHint, 3000); }
+   if (s < 3.3) anim = requestAnimationFrame(f); else { pos = p0; render(); } })(t0); }
  // الدرج: كل الكتب في شبكة
  const dr = document.createElement('div'); dr.className = 'zs-dr'; dr.hidden = true; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-modal', 'true'); dr.setAttribute('aria-labelledby', 'zsDrT'); dr.dir = 'rtl';
  dr.innerHTML = `<div class="zs-bd"></div><div class="zs-sheet"><div class="zs-hd"><h3 id="zsDrT">جميع الكتب<span>(${AD(N)})</span></h3><button class="zs-x" type="button">إغلاق</button></div>
@@ -434,7 +442,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  const up = e => { if (sy === null) return; const d = e.clientY - sy; sy = null; sheet.style.transition = ''; if (d > 90) closeDr(); else sheet.style.transform = ''; };
  hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
  // التشغيل
- shelf.style.display = 'none'; host.hidden = false; measure(); render(); last = cur;
+ shelf.style.display = 'none'; host.hidden = false; measure(); render(); last = cur; warm(cur);
  addEventListener('resize', () => { measure(); render(); });
  if ('IntersectionObserver' in window){ intro = LS.get('zad:rafSeen') || RM ? 1 : 0; render();
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); playIntro(); } }, { threshold: .45 }); io.observe(stage); }
