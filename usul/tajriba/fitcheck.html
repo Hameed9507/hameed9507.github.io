@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>fit</title></head><body><pre id="o"></pre><iframe id="f" style="width:1000px;height:600px"></iframe>
+<script>
+var n=1,o=document.getElementById('o'),f=document.getElementById('f'),H=Math.round(273*96/25.4*0.975);
+function next(){ if(n>12){document.title='DONE';return;} f.src='d'+n+'/waraqa/?x='+Date.now(); }
+f.onload=function(){ var w=f.contentWindow; (w.document.fonts?w.document.fonts.ready:Promise.resolve()).then(function(){ setTimeout(function(){
+  var r=w.__fit(); w.document.body.classList.add('ms'); var p=w.document.querySelector('.stu .p1'),s=w.document.querySelector('.stu .sum'),k=w.document.querySelector('.key');
+  o.textContent+='d'+n+' k='+r.map(function(x){return x.toFixed(2)}).join('/')+' p1='+p.scrollHeight+' sum='+(s?s.scrollHeight:0)+' key='+k.scrollHeight+' H='+H+'\n';
+  w.document.body.classList.remove('ms'); n++; next(); },500); }); };
+next();
+</script></body></html>
