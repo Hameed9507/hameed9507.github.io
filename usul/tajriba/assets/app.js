@@ -722,9 +722,12 @@ function lbPen(t1,t2){
   var b1=bare(t1), b2=bare(t2);
   if(/[،؛:.؟!]»?$/.test(t1)) return 0;
   if(BEFORE.indexOf(b1)>=0 || PREP.indexOf(b1)>=0) return 60;
-  if(/^[وف]/.test(b2) && b2.length>=4) return 3;
-  if(['الذي','التي','الذين','لان','لكن','حتي','اذا','ثم'].indexOf(b2)>=0) return 4;
-  return 7;
+  /* المضاف والمضاف إليه: «بإراقة الدم»، «تعظيم المذبوح» */
+  if(/^ال/.test(b2) && !/^ال/.test(b1) && !/^ال/.test(b1.replace(/^[وفبلك]/,'')) && ['الذي','التي','الذين','الا'].indexOf(b2)<0) return 26;
+  if(b2==='الا' || b2==='الله') return 20;
+  if(/^[وف]/.test(b2) && b2.length>=4) return 2;
+  if(['الذي','التي','الذين','لان','لكن','حتي','اذا','ثم','مثل','بحيث'].indexOf(b2)>=0) return 5;
+  return 12;
 }
 function lbLay(el){
   if(!el.offsetParent) return;
@@ -750,8 +753,14 @@ function lbLay(el){
     var sl=(W-len)/W, c=sl*sl*100 + (j-a===1?25:0) + (j<n?lbPen(tx[j-1],tx[j]):0);
     if(dp[k-1][a]+c<dp[k][j]){ dp[k][j]=dp[k-1][a]+c; bk[k][j]=a; }
   }
-  if(dp[L][n]>=INF) return;
-  var cuts=[], j2=n; for(k=L;k>1;k--){ j2=bk[k][j2]; cuts.push(j2); }
+  var best=L; if(L+1<=n){ /* سطر زائد إن كان أتمّ للمعنى */
+    dp.push([]); bk.push([]); for(j=0;j<=n;j++){ dp[L+1].push(INF); bk[L+1].push(-1); }
+    for(j=1;j<=n;j++) for(a=j-1;a>=0;a--){ len=lw(a,j); if(len>lim) break; if(dp[L][a]>=INF) continue;
+      sl=(W-len)/W; c=sl*sl*100+(j-a===1?25:0)+(j<n?lbPen(tx[j-1],tx[j]):0);
+      if(dp[L][a]+c<dp[L+1][j]){ dp[L+1][j]=dp[L][a]+c; bk[L+1][j]=a; } }
+    if(dp[L+1][n]+18<dp[L][n]) best=L+1; }
+  if(dp[best][n]>=INF) return;
+  var cuts=[], j2=n; for(k=best;k>1;k--){ j2=bk[k][j2]; cuts.push(j2); }
   cuts.forEach(function(c){ var br=document.createElement('br'); br.className='lb'; el.insertBefore(br,us[c]); });
   el.classList.add('lbx');
 }
