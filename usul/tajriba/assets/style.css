@@ -764,3 +764,10 @@ body.whole-on #sharh .waqfa,body.present #sharh .fihris{display:none}
 .fihris li.now a{background:var(--gold-soft);color:var(--gold-ink);font-weight:700}
 .fihris li.now .n{color:var(--gold-ink)}
 @media (prefers-reduced-motion:reduce){.fihris summary::after{transition:none}}
+/* بطاقة المقارنة: ثلاث كتل بعضها فوق بعض */
+.card.cmp .cmpb{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.card.cmp .cmpb:first-child{padding-top:0}
+.card.cmp .cmpb h4{margin:0 0 4px;font-size:1.05em;color:var(--gold-ink)}
+.card.cmp .cmpb p{margin:0 0 8px;text-wrap:pretty}
+.card.cmp .cmpb .quote{display:block}
+.card.cmp .ans>a{display:inline-flex;margin-top:8px}
