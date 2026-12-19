@@ -223,7 +223,17 @@ function home(){
   }else{
     var lbl = first===1 ? 'ابدأ الدرس الأول' : 'ابدأ الدرس التجريبي';
     cta.innerHTML='<a class="btn btn-main" href="'+BASE+LESSONS[first].url+'">'+lbl+'</a>'+ilink+
-      '<span class="where">الدرس '+ar(first)+': '+LESSONS[first].t+'</span>';
+      '<span class="where">الدرس '+ar(first)+': '+LESSONS[first].t+'</span>'+
+      '<a class="qlink" href="'+BASE+'d3/">أو اذهب إلى جواب: من ربك؟</a>'+
+      '<button type="button" class="slink" id="share-site"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>شارك الموقع</button>';
+    var ssb=document.getElementById('share-site');
+    if(ssb) ssb.addEventListener('click',function(){
+      var u=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):'https://hameed9507.github.io/usul/';
+      var msg='من ربك؟ وما دينك؟ ومن نبيك؟\n\nقد تحفظ أجوبتها منذ صغرك\nولكن هل تعرف أدلتها؟\n\nتعلّمها في موقع «ثلاثة الأصول»\nوابدأ اليوم ولو بدقائق 👇🏻\n\n'+u;
+      if(navigator.share){ navigator.share({text:msg}).catch(function(){}); }
+      else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+      try{ if(!/\/tajriba\//.test(location.pathname) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'musharaka/mawqi',title:'مشاركة الموقع',event:true}); }catch(_){}
+    });
   }
 }
 
@@ -286,12 +296,22 @@ function lesson(){
     showCard(0);
   });
 
+  /* زر الدرس التالي ظاهر دائمًا في آخر الدرس */
+  (function(){
+    var nx=body.getAttribute('data-next'), q=document.getElementById('ikhtibar'); if(!nx||!q||TEST) return;
+    var lb = body.getAttribute('data-next-label') ? body.getAttribute('data-next-label').replace(/^(انتقل إلى |الدرس التالي: )/,'') : (LESSONS[N+1] ? LESSONS[N+1].t : '');
+    var d=document.createElement('div'); d.className='nextl';
+    d.innerHTML='<a class="btn btn-main" href="'+nx+'"><span><small>'+(N===12?'بعد الدروس':'الدرس التالي')+'</small>'+lb+'</span><span class="arr" aria-hidden="true">←</span></a>';
+    q.parentNode.insertBefore(d,q.nextSibling);
+  })();
+
   /* مشاركة الدرس */
   var sb=document.getElementById('share-btn');
   if(sb) sb.addEventListener('click',function(){
     var q=body.getAttribute('data-share'), url=location.href.split('#')[0];
-    if(navigator.share){ navigator.share({title:document.title,text:q,url:url}).catch(function(){}); }
-    else copy(q+'\n'+url,'نُسخ السؤال والرابط');
+    var msg=TEST ? q+'\n\n'+url : q+'\nتعرّف على جوابه في «ثلاثة الأصول» 👇🏻\n\n'+url;
+    if(navigator.share){ navigator.share({text:msg}).catch(function(){}); }
+    else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
   });
 
   /* ملاحظة على فقرة */
