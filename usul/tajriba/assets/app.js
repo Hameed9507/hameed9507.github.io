@@ -290,8 +290,9 @@ function lesson(){
   var sb=document.getElementById('share-btn');
   if(sb) sb.addEventListener('click',function(){
     var q=body.getAttribute('data-share'), url=location.href.split('#')[0];
-    if(navigator.share){ navigator.share({title:document.title,text:q,url:url}).catch(function(){}); }
-    else copy(q+'\n'+url,'نُسخ السؤال والرابط');
+    var msg=q+'\n\n'+url;
+    if(navigator.share){ navigator.share({text:msg}).catch(function(){}); }
+    else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
   });
 
   /* ملاحظة على فقرة */
