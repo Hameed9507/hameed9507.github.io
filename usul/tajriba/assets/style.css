@@ -771,3 +771,8 @@ body.whole-on #sharh .waqfa,body.present #sharh .fihris{display:none}
 .card.cmp .cmpb p{margin:0 0 8px;text-wrap:pretty}
 .card.cmp .cmpb .quote{display:block}
 .card.cmp .ans>a{display:inline-flex;margin-top:8px}
+/* النقول: أسطر متوازنة، وكل جملة أو قسم معدود يبدأ سطرًا */
+.who + .quote{display:block;text-wrap:pretty;text-wrap:balance}
+.quote .lq{display:block;text-wrap:pretty;text-wrap:balance}
+.card.cmp .cmpb .quote{text-wrap:pretty;text-wrap:balance}
+html.nobal .who + .quote,html.nobal .quote .lq,html.nobal .qq,html.nobal .wq,html.nobal .qt{text-wrap:wrap}

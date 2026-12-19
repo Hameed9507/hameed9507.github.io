@@ -48,7 +48,9 @@ var HARAKAT=/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
 var PUNCT=/[«»()\[\]{}،؛:.؟!"'…\-–—]/g;
 function bare(w){ return w.replace(HARAKAT,'').replace(PUNCT,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي'); }
 /* كلمات قصيرة لا يُختم بها سطر: تلتصق بما بعدها */
-var BEFORE=('في من علي عن الي ان ما لا لم لن قد ثم او اي ام الا اذا لو مع يا بل كما كي ص ابن بن ابو ابي ابا عبد ذو ذي').split(' ');
+var BEFORE=('في من علي عن الي ان ما لا لم لن قد ثم او اي ام الا اذا لو مع يا بل كما كي ص ابن بن ابو ابي ابا عبد ذو ذي الذي التي الذين لان بان لكن حتي كل بعض غير عند بين نحو مثل لما اذ').split(' ');
+/* حروف الجر: الكلمة القصيرة قبلها لا تنفرد في آخر السطر («ويقع على وجوه») */
+var PREP=('في من علي عن الي').split(' ');
 /* ألفاظ تلتصق بما قبلها: «رحمه الله»، «عز وجل»، «رضي الله عنه»، «ﷺ» */
 var AFTER=('عز جل الله تعالي وتعالي وجل وعلا عنه عنها عنهما عنهم السلام وسلم ﷺ بن به بها بهم له لها لهم لك بك لي بي لنا بنا فيه فيها منه منها').split(' ');
 function isNum(w){ return /^[«(\[]?[٠-٩\d]+[٠-٩\d–\-\/هـ]*[)\]»،؛:.]*$/.test(w); }
@@ -57,6 +59,7 @@ function joinNext(a,b){
   if(endsPunct(a)) return false;
   var x=bare(a), y=bare(b), x2=x.replace(/^[وف]/,'');
   if(AFTER.indexOf(y)>=0 || b==='ﷺ' || isNum(b)) return true;
+  if(PREP.indexOf(y)>=0 && x.length>=2 && x.length<=5 && !/^[«﴿(]/.test(a)) return true;
   if(BEFORE.indexOf(x)>=0 || BEFORE.indexOf(x2)>=0) return true;
   if(x.length && x.length<=2 && ['هو','هي','هم','ها','هن'].indexOf(x2)<0 && AFTER.indexOf(x)<0 && AFTER.indexOf(x2)<0) return true;
   return false;
@@ -161,8 +164,29 @@ function units(box){
     if(pv&&pv.nodeType===1&&pv.classList.contains('mu')){ var mid=[]; var x=pv.nextSibling; while(x&&x!==cur[0]){ mid.push(x); x=x.nextSibling; } mid.concat(cur).forEach(function(y){ pv.appendChild(y); }); cur=[]; } }
   flush(true);
 }
+/* النقول الطويلة: كل جملة تامة وكل قسم معدود («الأول:»، «النوع الثاني:»، «وأما») يبدأ سطرًا، دون تغيير حرف */
+var ORD='(?:(?:النوع|القسم|الوجه)\\s+)?(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)\\s*:';
+var SEGRE=new RegExp('(\\s+)(?=(?:'+ORD+'|(?:وأما|فأما|أما)\\s))','g');
+function segQuote(q){
+  if(q.getAttribute('data-sg') || q.children.length || !q.parentNode) return; q.setAttribute('data-sg','1');
+  var t=q.textContent; if(t.length<70) return;
+  var cuts=[], depth=0, m;
+  for(var i=0;i<t.length;i++){ var ch=t[i];
+    if(ch==='﴿') depth++; else if(ch==='﴾') depth=Math.max(0,depth-1);
+    else if(depth===0 && ch==='.' && t[i+1]===' ' && i>0) cuts.push(i+1);
+  }
+  SEGRE.lastIndex=0; while((m=SEGRE.exec(t))){ if(m.index>0) cuts.push(m.index); }
+  cuts=cuts.sort(function(x,y){return x-y}).filter(function(c,k,arr){ return k===0||c!==arr[k-1]; });
+  /* لا قطع داخل الآيات، ولا قطعة قصيرة جدًا */
+  var parts=[], last=0;
+  cuts.forEach(function(c){ var inQ=(t.slice(0,c).split('﴿').length-1)>(t.slice(0,c).split('﴾').length-1); if(inQ) return; var piece=t.slice(last,c).trim(); if(piece.length<18) return; parts.push(piece); last=c; });
+  var tail=t.slice(last).trim(); if(parts.length && tail.length<18){ parts[parts.length-1]+=' '+tail; } else parts.push(tail);
+  if(parts.length<2) return;
+  q.textContent=''; parts.forEach(function(pt,k){ var s=document.createElement('span'); s.className='lq'; s.textContent=pt+(k<parts.length-1?' ':''); q.appendChild(s); });
+}
 function typeset(root){
   root=root||document.body;
+  [].forEach.call(root.querySelectorAll('.quote'),segQuote);
   [].forEach.call(root.querySelectorAll('.matn'),function(m){ if(!m.getAttribute('data-ts')){ m.setAttribute('data-ts','1'); units(m); } });
   protect(root);
 }
@@ -664,5 +688,16 @@ function haraka(){
 
 (function(){ try{ var any=S.last || Object.keys(S.l).some(function(n){ return S.l[n] && (S.l[n].sec||S.l[n].done); });
   if(any && !sessionStorage.getItem(KEY+'-awda')){ sessionStorage.setItem(KEY+'-awda','1'); gcLater('awda','عودة زائر له تقدم محفوظ'); } }catch(_){} })();
-document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); document.documentElement.classList.add('ts'); haraka(); });
+/* بديل لموازنة الأسطر في المتصفحات القديمة: تضيق الكتلة حتى آخر عرض يبقي عدد أسطرها */
+function balFallback(){
+  if(!/[?&]balfb\b/.test(location.search) && window.CSS && CSS.supports && CSS.supports('text-wrap','balance')) return;
+  if(/[?&]balfb\b/.test(location.search)) document.documentElement.classList.add('nobal');
+  var els=[].slice.call(document.querySelectorAll('.quote .lq,.who + .quote,.qq,.wq,.qt'));
+  function bal(el){ el.style.maxWidth=''; if(!el.offsetParent) return; var h=el.offsetHeight, w=el.clientWidth, lh=parseFloat(getComputedStyle(el).lineHeight)||24; if(h<lh*1.6) return; var lo=w/2, hi=w; while(hi-lo>3){ var x=(lo+hi)/2; el.style.maxWidth=x+'px'; if(el.offsetHeight>h) lo=x; else hi=x; } el.style.maxWidth=Math.ceil(hi)+'px'; }
+  function run(){ els.forEach(bal); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(run); window.addEventListener('load',run);
+  var tm; window.addEventListener('resize',function(){ clearTimeout(tm); tm=setTimeout(run,150); });
+  document.addEventListener('click',function(e){ if(e.target.closest('.show,.wshow,details summary')) setTimeout(run,30); });
+}
+document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); balFallback(); document.documentElement.classList.add('ts'); haraka(); });
 })();
