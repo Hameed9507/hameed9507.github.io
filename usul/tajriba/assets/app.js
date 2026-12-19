@@ -59,7 +59,7 @@ function joinNext(a,b){
   if(endsPunct(a)) return false;
   var x=bare(a), y=bare(b), x2=x.replace(/^[وف]/,'');
   if(AFTER.indexOf(y)>=0 || b==='ﷺ' || isNum(b)) return true;
-  if(PREP.indexOf(y)>=0 && x.length>=2 && x.length<=5 && !/^[«﴿(]/.test(a)) return true;
+  if(PREP.indexOf(y)>=0 && /^[وف]/.test(x) && x.length>=3 && x.length<=5 && !/^[«﴿(]/.test(a)) return true;
   if(BEFORE.indexOf(x)>=0 || BEFORE.indexOf(x2)>=0) return true;
   if(x.length && x.length<=2 && ['هو','هي','هم','ها','هن'].indexOf(x2)<0 && AFTER.indexOf(x)<0 && AFTER.indexOf(x2)<0) return true;
   return false;
@@ -726,7 +726,9 @@ function lbPen(t1,t2){
   if(/^ال/.test(b2) && !/^ال/.test(b1) && !/^ال/.test(b1.replace(/^[وفبلك]/,'')) && ['الذي','التي','الذين','الا'].indexOf(b2)<0) return 26;
   if(b2==='الا' || b2==='الله') return 20;
   if(/^[وف]/.test(b2) && b2.length>=4) return 2;
-  if(['الذي','التي','الذين','لان','لكن','حتي','اذا','ثم','مثل','بحيث'].indexOf(b2)>=0) return 5;
+  if(PREP.indexOf(b2)>=0) return b1.length<=3?15:3; /* شبه الجملة يبدأ سطرًا */
+  if(['الذي','التي','الذين'].indexOf(b2)>=0) return 10; /* الموصول يلازم ما قبله */
+  if(['لان','لكن','حتي','اذا','ثم','مثل','بحيث','فهذا','فهذه','وهذا','وهذه'].indexOf(b2)>=0) return 3;
   return 12;
 }
 function lbLay(el){
