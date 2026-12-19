@@ -223,9 +223,14 @@ function home(){
   }else{
     var lbl = first===1 ? 'ابدأ الدرس الأول' : 'ابدأ الدرس التجريبي';
     cta.innerHTML='<a class="btn btn-main" href="'+BASE+LESSONS[first].url+'">'+lbl+'</a>'+ilink+
-      '<span class="where">الدرس '+ar(first)+': '+LESSONS[first].t+'</span>'+
-      '<a class="qlink" href="'+BASE+'d3/">أو اذهب إلى جواب: من ربك؟</a>'+
-      '<button type="button" class="slink" id="share-site"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>شارك الموقع</button>';
+      '<span class="where">الدرس '+ar(first)+': '+LESSONS[first].t+'</span>';
+    var topb=document.querySelector('.top');
+    if(topb && !document.getElementById('share-site')){
+      var sbt=document.createElement('button'); sbt.type='button'; sbt.className='thm shr'; sbt.id='share-site';
+      sbt.setAttribute('aria-label','شارك الموقع'); sbt.title='شارك الموقع';
+      sbt.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>';
+      topb.appendChild(sbt);
+    }
     var ssb=document.getElementById('share-site');
     if(ssb) ssb.addEventListener('click',function(){
       var u=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):'https://hameed9507.github.io/usul/';
