@@ -671,3 +671,8 @@ body.present .gl,body.present .navline{display:none!important}
 .thm.shr::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--gold);opacity:0;pointer-events:none;animation:shrRing 1.8s ease-out 1.6s 2}
 @keyframes shrRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
 @media (prefers-reduced-motion:reduce){.thm.shr::after{animation:none}}
+.top:has(.shr)>a{order:0}.top:has(.shr) .trial{order:1}
+.top:has(.shr) .rmk{order:2;margin-right:auto}
+.top:has(.shr) .zsx{order:3;margin-right:0}
+.top:has(.shr) .shr{order:4}
+.top:has(.shr) .thm:not(.shr){order:5}
