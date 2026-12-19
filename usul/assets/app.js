@@ -48,7 +48,9 @@ var HARAKAT=/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g;
 var PUNCT=/[«»()\[\]{}،؛:.؟!"'…\-–—]/g;
 function bare(w){ return w.replace(HARAKAT,'').replace(PUNCT,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي'); }
 /* كلمات قصيرة لا يُختم بها سطر: تلتصق بما بعدها */
-var BEFORE=('في من علي عن الي ان ما لا لم لن قد ثم او اي ام الا اذا لو مع يا بل كما كي ص ابن بن ابو ابي ابا عبد ذو ذي').split(' ');
+var BEFORE=('في من علي عن الي ان ما لا لم لن قد ثم او اي ام الا اذا لو مع يا بل كما كي ص ابن بن ابو ابي ابا عبد ذو ذي الذي التي الذين لان بان لكن حتي كل بعض غير عند بين نحو مثل لما اذ').split(' ');
+/* حروف الجر: الكلمة القصيرة قبلها لا تنفرد في آخر السطر («ويقع على وجوه») */
+var PREP=('في من علي عن الي').split(' ');
 /* ألفاظ تلتصق بما قبلها: «رحمه الله»، «عز وجل»، «رضي الله عنه»، «ﷺ» */
 var AFTER=('عز جل الله تعالي وتعالي وجل وعلا عنه عنها عنهما عنهم السلام وسلم ﷺ بن به بها بهم له لها لهم لك بك لي بي لنا بنا فيه فيها منه منها').split(' ');
 function isNum(w){ return /^[«(\[]?[٠-٩\d]+[٠-٩\d–\-\/هـ]*[)\]»،؛:.]*$/.test(w); }
@@ -57,6 +59,7 @@ function joinNext(a,b){
   if(endsPunct(a)) return false;
   var x=bare(a), y=bare(b), x2=x.replace(/^[وف]/,'');
   if(AFTER.indexOf(y)>=0 || b==='ﷺ' || isNum(b)) return true;
+  if(PREP.indexOf(y)>=0 && /^[وف]/.test(x) && x.length>=3 && x.length<=5 && !/^[«﴿(]/.test(a)) return true;
   if(BEFORE.indexOf(x)>=0 || BEFORE.indexOf(x2)>=0) return true;
   if(x.length && x.length<=2 && ['هو','هي','هم','ها','هن'].indexOf(x2)<0 && AFTER.indexOf(x)<0 && AFTER.indexOf(x2)<0) return true;
   return false;
@@ -67,6 +70,9 @@ function protectText(n){
   var parts=t.split(/(\s+)/); /* كلمة، فراغ، كلمة... */
   var words=[]; for(var i=0;i<parts.length;i+=2) words.push(parts[i]);
   var J=[]; for(i=0;i<words.length-1;i++) J.push(!!(words[i]&&words[i+1]&&joinNext(words[i],words[i+1])));
+  /* حرف الجر مع اسم نكرة وصفته لا تفترق: «على وجه مخصوص» */
+  for(i=0;i<J.length-1;i++){ var p0=bare(words[i]), p1=bare(words[i+1]||''), p2=bare(words[i+2]||'');
+    if(PREP.indexOf(p0)>=0 && J[i] && p2 && !endsPunct(words[i+1]) && !/^ال/.test(p1) && !/^(ال|و|ف)/.test(p2) && BEFORE.indexOf(p2)<0 && AFTER.indexOf(p2)<0 && (p0+p1+p2).length<=14) J[i+1]=true; }
   /* السلسلة الطويلة (كالنسب) تُقسم قبل «بن» أو بعد لفظ الجلالة، لا بعد أداة */
   for(i=0;i<J.length;){ if(!J[i]){i++;continue;} var a=i; while(i<J.length&&J[i]) i++;
     var len=0; for(var k=a;k<=i;k++) len+=bare(words[k]).length;
@@ -161,8 +167,34 @@ function units(box){
     if(pv&&pv.nodeType===1&&pv.classList.contains('mu')){ var mid=[]; var x=pv.nextSibling; while(x&&x!==cur[0]){ mid.push(x); x=x.nextSibling; } mid.concat(cur).forEach(function(y){ pv.appendChild(y); }); cur=[]; } }
   flush(true);
 }
+/* النقول الطويلة: كل جملة تامة وكل قسم معدود («الأول:»، «النوع الثاني:»، «وأما») يبدأ سطرًا، دون تغيير حرف */
+var ORD='(?:(?:النوع|القسم|الوجه)\\s+)?(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)\\s*:';
+var SEGRE=new RegExp('(\\s+)(?=(?:'+ORD+'|(?:وأما|فأما|أما)\\s))','g');
+function segQuote(q){
+  if(q.getAttribute('data-sg') || q.children.length || !q.parentNode) return; q.setAttribute('data-sg','1');
+  var t=q.textContent; if(t.length<70) return;
+  var cuts=[], depth=0, m;
+  for(var i=0;i<t.length;i++){ var ch=t[i];
+    if(ch==='﴿') depth++; else if(ch==='﴾') depth=Math.max(0,depth-1);
+    else if(depth===0 && ch==='.' && t[i+1]===' ' && i>0) cuts.push(i+1);
+  }
+  SEGRE.lastIndex=0; while((m=SEGRE.exec(t))){ if(m.index>0) cuts.push(m.index); }
+  cuts=cuts.sort(function(x,y){return x-y}).filter(function(c,k,arr){ return k===0||c!==arr[k-1]; });
+  /* لا قطع داخل الآيات، ولا قطعة قصيرة جدًا */
+  var parts=[], last=0;
+  cuts.forEach(function(c){ var inQ=(t.slice(0,c).split('﴿').length-1)>(t.slice(0,c).split('﴾').length-1); if(inQ) return; var piece=t.slice(last,c).trim(); if(piece.length<18) return; parts.push(piece); last=c; });
+  var tail=t.slice(last).trim(); if(parts.length && tail.length<18){ parts[parts.length-1]+=' '+tail; } else parts.push(tail);
+  if(parts.length<2) return;
+  q.textContent=''; parts.forEach(function(pt,k){ var s=document.createElement('span'); s.className='lq'; s.textContent=pt+(k<parts.length-1?' ':''); q.appendChild(s); });
+}
+function sumWrap(w){ /* «خلاصة كلام الشيخ»: النص بعد العنوان كتلة تُرتب أسطرها */
+  var t=w.nextSibling; if(!t||t.nodeType!==3||t.nodeValue.trim().length<40) return;
+  var sp=document.createElement('span'); sp.className='qx'; w.parentNode.insertBefore(sp,t); sp.appendChild(t);
+}
 function typeset(root){
   root=root||document.body;
+  [].forEach.call(root.querySelectorAll('.who'),sumWrap);
+  [].forEach.call(root.querySelectorAll('.quote'),segQuote);
   [].forEach.call(root.querySelectorAll('.matn'),function(m){ if(!m.getAttribute('data-ts')){ m.setAttribute('data-ts','1'); units(m); } });
   protect(root);
 }
@@ -278,9 +310,17 @@ function lesson(){
     var fixTop=function(){ pos.style.top=stepsBar.offsetHeight+'px'; }; fixTop(); window.addEventListener('resize',fixTop); }
   function segTitle(sg){ var a=sg.querySelector('.aud'); var h=sg.querySelector('.seg-h'); return (a&&a.getAttribute('data-title'))||(h&&h.textContent)||''; }
   var curSec='sharh', posSeg=null;
-  function showPos(){ if(!pos) return; var id=posSeg||st.seg; var k=segs.map(function(x){return x.id}).indexOf(id); pos.textContent = (curSec==='sharh' && k>-1) ? ('المقطع '+ar(k+1)+' من '+ar(segs.length)) : ''; pos.style.display=pos.textContent?'':'none'; }
+  function showPos(){ if(!pos) return; var id=posSeg||st.seg; var k=segs.map(function(x){return x.id}).indexOf(id); pos.textContent = (curSec==='sharh' && k>-1) ? ('المقطع '+ar(k+1)+' من '+ar(segs.length)) : ''; pos.style.display=pos.textContent?'':'none'; if(fihLis) fihLis.forEach(function(li){ li.classList.toggle('now', curSec==='sharh' && li.getAttribute('data-seg')===id); }); }
   /* العداد يبدأ بالمقطع الظاهر على الشاشة لا بآخر مقطع محفوظ */
   function visibleSeg(){ var lim=window.innerHeight*0.4, r=null; segs.forEach(function(sg){ if(sg.offsetParent!==null && sg.getBoundingClientRect().top<=lim) r=sg.id; }); return r || (segs[0]&&segs[0].id); }
+  /* فهرس الدرس: عناوين المقاطع كما هي، ويُبرز المقطع الذي أنت فيه */
+  var fih=document.getElementById('fihris'), fihLis=null;
+  if(fih && segs.length){
+    var fol=fih.querySelector('ol'), nS=segs.length;
+    fih.querySelector('summary').innerHTML='فهرس الدرس<span class="fc">'+ar(nS)+(nS>10?' مقطعًا':' مقاطع')+'</span>';
+    fihLis=segs.map(function(sg,k){ var li=document.createElement('li'); li.setAttribute('data-seg',sg.id); li.innerHTML='<a href="#'+sg.id+'" data-go="'+sg.id+'"><span class="n">'+ar(k+1)+'</span><span>'+segTitle(sg)+'</span></a>'; fol.appendChild(li); return li; });
+    fih.addEventListener('click',function(e){ if(e.target.closest('a')) fih.open=false; });
+  }
   if(segs.length){ posSeg=visibleSeg(); showPos(); window.addEventListener('load',function(){ if(!body.classList.contains('whole-on')){ posSeg=visibleSeg(); showPos(); } }); }
   if('IntersectionObserver' in window && segs.length){
     var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !TEST){
@@ -380,6 +420,11 @@ function lesson(){
   });
 
   /* بطاقات تذكّر */
+  /* وقفات التذكّر: الجواب نص الشيخ، ويُحسب فتح كل وقفة مرة واحدة دون هوية */
+  [].forEach.call(document.querySelectorAll('.waqfa'),function(w,k){
+    var b=w.querySelector('.wshow'), a=w.querySelector('.wa'); if(!b||!a) return;
+    b.addEventListener('click',function(){ a.hidden=false; w.classList.add('open'); b.setAttribute('aria-expanded','true'); if(!w._gc){ w._gc=1; gc('waqfa/d'+N+'-'+(k+1),'فتح وقفة '+(k+1)+' · الدرس '+N); } });
+  });
   var cards=[].slice.call(document.querySelectorAll('.card'));
   cards.forEach(function(c){
     c.querySelector('.show').addEventListener('click',function(){c.classList.add('open'); if(!lesson._card){ lesson._card=1; gc('tadhakkur/d'+N,'أظهر جواب بطاقة تذكّر · الدرس '+N); }});
@@ -401,7 +446,7 @@ function lesson(){
     var el=document.getElementById(id); if(!el) return;
     if(body.classList.contains('whole-on')) wb.click();
     var det=el.closest('details'); if(det) det.open=true;
-    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+14;
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+(pos&&pos.offsetHeight||0)+14;
     var y=el.getBoundingClientRect().top+window.pageYOffset-off;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
@@ -651,5 +696,101 @@ function haraka(){
 
 (function(){ try{ var any=S.last || Object.keys(S.l).some(function(n){ return S.l[n] && (S.l[n].sec||S.l[n].done); });
   if(any && !sessionStorage.getItem(KEY+'-awda')){ sessionStorage.setItem(KEY+'-awda','1'); gcLater('awda','عودة زائر له تقدم محفوظ'); } }catch(_){} })();
-document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); document.documentElement.classList.add('ts'); haraka(); });
+/* تخطيط الأسطر في النقول والأسئلة: تُختار مواضع الكسر حتى تتقارب أطوال الأسطر
+   ويقع الكسر بعد الفاصلة والنقطتين أو قبل واو العطف وفائه، ولا يتغير حرف من النص */
+var LBSEL='.quote,.qx,.wq,.qq,.qt,.mark .tx';
+function lbAtoms(el){
+  var nodes=[].slice.call(el.childNodes), out=[], cur=null;
+  function open(){ if(!cur){ cur=document.createElement('span'); cur.className='u'; out.push(cur); } return cur; }
+  nodes.forEach(function(n){
+    if(n.nodeType===3){
+      n.nodeValue.split(/(\s+)/).forEach(function(p){ if(!p) return;
+        if(/^\s+$/.test(p)){ if(cur){ cur=null; out.push(document.createTextNode(' ')); } }
+        else open().appendChild(document.createTextNode(p)); });
+    } else if(n.nodeType===1 && n.tagName!=='BR'){ open().appendChild(n); }
+  });
+  if(out.length && out[out.length-1].nodeType===3) out.pop();
+  el.textContent=''; out.forEach(function(x){ el.appendChild(x); });
+}
+function lbTargets(){
+  var a=[];
+  [].forEach.call(document.querySelectorAll(LBSEL),function(el){
+    var lq=el.querySelectorAll(':scope > .lq');
+    if(lq.length){ [].forEach.call(lq,function(x){ a.push(x); }); return; }
+    if(el.classList.contains('quote') && getComputedStyle(el).display!=='block'){
+      /* نقل يبدأ فقرته وحده («الأولى: …») أو بعد عنوان قصير («العقل:») */
+      if(!el.parentNode || el.parentNode.tagName!=='P') return;
+      var pv=el.previousSibling; while(pv&&pv.nodeType===3&&!pv.nodeValue.trim()) pv=pv.previousSibling;
+      var nx=el.nextSibling; while(nx&&nx.nodeType===3&&!nx.nodeValue.trim()) nx=nx.nextSibling;
+      if(nx && !(nx.nodeType===1 && nx.classList.contains('src'))) return;
+      if(pv && !/:\s*$/.test(pv.textContent)) return;
+      el.classList.add('qb');
+    }
+    if(el.querySelector('.q,.blk,button,a,input')) return;
+    a.push(el);
+  });
+  return a;
+}
+/* كلمات أولها واو أو فاء من أصلها لا للعطف */
+var VROOT=/^(واحد|وجه|وجو|وقت|وصف|ولد|وراء|وسط|واجب|وجب|وجود|وحد|وحي|وزن|وصل|وعد|وكيل|ولي|وقع|وفا|وضع|ورد|وطن|فرض|فعل|فقه|فضل|فتن|فرق|فقر|فوق|فلان|فيه|فيما|فيها)/;
+function lbPen(t1,t2){
+  var b1=bare(t1), b2=bare(t2);
+  if(/[،؛:.؟!]»?$/.test(t1)) return 0;
+  if(BEFORE.indexOf(b1)>=0 || PREP.indexOf(b1)>=0) return 60;
+  /* المضاف والمضاف إليه: «بإراقة الدم»، «تعظيم المذبوح» */
+  if(/^ال/.test(b2) && !/^ال/.test(b1) && !/^ال/.test(b1.replace(/^[وفبلك]/,'')) && ['الذي','التي','الذين','الا'].indexOf(b2)<0) return 26;
+  if(b2==='الا' || b2==='الله') return 20;
+  /* الموصوف وصفته: «رجلًا واحدًا» */
+  var tn=/(ًا?|ٌ|ٍ)[»،؛:.]*$/; if(tn.test(t1) && tn.test(t2)) return 25;
+  if(/^[وف]/.test(b2) && b2.length>=4 && !VROOT.test(b2)) return 2;
+  if(PREP.indexOf(b2)>=0) return b1.length<=3?15:3; /* شبه الجملة يبدأ سطرًا */
+  if(['الذي','التي','الذين'].indexOf(b2)>=0) return 10; /* الموصول يلازم ما قبله */
+  if(['لان','لكن','حتي','اذا','ثم','مثل','بحيث','فهذا','فهذه','وهذا','وهذه'].indexOf(b2)>=0) return 3;
+  return 12;
+}
+function lbLay(el){
+  if(!el.offsetParent) return;
+  var cs=getComputedStyle(el), W=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  var key=Math.round(W)+'|'+cs.fontSize; if(el.getAttribute('data-lbk')===key) return;
+  [].forEach.call(el.querySelectorAll(':scope > br.lb'),function(b){ b.parentNode.removeChild(b); });
+  if(!el.querySelector(':scope > .u')) lbAtoms(el);
+  var us=[].slice.call(el.querySelectorAll(':scope > .u')), n=us.length;
+  el.setAttribute('data-lbk',key); if(n<2||W<=40) return;
+  var probe=document.createElement('span'); probe.textContent='\u00a0'; el.appendChild(probe);
+  var sw=probe.getBoundingClientRect().width; el.removeChild(probe);
+  var w=us.map(function(u){ return u.getBoundingClientRect().width; }), tx=us.map(function(u){ return u.textContent; });
+  var lim=W-3, pre=[0]; for(var i=0;i<n;i++) pre.push(pre[i]+w[i]);
+  function lw(a,b){ return pre[b]-pre[a]+sw*(b-a-1); }
+  /* أقل عدد للأسطر كما يرصفها المتصفح */
+  var L=1, x=0; for(i=0;i<n;i++){ var add=(x?sw:0)+w[i]; if(x && x+add>lim){ L++; x=w[i]; } else x+=add; }
+  if(L<2){ el.classList.add('lbx'); return; }
+  var INF=1e9, dp=[], bk=[];
+  for(var k=0;k<=L;k++){ dp.push([]); bk.push([]); for(var j=0;j<=n;j++){ dp[k].push(INF); bk[k].push(-1); } }
+  dp[0][0]=0;
+  for(k=1;k<=L;k++) for(j=1;j<=n;j++) for(var a=j-1;a>=0;a--){
+    var len=lw(a,j); if(len>lim) break; if(dp[k-1][a]>=INF) continue;
+    var sl=(W-len)/W, c=sl*sl*100 + (j-a===1?25:0) + (j<n?lbPen(tx[j-1],tx[j]):0);
+    if(dp[k-1][a]+c<dp[k][j]){ dp[k][j]=dp[k-1][a]+c; bk[k][j]=a; }
+  }
+  var best=L; if(L+1<=n){ /* سطر زائد إن كان أتمّ للمعنى */
+    dp.push([]); bk.push([]); for(j=0;j<=n;j++){ dp[L+1].push(INF); bk[L+1].push(-1); }
+    for(j=1;j<=n;j++) for(a=j-1;a>=0;a--){ len=lw(a,j); if(len>lim) break; if(dp[L][a]>=INF) continue;
+      sl=(W-len)/W; c=sl*sl*100+(j-a===1?25:0)+(j<n?lbPen(tx[j-1],tx[j]):0);
+      if(dp[L][a]+c<dp[L+1][j]){ dp[L+1][j]=dp[L][a]+c; bk[L+1][j]=a; } }
+    if(dp[L+1][n]+18<dp[L][n]) best=L+1; }
+  if(dp[best][n]>=INF) return;
+  var cuts=[], j2=n; for(k=best;k>1;k--){ j2=bk[k][j2]; cuts.push(j2); }
+  cuts.forEach(function(c){ var br=document.createElement('br'); br.className='lb'; el.insertBefore(br,us[c]); });
+  el.classList.add('lbx');
+}
+function layoutLines(){ lbTargets().forEach(function(el){ try{ lbLay(el); }catch(e){} }); }
+function lines(){
+  if(/[?&]nolb\b/.test(location.search)) return;
+  layoutLines();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ [].forEach.call(document.querySelectorAll('[data-lbk]'),function(e){ e.removeAttribute('data-lbk'); }); layoutLines(); });
+  var tm; window.addEventListener('resize',function(){ clearTimeout(tm); tm=setTimeout(layoutLines,150); });
+  document.addEventListener('click',function(){ setTimeout(layoutLines,40); });
+  document.addEventListener('toggle',function(){ setTimeout(layoutLines,20); },true);
+}
+document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); lines(); document.documentElement.classList.add('ts'); haraka(); });
 })();

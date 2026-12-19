@@ -741,3 +741,43 @@ body.whole-on #sharh .seg{display:none}
 .revb .rt small{display:block;font-weight:400;font-size:14px;color:var(--src)}
 .revb .arr{flex:none;color:var(--wine)}
 @media (prefers-reduced-motion:reduce){.whole .matn{transition:none}}
+/* وقفات تذكّر بين المقاطع (الدرس الرابع أولًا) */
+.waqfa{margin:24px 0;padding:14px 18px 16px;background:var(--gold-soft);border:1px solid var(--gold);border-right-width:4px;border-radius:var(--r)}
+.waqfa .wk{display:block;font-size:14px;font-weight:700;color:var(--gold-ink)}
+.waqfa .wq{font-weight:700;margin:2px 0 10px;color:var(--ink);text-wrap:balance}
+.waqfa .row{display:flex}
+.waqfa .wa{border-top:1px dashed var(--gold);padding-top:10px;margin-top:2px}
+.waqfa .wa p{margin:0 0 10px;text-wrap:pretty}
+.waqfa .wa p:last-child{margin-bottom:0}
+.waqfa.open .wshow{display:none}
+body.whole-on #sharh .waqfa,body.present #sharh .fihris{display:none}
+/* فهرس الدرس */
+.fihris{margin:0 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.fihris summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;font-weight:700;color:var(--wine);cursor:pointer;list-style:none}
+.fihris summary::-webkit-details-marker{display:none}
+.fihris summary::after{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-inline-start:auto;transition:transform .2s}
+.fihris[open] summary::after{transform:rotate(135deg)}
+.fihris summary .fc{font-weight:400;font-size:14px;color:var(--src)}
+.fihris ol{list-style:none;margin:0;padding:0 8px 10px}
+.fihris li a{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.fihris li .n{flex:none;width:26px;text-align:center;font-size:14px;color:var(--src)}
+.fihris li.now a{background:var(--gold-soft);color:var(--gold-ink);font-weight:700}
+.fihris li.now .n{color:var(--gold-ink)}
+@media (prefers-reduced-motion:reduce){.fihris summary::after{transition:none}}
+/* بطاقة المقارنة: ثلاث كتل بعضها فوق بعض */
+.card.cmp .cmpb{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.card.cmp .cmpb:first-child{padding-top:0}
+.card.cmp .cmpb h4{margin:0 0 4px;font-size:1.05em;color:var(--gold-ink)}
+.card.cmp .cmpb p{margin:0 0 8px;text-wrap:pretty}
+.card.cmp .cmpb .quote{display:block}
+.card.cmp .ans>a{display:inline-flex;margin-top:8px}
+/* النقول: أسطر متوازنة، وكل جملة أو قسم معدود يبدأ سطرًا */
+.who + .quote{display:block;text-wrap:pretty;text-wrap:balance}
+.quote .lq{display:block;text-wrap:pretty;text-wrap:balance}
+.card.cmp .cmpb .quote{text-wrap:pretty;text-wrap:balance}
+html.nobal .who + .quote,html.nobal .quote .lq,html.nobal .qq,html.nobal .wq,html.nobal .qt{text-wrap:wrap}
+/* الأسطر المرتبة بالسكربت: لا موازنة فوقها، وكل سطر كما اختير */
+.lbx{text-wrap:wrap!important}
+.lbx>.u{white-space:nowrap}
+.quote.qb{display:block}
+.qx{display:block;text-wrap:pretty;text-wrap:balance}
