@@ -70,6 +70,6 @@ var m=document.querySelector(".an-pg");if(force&&m)m.classList.add("an-nb");
 function bal(el){el.style.maxWidth='';var h=el.offsetHeight,w=el.clientWidth,lh=parseFloat(getComputedStyle(el).lineHeight)||24;if(h<lh*1.6)return;var lo=w/2,hi=w;while(hi-lo>3){var x=(lo+hi)/2;el.style.maxWidth=x+'px';if(el.offsetHeight>h)lo=x;else hi=x;}el.style.maxWidth=Math.ceil(hi)+'px';}
 function run(){[].forEach.call(document.querySelectorAll(".an-pg .sec p,.an-pg .sec li"),bal);}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);window.addEventListener('load',run);var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});})();</script>
-<script src="../assets/app.js?v=49"></script>
+<script src="../assets/app.js?v=50"></script>
 </body>
 </html>
