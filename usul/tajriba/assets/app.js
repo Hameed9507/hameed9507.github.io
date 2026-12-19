@@ -312,7 +312,7 @@ function lesson(){
       posSeg=sg.id; if(!TEST){ st.seg=sg.id; S.last={n:N,sec:'sharh',seg:sg.id,segt:segTitle(sg)}; save(S); }
       showPos();
       var on=null; wps.forEach(function(p){ var hit=p._k.indexOf(d.li)>-1; p.classList.toggle('now',hit); if(hit&&!on) on=p; });
-      if(on && body.classList.contains('whole-on') && !userScrolled){
+      if(on && !REDUCE && body.classList.contains('whole-on') && !userScrolled){ /* من فعّل تقليل الحركة لا تتحرك صفحته وحدها، ويبقى الإبراز والعداد */
         var r=on.getBoundingClientRect(), bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+(pos?pos.offsetHeight:0)+12;
         if(r.top<off || r.top>window.innerHeight*0.55) window.scrollTo({top:Math.max(0,r.top+window.pageYOffset-off),behavior:REDUCE?'auto':'smooth'});
       }
@@ -484,7 +484,7 @@ function lesson(){
     document.getElementById('qnext').addEventListener('click',function(){
       i++; persist(); draw();
       var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10, tp=box.getBoundingClientRect().top;
-      if(tp<off) window.scrollTo({top:tp+window.pageYOffset-off,behavior:'smooth'});
+      if(tp<off) window.scrollTo({top:tp+window.pageYOffset-off,behavior:REDUCE?'auto':'smooth'});
     });
     qBackLabel='عُد إلى السؤال '+ar(i+1); var bq=document.getElementById('backq'); if(bq && !backTo) bq.textContent=qBackLabel;
   }
