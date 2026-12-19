@@ -181,6 +181,17 @@ function copy(text,msg){
   if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast(text)})}else{toast(text)}
 }
 
+/* قياس مجهول الهوية: لا يُحسب شيء في النسخة التجريبية */
+function gc(p,t){ try{ if(location.protocol!=='file:' && !/\/tajriba\//.test(location.pathname) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:p,title:t,event:true}); }catch(_){} }
+function gcLater(p,t){ if(window.goatcounter && window.goatcounter.count) return gc(p,t); window.addEventListener('load',function(){ setTimeout(function(){ gc(p,t); },400); }); }
+/* عدد المسائل التي تستحق نظرة بلفظ عربي سليم */
+function needLook(c){
+  if(c===1) return 'مسألة واحدة تستحق نظرة';
+  if(c===2) return 'مسألتان تستحقان نظرة';
+  var W=['','','','ثلاث','أربع','خمس','ست','سبع','ثماني','تسع','عشر'];
+  return c<=10 ? W[c]+' مسائل تستحق نظرة' : ar(c)+' مسألة تستحق نظرة';
+}
+
 /* فهرس الدروس */
 function renderIndex(el, here){
   var h='';
@@ -193,7 +204,8 @@ function renderIndex(el, here){
       if(here===n) cls+=' here';
       if(L.url && PREV && PREV.n===n && !st.done) s='<span class="stop">هنا توقفت</span>';
       var inner='<span class="n">'+ar(n)+'</span><span class="t">'+L.t+'</span><span class="s">'+s+'</span>'+(L.url?'<span class="chev" aria-hidden="true">‹</span>':'');
-      h+= L.url ? '<li><a class="'+cls+'" href="'+BASE+L.url+'">'+inner+'</a></li>' : '<li><div class="'+cls+'" aria-disabled="true">'+inner+'</div></li>';
+      var look=(L.url && st.done && !st.fixed && st.wrong && st.wrong.length) ? '<a class="zlook" href="'+BASE+L.url+'?akhta#ikhtibar">'+needLook(st.wrong.length)+'</a>' : '';
+      h+= L.url ? '<li><a class="'+cls+'" href="'+BASE+L.url+'">'+inner+'</a>'+look+'</li>' : '<li><div class="'+cls+'" aria-disabled="true">'+inner+'</div></li>';
     });
     h+='</ul></section>';
   });
@@ -265,12 +277,46 @@ function lesson(){
   if(stepsBar && segs.length){ pos=document.createElement('p'); pos.className='pos'; pos.setAttribute('aria-live','polite'); stepsBar.insertAdjacentElement('afterend',pos);
     var fixTop=function(){ pos.style.top=stepsBar.offsetHeight+'px'; }; fixTop(); window.addEventListener('resize',fixTop); }
   function segTitle(sg){ var a=sg.querySelector('.aud'); var h=sg.querySelector('.seg-h'); return (a&&a.getAttribute('data-title'))||(h&&h.textContent)||''; }
-  var curSec='sharh';
-  function showPos(){ if(!pos) return; pos.textContent = (curSec==='sharh' && st.seg && segs.length) ? ('المقطع '+ar(segs.map(function(x){return x.id}).indexOf(st.seg)+1)+' من '+ar(segs.length)) : ''; pos.style.display=pos.textContent?'':'none'; }
+  var curSec='sharh', posSeg=null;
+  function showPos(){ if(!pos) return; var id=posSeg||st.seg; var k=segs.map(function(x){return x.id}).indexOf(id); pos.textContent = (curSec==='sharh' && k>-1) ? ('المقطع '+ar(k+1)+' من '+ar(segs.length)) : ''; pos.style.display=pos.textContent?'':'none'; }
+  /* العداد يبدأ بالمقطع الظاهر على الشاشة لا بآخر مقطع محفوظ */
+  function visibleSeg(){ var lim=window.innerHeight*0.4, r=null; segs.forEach(function(sg){ if(sg.offsetParent!==null && sg.getBoundingClientRect().top<=lim) r=sg.id; }); return r || (segs[0]&&segs[0].id); }
+  if(segs.length){ posSeg=visibleSeg(); showPos(); window.addEventListener('load',function(){ if(!body.classList.contains('whole-on')){ posSeg=visibleSeg(); showPos(); } }); }
   if('IntersectionObserver' in window && segs.length){
     var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !TEST){
-      st.seg=e.target.id; S.last={n:N,sec:'sharh',seg:e.target.id,segt:segTitle(e.target)}; save(S); showPos(); } }); },{rootMargin:'-30% 0px -60% 0px'});
+      posSeg=e.target.id; st.seg=e.target.id; S.last={n:N,sec:'sharh',seg:e.target.id,segt:segTitle(e.target)}; save(S); showPos(); } }); },{rootMargin:'-30% 0px -60% 0px'});
     segs.forEach(function(sg){so.observe(sg)});
+  }
+
+  /* المتن متصلًا: العداد يتبع الصوت ويُبرز العبارة الجارية */
+  var wholeBox=document.querySelector('.whole .aud'), wps=[].slice.call(document.querySelectorAll('.whole .matn')), userScrolled=false;
+  var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(wholeBox && wps.length && segs.length){
+    var nrm=function(s){ return s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[^\u0621-\u064A]/g,''); };
+    var segTx=segs.map(function(sg){ return nrm([].map.call(sg.querySelectorAll('.matn'),function(p){return p.textContent}).join('')); });
+    var ptr=0;
+    wps.forEach(function(p){
+      var tx=nrm(p.textContent), ks=[];
+      segTx.forEach(function(x,k){ if(x && tx.indexOf(x)>-1) ks.push(k); });
+      var ge=ks.filter(function(k){return k>=ptr}); if(ge.length) ks=ge;
+      if(!ks.length && tx){ for(var k=ptr;k<segTx.length;k++){ if(segTx[k].indexOf(tx)>-1){ ks=[k]; break; } } }
+      p._k=ks; if(ks.length) ptr=Math.max.apply(null,ks);
+    });
+    var mark=function(){ userScrolled=true; };
+    window.addEventListener('wheel',mark,{passive:true}); window.addEventListener('touchmove',mark,{passive:true});
+    window.addEventListener('keydown',function(e){ if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key)) mark(); });
+    wholeBox.addEventListener('click',function(){ userScrolled=false; },true);
+    document.addEventListener('usul-aud',function(e){
+      var d=e.detail; if(!d || d.box!==wholeBox) return;
+      var sg=segs[d.li]; if(!sg) return;
+      posSeg=sg.id; if(!TEST){ st.seg=sg.id; S.last={n:N,sec:'sharh',seg:sg.id,segt:segTitle(sg)}; save(S); }
+      showPos();
+      var on=null; wps.forEach(function(p){ var hit=p._k.indexOf(d.li)>-1; p.classList.toggle('now',hit); if(hit&&!on) on=p; });
+      if(on && body.classList.contains('whole-on') && !userScrolled){
+        var r=on.getBoundingClientRect(), bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+(pos?pos.offsetHeight:0)+12;
+        if(r.top<off || r.top>window.innerHeight*0.55) window.scrollTo({top:Math.max(0,r.top+window.pageYOffset-off),behavior:REDUCE?'auto':'smooth'});
+      }
+    });
   }
 
   /* شريط الأقسام وتتبع موضع القراءة */
@@ -291,6 +337,7 @@ function lesson(){
   if(wb) wb.addEventListener('click',function(){
     var on=body.classList.toggle('whole-on'); wb.setAttribute('aria-pressed',on);
     setChip(wb, on?'book':'lines', on ? 'عرض الشرح مع المتن' : 'قراءة المتن متصلًا');
+    if(!on){ wps.forEach(function(p){ p.classList.remove('now'); }); setTimeout(function(){ posSeg=visibleSeg(); showPos(); },50); }
   });
 
   /* عرض للطلاب */
@@ -335,7 +382,7 @@ function lesson(){
   /* بطاقات تذكّر */
   var cards=[].slice.call(document.querySelectorAll('.card'));
   cards.forEach(function(c){
-    c.querySelector('.show').addEventListener('click',function(){c.classList.add('open')});
+    c.querySelector('.show').addEventListener('click',function(){c.classList.add('open'); if(!lesson._card){ lesson._card=1; gc('tadhakkur/d'+N,'أظهر جواب بطاقة تذكّر · الدرس '+N); }});
   });
   var ci=0, pp=document.getElementById('pprev'), pn=document.getElementById('pnext'), cc=null;
   if(pp&&pn){ var pnav=pp.parentNode; pnav.insertBefore(pp,pn);
@@ -349,7 +396,7 @@ function lesson(){
   if(pn) pn.addEventListener('click',function(){showCard(ci+1)});
 
   /* الانتقال إلى موضع في الدرس مع إبراز قصير */
-  var backq=document.getElementById('backq');
+  var backq=document.getElementById('backq'), backTo=null, qBackLabel='';
   function goTo(id, fromQuiz){
     var el=document.getElementById(id); if(!el) return;
     if(body.classList.contains('whole-on')) wb.click();
@@ -360,17 +407,32 @@ function lesson(){
     window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
     el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
     setTimeout(function(){el.classList.remove('flash')},1900);
-    if(fromQuiz){ backq.classList.add('on'); }
+    if(fromQuiz && backq){ backTo=null; backq.textContent=qBackLabel||'عُد إلى سؤالك'; backq.classList.add('on'); }
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-go]'); if(!a) return; e.preventDefault();
+    var card=a.closest('.card');
     goTo(a.getAttribute('data-go'), a.hasAttribute('data-fromquiz'));
+    if(card && backq){ backTo=card; var ci2=cards.indexOf(card); backq.textContent='عُد إلى البطاقة '+ar(ci2+1); backq.classList.add('on'); }
   });
   if(backq) backq.addEventListener('click',function(){
     backq.classList.remove('on');
+    if(backTo==='hist'){ history.back(); return; }
+    var tg=backTo||box; backTo=null; if(!tg) return;
     var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
-    window.scrollTo({top:box.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+    window.scrollTo({top:tg.getBoundingClientRect().top+window.pageYOffset-off,behavior:REDUCE?'auto':'smooth'});
   });
+  /* الوصول من رابط فيه موضع عبارة (من الاختبار الشامل مثلًا): افتحها وأبرزها */
+  (function(){
+    var h=''; try{ h=decodeURIComponent((location.hash||'').slice(1)); }catch(_){}
+    if(!h || /^(sharh|muraja|ikhtibar)$/.test(h)) return;
+    var el=document.getElementById(h); if(!el || el.classList.contains('sec')) return;
+    var fromTest=/\/shamil\//.test(document.referrer);
+    window.addEventListener('load',function(){ setTimeout(function(){
+      goTo(h,false);
+      if(fromTest && backq){ backTo='hist'; backq.textContent='عُد إلى الاختبار الشامل'; backq.classList.add('on'); }
+    },80); });
+  })();
 
   /* الاختبار */
   var Q=window.QUIZ||[], box=document.getElementById('quiz'); if(!box||!Q.length) return;
@@ -405,6 +467,9 @@ function lesson(){
   }
   function pick(b,k){
     answers[k]=b.getAttribute('data-ok')==='1'; picked[k]=b.textContent; qstate(true,false); persist(); show(b,k);
+    var nav=box.querySelector('.qnav'); if(!nav) return;
+    var r=nav.getBoundingClientRect(), vh=window.innerHeight;
+    if(r.bottom>vh-12) window.scrollBy({top:r.bottom-vh+20,behavior:REDUCE?'auto':'smooth'}); /* أقل مسافة تكشف التصحيح والزر */
   }
   function show(b,k){
     var q=Q[k], ok=answers[k];
@@ -421,13 +486,14 @@ function lesson(){
       var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10, tp=box.getBoundingClientRect().top;
       if(tp<off) window.scrollTo({top:tp+window.pageYOffset-off,behavior:'smooth'});
     });
-    var bq=document.getElementById('backq'); if(bq) bq.textContent='عُد إلى السؤال '+ar(i+1);
+    qBackLabel='عُد إلى السؤال '+ar(i+1); var bq=document.getElementById('backq'); if(bq && !backTo) bq.textContent=qBackLabel;
   }
   function finish(){
     var wrong=order.filter(function(k){return !answers[k]});
     if(!wrongOnly){
       var score=order.length-wrong.length;
       st.done=true; st.score=Math.max(score, st.score||0); st.last=score; st.total=order.length; st.wrong=wrong; st.fixed=false; save(S);
+      gc(TEST?'itmam/shamil':'itmam/d'+N, TEST?'أتم الاختبار الشامل':'أتم اختبار الدرس '+N);
     }else if(!wrong.length && st.done){ st.fixed=true; save(S); }
     var total=Q.length, sc=wrongOnly ? (total-wrong.length) : (order.length-wrong.length);
     var h='<div class="result"><svg class="tick" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="var(--line)" stroke-width="2"/><path d="M13 23l6 6 12-13" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -439,8 +505,12 @@ function lesson(){
       h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الاختبار') : 'ما شاء الله، أحسنت')+'</div>'+
         '<p>الإجابات الصحيحة '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';
       if(TEST && wrong.length){
-        var ls=[]; wrong.forEach(function(k){ var n=Q[k].l; if(ls.indexOf(n)<0) ls.push(n); }); ls.sort(function(a,b){return a-b});
-        h+='<p>راجع هذه الدروس<br><span style="white-space:nowrap">'+ls.map(function(n){return '<a href="'+BASE+LESSONS[n].url+'">'+ar(n)+'</a>'}).join('، ')+'</span></p>';
+        var by={}; wrong.forEach(function(k){ var n=Q[k].l; (by[n]=by[n]||[]).push(k); });
+        var ls=Object.keys(by).map(Number).sort(function(a,b){return a-b});
+        h+='<p class="revh">راجع هذه الدروس</p><div class="revl">'+ls.map(function(n){
+          var q=Q[by[n][0]], href=(q.a && q.a.indexOf('/')>-1) ? q.a : BASE+LESSONS[n].url, c=by[n].length;
+          return '<a class="revb" href="'+href+'"><span class="rn">'+ar(n)+'</span><span class="rt">'+LESSONS[n].t+'<small>'+(c===1?'سؤال واحد يحتاج إلى مراجعة':'سؤالان يحتاجان إلى مراجعة')+'</small></span><span class="arr" aria-hidden="true">←</span></a>';
+        }).join('')+'</div>';
       }
     }else{
       h+='<div class="big">'+(wrong.length?'بقي ما تحتاج إلى مراجعته':'أحسنت، صوّبت ما أخطأت فيه')+'</div>';
@@ -459,7 +529,10 @@ function lesson(){
     var nl=document.getElementById('nextl'); if(nl&&wasActive){ nl.classList.remove('nin'); void nl.offsetWidth; nl.classList.add('nin'); }
     renderIndex(side,N);
   }
-  if(!resume()) start();
+  var wantFix=/[?&]akhta\b/.test(location.search) && st.wrong && st.wrong.length && !st.fixed;
+  if(/[?&]akhta\b/.test(location.search) && history.replaceState){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(_){} }
+  if(wantFix){ start(st.wrong.slice()); window.addEventListener('load',function(){ setTimeout(function(){ var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10, sec=document.getElementById('ikhtibar')||box; window.scrollTo({top:sec.getBoundingClientRect().top+window.pageYOffset-off}); },80); }); }
+  else if(!resume()) start();
   // ظهور هادئ لفاصل المراجعة وترويسة الاختبار مرة واحدة
   var rv=[].slice.call(document.querySelectorAll('.chap,.qhd'));
   if('IntersectionObserver' in window && rv.length){
@@ -485,6 +558,7 @@ function audio(){
   function prog(){ if(!cur) return; var bar=cur.querySelector('.aud-p i'); var d=A.duration||0, part=d?A.currentTime/d:0; var n=list.length||1; bar.style.width=((li+part)/n*100)+'%';
     var tm=cur.querySelector('.aud-time'); if(tm && isFinite(d) && d>0) tm.textContent=mmss(A.currentTime)+' / '+mmss(d)+(n>1?' · '+ar(li+1)+' من '+ar(n):''); }
   function load(b){ cur=b; list=(b.getAttribute('data-list')||b.getAttribute('data-src')).split('|'); li=0; A.src=list[0]; }
+  function emit(){ try{ document.dispatchEvent(new CustomEvent('usul-aud',{detail:{box:cur,li:li,n:list.length}})); }catch(_){} }
   boxes.forEach(function(b){
     b.querySelector('.aud-b').addEventListener('click',function(){
       if(cur!==b){ if(cur){A.pause(); cur.querySelector('.aud-p i').style.width='0'} load(b); A.play().catch(function(){}); }
@@ -496,7 +570,7 @@ function audio(){
       A.currentTime=0; A.play();
     });
   });
-  A.addEventListener('play',ui); A.addEventListener('pause',ui); A.addEventListener('timeupdate',prog); A.addEventListener('loadedmetadata',prog);
+  A.addEventListener('play',function(){ ui(); emit(); }); A.addEventListener('pause',ui); A.addEventListener('timeupdate',prog); A.addEventListener('loadedmetadata',prog);
   A.addEventListener('error',function(){ if(cur && A.getAttribute('src')){ cur.classList.add('err'); ui(); } });
   A.addEventListener('playing',function(){ if(cur) cur.classList.remove('err'); });
   A.addEventListener('ended',function(){ if(li+1<list.length){ li++; A.src=list[li]; A.play(); } else { ui(); prog(); } });
@@ -575,5 +649,7 @@ function haraka(){
   cards.concat(heads).forEach(function(el){ io.observe(el) });
 }
 
+(function(){ try{ var any=S.last || Object.keys(S.l).some(function(n){ return S.l[n] && (S.l[n].sec||S.l[n].done); });
+  if(any && !sessionStorage.getItem(KEY+'-awda')){ sessionStorage.setItem(KEY+'-awda','1'); gcLater('awda','عودة زائر له تقدم محفوظ'); } }catch(_){} })();
 document.addEventListener('DOMContentLoaded',function(){ home(); lesson(); audio(); resumeMark(); themeBtn(); typeset(document.body); document.documentElement.classList.add('ts'); haraka(); });
 })();
