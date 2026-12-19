@@ -305,8 +305,12 @@ function lesson(){
   (function(){
     var nx=body.getAttribute('data-next'), q=document.getElementById('ikhtibar'); if(!nx||!q||TEST) return;
     var lb = body.getAttribute('data-next-label') ? body.getAttribute('data-next-label').replace(/^(انتقل إلى |الدرس التالي: )/,'') : (LESSONS[N+1] ? LESSONS[N+1].t : '');
-    var d=document.createElement('div'); d.className='nextl';
-    d.innerHTML='<a class="btn btn-main" href="'+nx+'"><span><small>'+(N===12?'بعد الدروس':'الدرس التالي')+'</small>'+lb+'</span><span class="arr" aria-hidden="true">←</span></a>';
+    var d=document.createElement('div'); d.className='nextl'; d.id='nextl';
+    var zl=(window.ZD&&window.ZD.L)||[], nq=''; zl.forEach(function(e){ if(e.n===N+1) nq=e.s||''; });
+    var tz = N===12 ? '<div class="tz"><small>بعد الدروس</small><p>اختبر نفسك في دروس ثلاثة الأصول كلها</p></div>'
+                    : (nq ? '<div class="tz"><small>في الدرس القادم</small><p>'+nq+'</p></div>' : '');
+    d.innerHTML=tz+'<a class="btn btn-main" href="'+nx+'"><span><small>'+(N===12?'بعد الدروس':'الدرس التالي')+'</small>'+lb+'</span><span class="arr" aria-hidden="true">←</span></a>'+
+      '<a class="skipl" href="'+nx+'">'+(N===12?'تجاوز الاختبار إلى الاختبار الشامل':'تجاوز الاختبار إلى الدرس التالي')+'</a>';
     q.parentNode.insertBefore(d,q.nextSibling);
   })();
 
@@ -371,17 +375,18 @@ function lesson(){
   /* الاختبار */
   var Q=window.QUIZ||[], box=document.getElementById('quiz'); if(!box||!Q.length) return;
   var order, i, answers, picked, wrongOnly=false;
+  function qstate(a,dn){ body.classList.toggle('qactive',!!a); body.classList.toggle('qdone',!!dn); }
   function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
   function persist(){ st.qa={order:order,i:i,answers:answers,picked:picked,wrongOnly:wrongOnly}; save(S); }
   function start(only){
     order = only ? only : Q.map(function(_,k){return k});
     wrongOnly=!!only; i=0; answers={}; picked={};
-    persist(); draw();
+    qstate(false,false); persist(); draw();
   }
   function resume(){
     var q=st.qa; if(!q||!q.order||q.i>=q.order.length) return false;
     order=q.order; i=q.i; answers=q.answers||{}; picked=q.picked||{}; wrongOnly=!!q.wrongOnly;
-    draw(); return true;
+    qstate(Object.keys(answers).length>0,false); draw(); return true;
   }
   function draw(){
     if(i>=order.length) return finish();
@@ -398,7 +403,7 @@ function lesson(){
     if(k in answers){ var pb=bs.filter(function(b){return b.textContent.replace(/\u00A0/g,' ')===String(picked[k]).replace(/\u00A0/g,' ')})[0]||bs[0]; show(pb,k); }
   }
   function pick(b,k){
-    answers[k]=b.getAttribute('data-ok')==='1'; picked[k]=b.textContent; persist(); show(b,k);
+    answers[k]=b.getAttribute('data-ok')==='1'; picked[k]=b.textContent; qstate(true,false); persist(); show(b,k);
   }
   function show(b,k){
     var q=Q[k], ok=answers[k];
@@ -412,8 +417,8 @@ function lesson(){
     typeset(document.getElementById('fbk'));
     document.getElementById('qnext').addEventListener('click',function(){
       i++; persist(); draw();
-      var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
-      window.scrollTo({top:box.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'});
+      var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10, tp=box.getBoundingClientRect().top;
+      if(tp<off) window.scrollTo({top:tp+window.pageYOffset-off,behavior:'smooth'});
     });
     var bq=document.getElementById('backq'); if(bq) bq.textContent='عُد إلى السؤال '+ar(i+1);
   }
@@ -427,10 +432,10 @@ function lesson(){
     var h='<div class="result"><svg class="tick" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke="var(--line)" stroke-width="2"/><path d="M13 23l6 6 12-13" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     if(wrongOnly && !wrong.length && st.done){
       // تبقى النتيجة الأصلية، ويظهر تحتها أن الأخطاء صُحّحت كلها (ملاحظة ١٢ ديسمبر)
-      h+='<div class="big">'+(TEST?'أتممت الاختبار الشامل':'أتممت الدرس')+'</div>'+
+      h+='<div class="big">'+(TEST?'أتممت الاختبار الشامل':'أتممت الاختبار')+'</div>'+
         '<p>الإجابات الصحيحة '+ar(st.last!=null?st.last:st.score)+' من '+ar(st.total||total)+'</p><p class="zfx">تم تصحيح جميع الأخطاء</p>';
     }else if(!wrongOnly){
-      h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الدرس') : 'ما شاء الله، أحسنت')+'</div>'+
+      h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الاختبار') : 'ما شاء الله، أحسنت')+'</div>'+
         '<p>الإجابات الصحيحة '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';
       if(TEST && wrong.length){
         var ls=[]; wrong.forEach(function(k){ var n=Q[k].l; if(ls.indexOf(n)<0) ls.push(n); }); ls.sort(function(a,b){return a-b});
@@ -442,13 +447,14 @@ function lesson(){
     h+='<p class="saved">تقدّمك محفوظ على هذا الجهاز</p><div class="row">';
     if(wrong.length) h+='<button class="btn btn-main" id="rw">راجع ما أخطأت فيه ('+ar(wrong.length)+')</button>';
     var next=body.getAttribute('data-next');
-    if(next) h+='<a class="btn btn-line" href="'+next+'">'+(body.getAttribute('data-next-label')||'انتقل إلى الدرس التالي')+'</a>';
-    else if(!TEST) h+='<span class="btn btn-quiet" aria-disabled="true">الدرس التالي قريبًا</span>';
+    if(!next && !TEST) h+='<span class="btn btn-quiet" aria-disabled="true">الدرس التالي قريبًا</span>';
     h+='<button class="btn btn-quiet" id="again">أعد الاختبار كاملًا</button></div></div>';
     box.innerHTML=h; typeset(box);
     var rw=document.getElementById('rw'); if(rw) rw.addEventListener('click',function(){start(wrong)});
     document.getElementById('again').addEventListener('click',function(){start()});
     st.qa=null; save(S);
+    var wasActive=body.classList.contains('qactive'); qstate(false,true);
+    var nl=document.getElementById('nextl'); if(nl&&wasActive){ nl.classList.remove('nin'); void nl.offsetWidth; nl.classList.add('nin'); }
     renderIndex(side,N);
   }
   if(!resume()) start();

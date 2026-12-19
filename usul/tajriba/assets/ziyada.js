@@ -400,8 +400,8 @@
   }
 
   /* ========== ٥ دروس ذات صلة ========== */
-  var rel = D.R[N], foot = document.querySelector('.foot');
-  if (rel && foot) {
+  var rel = (D.R[N] || []).filter(function (n) { return n !== N + 1; }), foot = document.querySelector('.foot');
+  if (rel.length && foot) {
     var s = document.createElement('section'); s.className = 'zrel zw'; s.setAttribute('aria-label', 'دروس ذات صلة');
     s.innerHTML = '<h2 class="zrelh"><i></i>دروس ذات صلة</h2><div class="zrelg">' + rel.map(function (n, i) {
       var e = LES[n];
