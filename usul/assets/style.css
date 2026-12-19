@@ -716,3 +716,28 @@ body[data-lesson] .foot::before{content:"";position:absolute;top:4px;left:0;righ
 body[data-lesson] .foot::after{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;transform:rotate(45deg);border:1px solid var(--gold);background:var(--gold-soft)}
 body[data-lesson] .foot p{text-align:center}
 body[data-lesson] .foot .srcs a{margin:0 4px 0 0}
+
+/* المرحلة صفر ١٩ ديسمبر ٢٠٢٦ */
+/* ١ كتابة زر «عرض الشرح مع المتن» ظاهرة في النهار والليل */
+.chip.lead[aria-pressed=true]{color:var(--on-fill);border-color:var(--fill)}
+/* ٧ المتن المتصل يظهر مرة واحدة: تُخفى المقاطع في هذا الوضع */
+body.whole-on #sharh .seg{display:none}
+/* ٢ العبارة الجاري الاستماع إليها في المتن المتصل */
+.whole .matn{transition:background-color .35s ease,border-color .35s ease}
+.whole .matn.now{background:var(--gold-soft);border-right-color:var(--gold)}
+/* ٨ مساحة لمس أكبر لرابط «ارجع إلى موضعها في الدرس» */
+.card .ans a[data-go]{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:4px -10px 0;border-radius:8px}
+.card .ans a[data-go]:active{background:var(--wine-soft)}
+/* ٦ سطر المسائل التي تستحق نظرة تحت بطاقة الدرس */
+.lessons li .zlook{display:inline-flex;align-items:center;min-height:40px;margin:0 16px 0 0;padding:2px 14px;border-radius:0 0 10px 10px;background:var(--gold-soft);color:var(--gold-ink);font-size:15px;font-weight:600;text-decoration:none}
+.lessons li .zlook::after{content:"←";margin-right:8px;font-weight:400}
+/* ٤ دروس المراجعة في نتيجة الاختبار الشامل */
+.result .revh{margin:16px 0 8px;font-weight:700}
+.revl{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:0 auto 6px;text-align:right}
+.revb{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.revb:active{border-color:var(--wine)}
+.revb .rn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fill);color:var(--on-fill);display:grid;place-items:center;font-weight:700}
+.revb .rt{flex:1;font-weight:600;line-height:1.5}
+.revb .rt small{display:block;font-weight:400;font-size:14px;color:var(--src)}
+.revb .arr{flex:none;color:var(--wine)}
+@media (prefers-reduced-motion:reduce){.whole .matn{transition:none}}
