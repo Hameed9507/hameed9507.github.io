@@ -278,9 +278,17 @@ function lesson(){
     var fixTop=function(){ pos.style.top=stepsBar.offsetHeight+'px'; }; fixTop(); window.addEventListener('resize',fixTop); }
   function segTitle(sg){ var a=sg.querySelector('.aud'); var h=sg.querySelector('.seg-h'); return (a&&a.getAttribute('data-title'))||(h&&h.textContent)||''; }
   var curSec='sharh', posSeg=null;
-  function showPos(){ if(!pos) return; var id=posSeg||st.seg; var k=segs.map(function(x){return x.id}).indexOf(id); pos.textContent = (curSec==='sharh' && k>-1) ? ('المقطع '+ar(k+1)+' من '+ar(segs.length)) : ''; pos.style.display=pos.textContent?'':'none'; }
+  function showPos(){ if(!pos) return; var id=posSeg||st.seg; var k=segs.map(function(x){return x.id}).indexOf(id); pos.textContent = (curSec==='sharh' && k>-1) ? ('المقطع '+ar(k+1)+' من '+ar(segs.length)) : ''; pos.style.display=pos.textContent?'':'none'; if(fihLis) fihLis.forEach(function(li){ li.classList.toggle('now', curSec==='sharh' && li.getAttribute('data-seg')===id); }); }
   /* العداد يبدأ بالمقطع الظاهر على الشاشة لا بآخر مقطع محفوظ */
   function visibleSeg(){ var lim=window.innerHeight*0.4, r=null; segs.forEach(function(sg){ if(sg.offsetParent!==null && sg.getBoundingClientRect().top<=lim) r=sg.id; }); return r || (segs[0]&&segs[0].id); }
+  /* فهرس الدرس: عناوين المقاطع كما هي، ويُبرز المقطع الذي أنت فيه */
+  var fih=document.getElementById('fihris'), fihLis=null;
+  if(fih && segs.length){
+    var fol=fih.querySelector('ol'), nS=segs.length;
+    fih.querySelector('summary').innerHTML='فهرس الدرس<span class="fc">'+ar(nS)+(nS>10?' مقطعًا':' مقاطع')+'</span>';
+    fihLis=segs.map(function(sg,k){ var li=document.createElement('li'); li.setAttribute('data-seg',sg.id); li.innerHTML='<a href="#'+sg.id+'" data-go="'+sg.id+'"><span class="n">'+ar(k+1)+'</span><span>'+segTitle(sg)+'</span></a>'; fol.appendChild(li); return li; });
+    fih.addEventListener('click',function(e){ if(e.target.closest('a')) fih.open=false; });
+  }
   if(segs.length){ posSeg=visibleSeg(); showPos(); window.addEventListener('load',function(){ if(!body.classList.contains('whole-on')){ posSeg=visibleSeg(); showPos(); } }); }
   if('IntersectionObserver' in window && segs.length){
     var so=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !TEST){
@@ -380,6 +388,11 @@ function lesson(){
   });
 
   /* بطاقات تذكّر */
+  /* وقفات التذكّر: الجواب نص الشيخ، ويُحسب فتح كل وقفة مرة واحدة دون هوية */
+  [].forEach.call(document.querySelectorAll('.waqfa'),function(w,k){
+    var b=w.querySelector('.wshow'), a=w.querySelector('.wa'); if(!b||!a) return;
+    b.addEventListener('click',function(){ a.hidden=false; w.classList.add('open'); b.setAttribute('aria-expanded','true'); if(!w._gc){ w._gc=1; gc('waqfa/d'+N+'-'+(k+1),'فتح وقفة '+(k+1)+' · الدرس '+N); } });
+  });
   var cards=[].slice.call(document.querySelectorAll('.card'));
   cards.forEach(function(c){
     c.querySelector('.show').addEventListener('click',function(){c.classList.add('open'); if(!lesson._card){ lesson._card=1; gc('tadhakkur/d'+N,'أظهر جواب بطاقة تذكّر · الدرس '+N); }});
@@ -401,7 +414,7 @@ function lesson(){
     var el=document.getElementById(id); if(!el) return;
     if(body.classList.contains('whole-on')) wb.click();
     var det=el.closest('details'); if(det) det.open=true;
-    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+14;
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+(pos&&pos.offsetHeight||0)+14;
     var y=el.getBoundingClientRect().top+window.pageYOffset-off;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
