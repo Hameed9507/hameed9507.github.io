@@ -715,3 +715,4 @@ body[data-lesson] .foot{position:relative;border-top:0;margin-top:48px;padding-t
 body[data-lesson] .foot::before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold) calc(50% - 16px),transparent calc(50% - 16px),transparent calc(50% + 16px),var(--gold) calc(50% + 16px));opacity:.55}
 body[data-lesson] .foot::after{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;transform:rotate(45deg);border:1px solid var(--gold);background:var(--gold-soft)}
 body[data-lesson] .foot p{text-align:center}
+body[data-lesson] .foot .srcs a{margin:0 4px 0 0}
