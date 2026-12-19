@@ -419,7 +419,7 @@ function lesson(){
     backq.classList.remove('on');
     if(backTo==='hist'){ history.back(); return; }
     var tg=backTo||box; backTo=null; if(!tg) return;
-    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+10;
+    var bar=document.querySelector('.steps'), off=(bar?bar.offsetHeight:0)+(pos&&pos.offsetHeight||0)+16;
     window.scrollTo({top:tg.getBoundingClientRect().top+window.pageYOffset-off,behavior:REDUCE?'auto':'smooth'});
   });
   /* الوصول من رابط فيه موضع عبارة (من الاختبار الشامل مثلًا): افتحها وأبرزها */
