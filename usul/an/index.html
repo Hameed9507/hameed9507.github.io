@@ -21,13 +21,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../assets/style.css?v=36">
+<style>/* أسطر متوازنة في الصفحة كلها دون تغيير كلمة */.an-pg .sec p,.an-pg .sec li{text-wrap:balance}.an-pg.an-nb .sec p,.an-pg.an-nb .sec li{text-wrap:wrap}</style>
 </head>
 <body>
 <div class="top">
   <a href="../">جميع الدروس</a>
   <a href="https://hameed9507.github.io/">زاد المسلم والمسلمة</a>
 </div>
-<main class="main">
+<main class="main an-pg">
   <h1 class="ltitle" style="margin-top:24px">عن الكتاب ومصادره</h1>
 
   <section class="sec" style="padding-top:8px">
@@ -41,7 +42,7 @@
   <section class="sec">
     <h2>الشرح</h2>
     <p>«شرح ثلاثة الأصول» للشيخ محمد بن صالح العثيمين رحمه الله، إعداد فهد بن ناصر بن إبراهيم السليمان، دار الثريا للنشر، الطبعة الثالثة ١٤٢٤هـ ـ ٢٠٠٣م.</p>
-    <p class="note">أرقام الصفحات في الدروس هي الأرقام المطبوعة في هذه الطبعة.</p>
+    <p class="note"><span class="ln">أرقام الصفحات في الدروس من هذه الطبعة</span> <span class="ln">وقد تختلف في الطبعات الأخرى.</span></p>
     <p class="note"><a href="https://foundation.binothaimeen.net/ar/books/show/f73c4157-de31-4f52-ab46-1c123af7d453" target="_blank" rel="noopener">الكتاب لدى مؤسسة الشيخ محمد بن صالح العثيمين الخيرية</a></p>
   </section>
 
@@ -61,6 +62,12 @@
     <p>إعداد: حميد بن علي هزازي</p>
   </footer>
 </main>
+<script>/* بديل للمتصفحات التي لا تعرف موازنة الأسطر: تضيق الفقرة حتى آخر عرض يبقي عدد أسطرها نفسه */
+(function(){var force=/[?&]balfb\b/.test(location.search);if(!force&&window.CSS&&CSS.supports&&CSS.supports('text-wrap','balance'))return;
+var m=document.querySelector(".an-pg");if(force&&m)m.classList.add("an-nb");
+function bal(el){el.style.maxWidth='';var h=el.offsetHeight,w=el.clientWidth,lh=parseFloat(getComputedStyle(el).lineHeight)||24;if(h<lh*1.6)return;var lo=w/2,hi=w;while(hi-lo>3){var x=(lo+hi)/2;el.style.maxWidth=x+'px';if(el.offsetHeight>h)lo=x;else hi=x;}el.style.maxWidth=Math.ceil(hi)+'px';}
+function run(){[].forEach.call(document.querySelectorAll(".an-pg .sec p,.an-pg .sec li"),bal);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);window.addEventListener('load',run);var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});})();</script>
 <script src="../assets/app.js?v=44"></script>
 </body>
 </html>
