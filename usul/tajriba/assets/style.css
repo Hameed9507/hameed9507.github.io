@@ -780,3 +780,4 @@ html.nobal .who + .quote,html.nobal .quote .lq,html.nobal .qq,html.nobal .wq,htm
 .lbx{text-wrap:wrap!important}
 .lbx>.u{white-space:nowrap}
 .quote.qb{display:block}
+.qx{display:block;text-wrap:pretty;text-wrap:balance}

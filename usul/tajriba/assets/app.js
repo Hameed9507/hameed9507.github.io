@@ -187,8 +187,13 @@ function segQuote(q){
   if(parts.length<2) return;
   q.textContent=''; parts.forEach(function(pt,k){ var s=document.createElement('span'); s.className='lq'; s.textContent=pt+(k<parts.length-1?' ':''); q.appendChild(s); });
 }
+function sumWrap(w){ /* «خلاصة كلام الشيخ»: النص بعد العنوان كتلة تُرتب أسطرها */
+  var t=w.nextSibling; if(!t||t.nodeType!==3||t.nodeValue.trim().length<40) return;
+  var sp=document.createElement('span'); sp.className='qx'; w.parentNode.insertBefore(sp,t); sp.appendChild(t);
+}
 function typeset(root){
   root=root||document.body;
+  [].forEach.call(root.querySelectorAll('.who'),sumWrap);
   [].forEach.call(root.querySelectorAll('.quote'),segQuote);
   [].forEach.call(root.querySelectorAll('.matn'),function(m){ if(!m.getAttribute('data-ts')){ m.setAttribute('data-ts','1'); units(m); } });
   protect(root);
@@ -693,7 +698,7 @@ function haraka(){
   if(any && !sessionStorage.getItem(KEY+'-awda')){ sessionStorage.setItem(KEY+'-awda','1'); gcLater('awda','عودة زائر له تقدم محفوظ'); } }catch(_){} })();
 /* تخطيط الأسطر في النقول والأسئلة: تُختار مواضع الكسر حتى تتقارب أطوال الأسطر
    ويقع الكسر بعد الفاصلة والنقطتين أو قبل واو العطف وفائه، ولا يتغير حرف من النص */
-var LBSEL='.quote,.wq,.qq,.qt,.mark .tx';
+var LBSEL='.quote,.qx,.wq,.qq,.qt,.mark .tx';
 function lbAtoms(el){
   var nodes=[].slice.call(el.childNodes), out=[], cur=null;
   function open(){ if(!cur){ cur=document.createElement('span'); cur.className='u'; out.push(cur); } return cur; }
@@ -713,9 +718,12 @@ function lbTargets(){
     var lq=el.querySelectorAll(':scope > .lq');
     if(lq.length){ [].forEach.call(lq,function(x){ a.push(x); }); return; }
     if(el.classList.contains('quote') && getComputedStyle(el).display!=='block'){
-      /* نقل يبدأ فقرته وحده: «الأولى: …» */
+      /* نقل يبدأ فقرته وحده («الأولى: …») أو بعد عنوان قصير («العقل:») */
+      if(!el.parentNode || el.parentNode.tagName!=='P') return;
       var pv=el.previousSibling; while(pv&&pv.nodeType===3&&!pv.nodeValue.trim()) pv=pv.previousSibling;
-      if(pv || !el.parentNode || el.parentNode.tagName!=='P') return;
+      var nx=el.nextSibling; while(nx&&nx.nodeType===3&&!nx.nodeValue.trim()) nx=nx.nextSibling;
+      if(nx && !(nx.nodeType===1 && nx.classList.contains('src'))) return;
+      if(pv && !/:\s*$/.test(pv.textContent)) return;
       el.classList.add('qb');
     }
     if(el.querySelector('.q,.blk,button,a,input')) return;
