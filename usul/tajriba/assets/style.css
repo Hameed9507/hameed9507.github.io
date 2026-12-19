@@ -779,3 +779,4 @@ html.nobal .who + .quote,html.nobal .quote .lq,html.nobal .qq,html.nobal .wq,htm
 /* الأسطر المرتبة بالسكربت: لا موازنة فوقها، وكل سطر كما اختير */
 .lbx{text-wrap:wrap!important}
 .lbx>.u{white-space:nowrap}
+.quote.qb{display:block}

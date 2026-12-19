@@ -712,7 +712,12 @@ function lbTargets(){
   [].forEach.call(document.querySelectorAll(LBSEL),function(el){
     var lq=el.querySelectorAll(':scope > .lq');
     if(lq.length){ [].forEach.call(lq,function(x){ a.push(x); }); return; }
-    if(el.classList.contains('quote') && getComputedStyle(el).display!=='block') return;
+    if(el.classList.contains('quote') && getComputedStyle(el).display!=='block'){
+      /* نقل يبدأ فقرته وحده: «الأولى: …» */
+      var pv=el.previousSibling; while(pv&&pv.nodeType===3&&!pv.nodeValue.trim()) pv=pv.previousSibling;
+      if(pv || !el.parentNode || el.parentNode.tagName!=='P') return;
+      el.classList.add('qb');
+    }
     if(el.querySelector('.q,.blk,button,a,input')) return;
     a.push(el);
   });
