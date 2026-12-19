@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../assets/style.css?v=36">
+<style>/* أسطر متوازنة في الصفحة كلها دون تغيير كلمة */.an .sec p,.an .sec li{text-wrap:balance}.an.fb .sec p,.an.fb .sec li{text-wrap:wrap}</style>
 </head>
 <body>
 <div class="top">
@@ -29,7 +30,7 @@
   <span class="trial">نسخة تجريبية</span>
   <a href="https://hameed9507.github.io/">زاد المسلم والمسلمة</a>
 </div>
-<main class="main">
+<main class="main an">
   <h1 class="ltitle" style="margin-top:24px">عن الكتاب ومصادره</h1>
 
   <section class="sec" style="padding-top:8px">
@@ -63,6 +64,12 @@
     <p>إعداد: حميد بن علي هزازي</p>
   </footer>
 </main>
+<script>/* بديل للمتصفحات التي لا تعرف موازنة الأسطر: تضيق الفقرة حتى آخر عرض يبقي عدد أسطرها نفسه */
+(function(){var force=/[?&]balfb\b/.test(location.search);if(!force&&window.CSS&&CSS.supports&&CSS.supports('text-wrap','balance'))return;
+var m=document.querySelector('.an');if(force&&m)m.classList.add('fb');
+function bal(el){el.style.maxWidth='';var h=el.offsetHeight,w=el.clientWidth,lh=parseFloat(getComputedStyle(el).lineHeight)||24;if(h<lh*1.6)return;var lo=w/2,hi=w;while(hi-lo>3){var x=(lo+hi)/2;el.style.maxWidth=x+'px';if(el.offsetHeight>h)lo=x;else hi=x;}el.style.maxWidth=Math.ceil(hi)+'px';}
+function run(){[].forEach.call(document.querySelectorAll('.an .sec p,.an .sec li'),bal);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);window.addEventListener('load',run);var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});})();</script>
 <script src="../assets/app.js?v=44"></script>
 </body>
 </html>
