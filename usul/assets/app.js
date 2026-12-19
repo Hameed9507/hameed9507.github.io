@@ -398,6 +398,7 @@ function lesson(){
     opts.forEach(function(o){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'">'+glue(o.t)+'</button>'});
     h+='</div><div id="fbk"></div>';
     box.innerHTML=h; typeset(box);
+    var qhc=document.getElementById('qhc'); if(qhc) qhc.textContent='السؤال '+ar(i+1)+' من '+ar(order.length);
     var bs=[].slice.call(box.querySelectorAll('.opt'));
     bs.forEach(function(b){b.addEventListener('click',function(){pick(b,k)})});
     if(k in answers){ var pb=bs.filter(function(b){return b.textContent.replace(/\u00A0/g,' ')===String(picked[k]).replace(/\u00A0/g,' ')})[0]||bs[0]; show(pb,k); }
@@ -453,11 +454,18 @@ function lesson(){
     var rw=document.getElementById('rw'); if(rw) rw.addEventListener('click',function(){start(wrong)});
     document.getElementById('again').addEventListener('click',function(){start()});
     st.qa=null; save(S);
+    var qhc=document.getElementById('qhc'); if(qhc) qhc.textContent='';
     var wasActive=body.classList.contains('qactive'); qstate(false,true);
     var nl=document.getElementById('nextl'); if(nl&&wasActive){ nl.classList.remove('nin'); void nl.offsetWidth; nl.classList.add('nin'); }
     renderIndex(side,N);
   }
   if(!resume()) start();
+  // ظهور هادئ لفاصل المراجعة وترويسة الاختبار مرة واحدة
+  var rv=[].slice.call(document.querySelectorAll('.chap,.qhd'));
+  if('IntersectionObserver' in window && rv.length){
+    var ro=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); ro.unobserve(e.target); } }); },{threshold:.4});
+    rv.forEach(function(el){ el.classList.add('rv'); ro.observe(el); });
+  }
 }
 
 

@@ -688,3 +688,25 @@ body.qactive .nextl .skipl{display:inline-block}
 .nextl.nin{animation:nextIn .7s ease-out both}
 @keyframes nextIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.nextl.nin{animation:none}}
+/* الانتقال إلى المراجعة: فاصل ذهبي كفصول الكتب */
+.chap{display:flex;align-items:center;gap:12px;margin:22px 0 14px}
+.chap i{flex:1;height:1px;background:var(--gold)}
+.chap b{width:9px;height:9px;flex:none;transform:rotate(45deg);border:1px solid var(--gold);background:var(--gold-soft)}
+.sec>h2.chh{text-align:center;font-size:30px;margin:0}
+.main p.chs,.chs{text-align:center;margin:0 0 18px;color:var(--src);font-size:17px}
+.chap.rv i{transform:scaleX(.2);opacity:0;transition:transform .5s ease,opacity .5s ease}
+.chap.rv.seen i{transform:none;opacity:1}
+/* بداية الاختبار: ترويسة زيتونية داخل البطاقة */
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:6px}
+.qbox .quiz{border:0;border-radius:0}
+.qhd{display:flex;align-items:center;gap:12px;background:var(--fill);color:var(--on-fill);padding:14px 18px}
+.qhd .qic{flex:none;width:28px;height:28px;color:#EFE6CF}
+.qht{flex:1;min-width:0}
+.qhd h2{font:700 25px/1.35 Amiri,serif;margin:0;color:var(--on-fill)}
+.qhd p{margin:0;font-size:15px;line-height:1.6;color:#E9E3D0;text-wrap:balance}
+.qhc{flex:none;align-self:flex-start;margin-top:4px;font-size:14px;line-height:1.6;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.qhc:empty{display:none}
+.qbox .qn span:first-child{display:none}
+.qhd.rv{opacity:0;transform:translateY(5px);transition:opacity .28s ease,transform .28s ease}
+.qhd.rv.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.chap.rv i,.qhd.rv{transition:none;transform:none;opacity:1}}
