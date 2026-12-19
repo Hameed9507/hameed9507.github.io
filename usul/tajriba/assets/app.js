@@ -309,7 +309,7 @@ function lesson(){
   var sb=document.getElementById('share-btn');
   if(sb) sb.addEventListener('click',function(){
     var q=body.getAttribute('data-share'), url=location.href.split('#')[0];
-    var msg=q+'\n\n'+url;
+    var msg=TEST ? q+'\n\n'+url : q+'\nتعرّف على جوابه في «ثلاثة الأصول» 👇🏻\n\n'+url;
     if(navigator.share){ navigator.share({text:msg}).catch(function(){}); }
     else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
   });
