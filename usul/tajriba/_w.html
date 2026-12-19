@@ -2,7 +2,7 @@
 <pre id="out" style="background:#fff;padding:6px;margin:0">...</pre>
 <div id="fr" style="display:flex;gap:8px;align-items:flex-start;padding:6px"></div>
 <script>
-var W=[320,340,360,375,390,414,430,440,820],fr=document.getElementById('fr'),res={};
+var W=[390,440],fr=document.getElementById('fr'),res={};
 W.forEach(function(w){var f=document.createElement('iframe');f.src='./?w='+w+'&t='+Date.now()+'#kutub';f.style.cssText='flex:none;border:0;height:700px;width:'+w+'px';fr.appendChild(f);
 f.onload=function(){setTimeout(function(){var d=f.contentDocument,a=[];d.querySelectorAll('.kby.kone').forEach(function(p){var c=p.parentNode;a.push(Math.round(p.scrollWidth)+'/'+Math.round(c.clientWidth)+' fs'+getComputedStyle(p).fontSize)});res[w]=a.join(' | ');document.getElementById('out').textContent=Object.keys(res).map(function(k){return k+': '+res[k]}).join('\n')},1500)}});
 </script>
