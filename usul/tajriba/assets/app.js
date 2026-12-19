@@ -299,7 +299,7 @@ function lesson(){
   /* زر الدرس التالي ظاهر دائمًا في آخر الدرس */
   (function(){
     var nx=body.getAttribute('data-next'), q=document.getElementById('ikhtibar'); if(!nx||!q||TEST) return;
-    var lb = body.getAttribute('data-next-label') ? body.getAttribute('data-next-label').replace(/^انتقل إلى /,'') : (LESSONS[N+1] ? LESSONS[N+1].t : '');
+    var lb = body.getAttribute('data-next-label') ? body.getAttribute('data-next-label').replace(/^(انتقل إلى |الدرس التالي: )/,'') : (LESSONS[N+1] ? LESSONS[N+1].t : '');
     var d=document.createElement('div'); d.className='nextl';
     d.innerHTML='<a class="btn btn-main" href="'+nx+'"><span><small>'+(N===12?'بعد الدروس':'الدرس التالي')+'</small>'+lb+'</span><span class="arr" aria-hidden="true">←</span></a>';
     q.parentNode.insertBefore(d,q.nextSibling);
