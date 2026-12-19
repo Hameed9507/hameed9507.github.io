@@ -547,7 +547,7 @@ function lesson(){
       h+='<div class="big">'+(TEST?'أتممت الاختبار الشامل':'أتممت الاختبار')+'</div>'+
         '<p>الإجابات الصحيحة '+ar(st.last!=null?st.last:st.score)+' من '+ar(st.total||total)+'</p><p class="zfx">تم تصحيح جميع الأخطاء</p>';
     }else if(!wrongOnly){
-      h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الاختبار') : 'ما شاء الله، أحسنت')+'</div>'+
+      h+='<div class="big">'+(wrong.length? (TEST?'أتممت الاختبار الشامل':'أتممت الاختبار') : 'ما شاء الله أحسنت')+'</div>'+
         '<p>الإجابات الصحيحة '+ar(order.length-wrong.length)+' من '+ar(order.length)+'</p>';
       if(TEST && wrong.length){
         var by={}; wrong.forEach(function(k){ var n=Q[k].l; (by[n]=by[n]||[]).push(k); });
