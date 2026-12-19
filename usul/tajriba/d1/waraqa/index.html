@@ -133,6 +133,7 @@ body.ms .sum.one .it{columns:1}
     for(var i=0;i<14;i++){ var m=(lo+hi)/2; el.style.setProperty('--k',m); if(el.scrollHeight<=z[3]) lo=m; else hi=m; }
     return lo; };
    el.classList.remove('one'); var lo=go();
+   if(z[0]=='.stu .p1'&&lo<0.86){ z=[z[0],0.95,1.3,2*z[3]*0.9]; lo=go(); }
    // الملخص في عمودين لا يملأ الصفحة: يصير عمودًا واحدًا بخط أكبر
    if(z[0]=='.stu .sum'&&lo>z[2]-0.02){ el.classList.add('one'); lo=go(2.05); }
    el.style.setProperty('--k',lo);
@@ -160,5 +161,5 @@ body.ms .sum.one .it{columns:1}
 })();
 </script>
 <script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!--fitcheck--><script>if(location.hash=="#fitcheck"){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){var r=window.__fit();var p=document.querySelector(".stu .p1");document.body.classList.add("ms");document.title="FIT "+r.map(function(x){return x.toFixed(2)}).join(" ")+" h "+p.scrollHeight;},400)})}</script><!--/fitcheck--></body>
+<!--fitcheck--><script>if(location.hash=="#fitcheck"){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){var r=window.__fit();var p=document.querySelector(".stu .p1");document.body.classList.add("ms");document.title="FIT "+r.map(function(x){return x.toFixed(2)}).join(" ")+" h "+p.scrollHeight+" H "+Math.round(273*96/25.4*0.975);},400)})}</script><!--/fitcheck--></body>
 </html>
