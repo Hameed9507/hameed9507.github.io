@@ -310,7 +310,7 @@ function lesson(){
     var tz = N===12 ? '<div class="tz"><small>بعد الدروس</small><p>اختبر نفسك في دروس ثلاثة الأصول كلها</p></div>'
                     : (nq ? '<div class="tz"><small>في الدرس القادم</small><p>'+nq+'</p></div>' : '');
     d.innerHTML=tz+'<a class="btn btn-main" href="'+nx+'"><span><small>'+(N===12?'بعد الدروس':'الدرس التالي')+'</small>'+lb+'</span><span class="arr" aria-hidden="true">←</span></a>'+
-      '<a class="skipl" href="'+nx+'">'+(N===12?'تجاوز الاختبار إلى الاختبار الشامل':'تجاوز الاختبار إلى الدرس التالي')+'</a>';
+      '<a class="skipl" href="'+nx+'">'+(N===12?'أكمل الاختبار لاحقًا وانتقل إلى الاختبار الشامل':'أكمل الاختبار لاحقًا وانتقل إلى الدرس التالي')+'</a>';
     q.parentNode.insertBefore(d,q.nextSibling);
   })();
 
