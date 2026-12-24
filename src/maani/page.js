@@ -76,10 +76,13 @@ const MSG=`ما معنى «وتعالى جَدُّك»؟
 اقرأ معاني ما تقوله في صلاتك
 من التكبير إلى السلام
 
+ثم اختبر نفسك 📝
+فهل تحصل على ١٠ من ١٠؟ ⤵︎
+
 https://hameed9507.github.io/maani/
 
 ابدأ بكلمة واحدة
-واقرأها مع أهل بيتك`;
+واقرأها مع أهل بيتك 🏡`;
 const share=async()=>{if(TRIAL)return toast('المشاركة تعمل بعد النشر');try{if(navigator.share){await navigator.share({text:MSG});hit('share');return}await navigator.clipboard.writeText(MSG);toast('نُسخت الرسالة مع الرابط');hit('share')}catch(x){}};
 document.addEventListener('click',v=>{if(v.target.closest('.shr,[data-share]'))share();else if(v.target.closest('[data-copy]'))copyL()});
 const copyL=async()=>{if(TRIAL)return toast('نسخ الرابط يعمل بعد النشر');try{await navigator.clipboard.writeText('https://hameed9507.github.io/maani/');toast('نُسخ الرابط');hit('copy')}catch(x){}};
