@@ -217,3 +217,13 @@ h2,h3,b,.sr,.gr,.ps,.sp span,.sp small,.why{text-wrap:balance}.hq{font-size:min(
 #go{white-space:nowrap}.rw b{white-space:nowrap}
 @media(max-width:699px){#go{font-size:16px;padding-inline:4px}}
 @media(max-width:379px){#go,#hd2{font-size:14.800px}.rw b{font-size:14.800px}}
+
+/* بطاقات بتدرج هادئ من عائلة الأبواب */
+.sit button:nth-child(1){--d1:#faf0dc;--d2:#e6cfa0}.dk .sit button:nth-child(1){--d1:#40304a;--d2:#84683f}
+.sit button:nth-child(2){--d1:#fbe9ec;--d2:#ecc0c9}.dk .sit button:nth-child(2){--d1:#4a2442;--d2:#8a4a6a}
+.rw:nth-child(1){--d1:#efe9f8;--d2:#d0c0ea}.dk .rw:nth-child(1){--d1:#34265e;--d2:#6a55a6}
+.rw:nth-child(2){--d1:#e8f3ea;--d2:#bcdcc6}.dk .rw:nth-child(2){--d1:#1f3d4a;--d2:#467a78}
+.sit button,.rw,.dk .sit button,.dk .rw{border:0;background:linear-gradient(var(--d2),var(--d1) 62%);box-shadow:inset 0 0 0 2px var(--d2),0 6px 14px #3b1f3f1f}
+.sit .ic,.rw .ic{filter:drop-shadow(0 3px 4px #2a123038)}.rw em{color:var(--t)}
+.sit button{gap:8px}
+.card .l .sw{display:block;text-wrap:balance}.op span,.r p,.ev span,.ev i,.sp span,.sp small,.wv,.note,.gr,.res p{text-wrap:balance}
