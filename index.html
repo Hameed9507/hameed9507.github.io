@@ -86,7 +86,7 @@ a.site:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .site,.go{transition:transform .15s ease-out,box-shadow .2s}a.site:active{transform:scale(.985)}a.site:active .go{transform:scale(.96)}
 
 @media(max-width:350px){.sites .nb{white-space:normal}}
-@media(min-width:1000px){#sites{grid-template-columns:1fr 1fr;gap:20px;margin-inline:calc((100% - min(1080px,92vw))/2)}#sites .site{height:100%}#sites li{display:grid}}
+@media(min-width:1000px){#sites{grid-template-columns:1fr 1fr;gap:20px;margin-inline:calc((100% - min(1080px,92vw))/2)}#sites .site{height:100%}#sites li{display:grid}#sites li:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 10px);justify-self:center}}
 .site.soon .body{justify-content:center}.tmi .tmch{display:grid;place-items:center}
 @media(prefers-color-scheme:dark){.tmi .tmic{background:#3A2A20;color:#F0A27E}}
 /* library shelf */
@@ -260,10 +260,13 @@ const SITES = [
  {title:"مفتاح الصلاة", lines:["أحكام الطهارة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/tahara/", color:"#0063E6", icon:"drop", img:"/suwar/tahara.jpg?v=2"},
  {title:"معاني ما تقوله في صلاتك", lines:["كلمات تقولها كل يوم","فهل تعرف معناها؟"], url:"https://hameed9507.github.io/maani/", color:"light-dark(#0C5C66,#17808D)", icon:"maani", img:"/suwar/maani.jpg"},
  {title:"أرِحنا بها", lines:["سلسلة في أحكام الصلاة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/", color:"#E0663A", icon:"mihrab", img:"/suwar/salah.jpg"},
+ {title:"أيامًا معدودات", lines:["أحكام الصيام وآداب رمضان","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/ayyam/", color:"light-dark(#5A2A5C,#8A5594)", icon:"ayyam", img:"/suwar/ayyam.jpg"},
 ];
 
 /* أيقونات مرسومة بإضاءة دافئة */
 const ICONS = {
+ /* أيقونة موقع أيامًا معدودات نفسها */
+ ayyam:`<image href="/ayyam/assets/icon-192.png" width="48" height="48"/>`,
  /* محراب فيه مصل راكع: أيقونة المعاني */
  maani:`<g transform="scale(.4)"><defs><linearGradient id="mnt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C5C66"/><stop offset="1" stop-color="#053F4B"/></linearGradient><linearGradient id="mnw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#FFEFC9"/></linearGradient></defs>
 <clipPath id="mnc"><rect width="120" height="120" rx="30"/></clipPath><g clip-path="url(#mnc)"><rect width="120" height="120" fill="url(#mnt)"/>
@@ -318,7 +321,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const list = document.getElementById('sites');
 list.innerHTML = SITES.map(s => `
  <li><a class="site" href="${esc(s.url)}" style="--c:${esc(s.color)}">
-  ${s.img ? `<span class="thumb${s.low ? ' low' : ''}"><img src="${esc(s.img)}" alt="" loading="lazy" decoding="async"><span class="ico${s.icon === 'maani' ? ' full' : ''}">${svg(s.icon)}</span></span>` : ''}
+  ${s.img ? `<span class="thumb${s.low ? ' low' : ''}"><img src="${esc(s.img)}" alt="" loading="lazy" decoding="async"><span class="ico${['maani','ayyam'].includes(s.icon) ? ' full' : ''}">${svg(s.icon)}</span></span>` : ''}
   <span class="body">
    <h2>${esc(s.title)}</h2>
    <span class="lines"><span class="l1">${esc(s.lines[0])}</span>${s.lines[1] ? `<span class="l2">${[].concat(s.lines[1]).map(x => `<span class="nb">${esc(x)}</span>`).join(" ")}</span>` : ''}</span>
