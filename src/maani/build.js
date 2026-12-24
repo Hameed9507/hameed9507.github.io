@@ -39,7 +39,7 @@ const put = {
   VER: V, ADD: ADD.replace('<!--tathbit-->', '').replace('<span class="tb-new">جديد</span>', ''),
   ROBOTS: LIVE ? '' : '<meta name="robots" content="noindex">\n', HOME: '/' + P, OG: 'https://hameed9507.github.io/' + P + 'maani/og.jpg', CSS: rd('style.css'),
   STRIP: LIVE ? '' : '<div style="background:#B3261E;color:#fff;text-align:center;font:700 15px/1.6 Naskh,sans-serif;padding:6px 12px">نسخة تجربة لا تُنشر</div>\n',
-  JS: rd('fig.js') + rd('data.js') + rd('quiz.js') + rd('page.js'),
+  JS: rd('fig.js') + rd('data.js') + rd('quiz.js') + rd('page.js') + rd('search.js'),
   GC: LIVE ? '<script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' : ''
 };
 fs.writeFileSync(path.join(D, 'index.html'), rd('page.html').replace(/__([A-Z]+)__/g, (m, k) => put[k]));
