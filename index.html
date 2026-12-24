@@ -4,9 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>زاد المسلم والمسلمة</title>
-<meta name="description" content="ما ينفعك في دينك وحياتك">
+<meta name="description" content="ابدأ بما يهمك ولو بدقائق">
 <meta property="og:title" content="زاد المسلم والمسلمة">
-<meta property="og:description" content="ما ينفعك في دينك وحياتك">
+<meta property="og:description" content="ابدأ بما يهمك ولو بدقائق">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hameed9507.github.io/">
+<meta property="og:image" content="https://hameed9507.github.io/suwar/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7EEDF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E1712">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/tathbit/icon-192.png">
+<link rel="apple-touch-icon" href="/tathbit/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="زاد المسلم">
+<link rel="stylesheet" href="/tathbit/tathbit.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@500;700;900&display=swap">
@@ -54,6 +69,8 @@ a.site:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .lines{display:flex;flex-direction:column;gap:2px}
 .l1{font-weight:700;font-size:clamp(16px,4.6vw,18px);line-height:1.5;white-space:nowrap}
 .l2{font-weight:500;font-size:clamp(13.5px,3.85vw,15px);white-space:normal;text-wrap:balance;line-height:1.5;color:var(--soft)}
+.nb{white-space:nowrap}
+.tmenu{margin:16px 0 0;max-width:none}.tmlist{box-shadow:0 10px 26px rgba(60,30,10,.08)}@media(max-width:400px){.tmi{gap:10px;padding:12px}.tmi .tmt b{font-size:17px;white-space:nowrap}.tmi .tmt small{font-size:15px;white-space:nowrap}.tmi .tb-new{display:none}}.tb-app .tmenu{display:none}@media(max-width:380px){.site .l2{font-size:13px}}
 .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:15px;line-height:1;color:#fff;background:var(--c);border-radius:999px;padding:10px 16px 9px;min-height:40px}
 .go svg{width:16px;height:16px}
 .site.soon{background:transparent;border:2px dashed var(--line);box-shadow:none}
@@ -196,7 +213,7 @@ footer{text-align:center;padding:36px 16px 44px}
   <path d="M6 56h52"/>
  </svg>
  <h1>زاد المسلم والمسلمة</h1>
- <p class="sub">ما ينفعك في دينك وحياتك</p>
+ <p class="sub">تعلم اليوم ما تحتاجه كل يوم</p>
  <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
 </header>
 
@@ -208,6 +225,7 @@ footer{text-align:center;padding:36px 16px 44px}
   <div class="zs" id="zs" hidden></div>
  </section>
  <ul class="soonlist" id="soon"></ul>
+ <!--tathbit--><div class="tmenu"><div class="tmlist"><button class="tmi" type="button" data-tb="add"><span class="tmic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><span class="tmt"><b>أضف الموقع إلى جوالك</b><small>لتجده بين تطبيقاتك</small></span><span class="tb-new">جديد</span><span class="tmch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div></div>
  <a class="qanat" href="https://whatsapp.com/channel/0029VbBbxweBFLgVYGaeFb2l" target="_blank" rel="noopener">
   <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.7.6 3.3 1.6 4.6L4 20.6l4.9-1.5c.9.3 2 .5 3.1.5 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z" fill="currentColor"/><path d="M8.2 10.4h7.6M8.2 13.4h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
   <h2>تابع جديد زاد المسلم والمسلمة</h2>
@@ -226,9 +244,9 @@ footer{text-align:center;padding:36px 16px 44px}
    lines سطران: الأول عريض والثاني أصغر منه
    icon من الأيقونات في ICONS بالأسفل، وimg اختيارية */
 const SITES = [
- {title:"أرِحنا بها", lines:["سلسلة في أحكام الصلاة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/", color:"#E0663A", icon:"mihrab", img:"https://hameed9507.github.io/arihna/ep1.jpg"},
- {title:"مفتاح الصلاة", lines:["أحكام الطهارة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/tahara/", color:"#0063E6", icon:"drop", img:"https://hameed9507.github.io/arihna/tahara/ep1.jpg"},
- {title:"ثلاثة الأصول", lines:["دروس في متن ثلاثة الأصول","من شرح الشيخ ابن عثيمين رحمه الله مع اختبار لكل درس"], url:"https://hameed9507.github.io/usul/", color:"#6E1F2B", icon:"book"},
+ {title:"ثلاثة الأصول", lines:["دروس في متن ثلاثة الأصول",["من شرح الشيخ ابن عثيمين رحمه الله","مع اختبار لكل درس"]], url:"https://hameed9507.github.io/usul/", color:"light-dark(#2D4634,#4A7256)", icon:"book", img:"/suwar/usul.jpg"},
+ {title:"مفتاح الصلاة", lines:["أحكام الطهارة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/tahara/", color:"#0063E6", icon:"drop", img:"/suwar/tahara.jpg"},
+ {title:"أرِحنا بها", lines:["سلسلة في أحكام الصلاة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/", color:"#E0663A", icon:"mihrab", img:"/suwar/salah.jpg"},
 ];
 
 /* أيقونات مرسومة بإضاءة دافئة */
@@ -283,7 +301,7 @@ list.innerHTML = SITES.map(s => `
   ${s.img ? `<span class="thumb"><img src="${esc(s.img)}" alt="" loading="lazy" decoding="async"></span>` : ''}
   <span class="body">
    <span class="top"><span class="ico">${svg(s.icon)}</span><h2>${esc(s.title)}</h2></span>
-   <span class="lines"><span class="l1">${esc(s.lines[0])}</span>${s.lines[1] ? `<span class="l2">${esc(s.lines[1])}</span>` : ''}</span>
+   <span class="lines"><span class="l1">${esc(s.lines[0])}</span>${s.lines[1] ? `<span class="l2">${[].concat(s.lines[1]).map(x => `<span class="nb">${esc(x)}</span>`).join(" ")}</span>` : ''}</span>
    <span class="go">ادخل الموقع ${arrow}</span>
   </span>
  </a></li>`).join('');
@@ -448,5 +466,6 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ io.disconnect(); playIntro(); } }, { threshold: .45 }); io.observe(stage); }
 })();
 </script>
+<script src="/tathbit/tathbit.js" defer></script>
 </body>
 </html>
