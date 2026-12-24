@@ -88,6 +88,7 @@ a.site:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .site,.go{transition:transform .15s ease-out,box-shadow .2s}a.site:active{transform:scale(.985)}a.site:active .go{transform:scale(.96)}
 
 @media(max-width:350px){.sites .nb{white-space:normal}}
+@media(min-width:1000px){#sites{grid-template-columns:1fr 1fr;gap:20px;margin-inline:calc((100% - min(1080px,92vw))/2)}#sites .site{height:100%}#sites li{display:grid}}
 .site.soon .body{justify-content:center}.tmi .tmch{display:grid;place-items:center}
 @media(prefers-color-scheme:dark){.tmi .tmic{background:#3A2A20;color:#F0A27E}}
 /* library shelf */

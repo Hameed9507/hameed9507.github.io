@@ -185,6 +185,12 @@ header h1{margin:6px 0 0}.sub{display:table;margin:3px auto 0}.cta{margin:calc((
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}@keyframes dawn{from{opacity:0}}
 @media(prefers-reduced-motion:no-preference){.msj{animation:rise .9s .1s both cubic-bezier(.2,.7,.3,1)}.sky{animation:dawn 1.1s both ease-out}}
 @media(min-width:720px){.sm{display:none}.lg2{display:block}.cta{margin:calc((min(100vw,1010px) - 32px)*.2556 - 70px) 0 8px}.sky{bottom:-120px}}
+/* ===== بعد المراجعة الأخيرة: إطار أخف، وأقواس أهدأ ليلا، ودرجة الاختبار أوضح ===== */
+.row{border-top-width:10px;border-bottom-width:9px}.t{border-inline-start-width:7px}.t:last-child{border-inline-end-width:7px}
+.dk .t:not(.on):not(.done) .a{background:#C7DAD7;box-shadow:inset 0 0 0 1.5px #A9C4BF}.dk .t.done:not(.on) .a{background:#EFDDAC}
+.card:has(.fin) .hh span{font-size:19.5px;padding:5px 22px 8px}
+@media(min-width:720px){.t{border-inline-start-width:6px}.t:last-child{border-inline-end-width:6px}.card:has(.fin) .hh span{font-size:23px}}
+@media(min-width:720px) and (max-width:1000px){.t{border-inline-start-width:4px}.t:last-child{border-inline-end-width:4px}}
 </style>
 </head>
 <body>
