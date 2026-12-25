@@ -23,3 +23,5 @@ Icons i-*.webp: based on Fluent Emoji, Copyright (c) Microsoft Corporation, MIT 
     SOFTWARE
 
 Font: Tajawal, SIL Open Font License 1.1, https://openfontlicense.org (vertical metrics adjusted). Font: Amiri, SIL OFL 1.1.
+
+تلاوة الآية في الحلقة الثانية: الشيخ محمد صديق المنشاوي، المصحف المرتل، من everyayah.com. استعمال غير تجاري.

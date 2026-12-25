@@ -26,7 +26,7 @@ if(alone)[].forEach.call(document.querySelectorAll('[data-inst]'),function(b){b.
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register(R+'sw.js',{scope:R}).catch(function(){});
 /* البحث في النص المعتمد فقط */
 var nz=function(t){return t.replace(/<[^>]+>/g,' ').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim()};
-var STOP={};'ما ماذا في من عن علي الي هو هي هل وش ايش كيف متي اذا لو انا او ثم مع حكم لي له لها الذي التي ولا لا و يا ان كان كانت هذا هذه قبل بعد كل قد حتي عند يريد ابغي ابي اريد وانا'.split(' ').forEach(function(w){STOP[w]=1});
+var STOP={};'ما ماذا في من عن علي الي هو هي هل وش ايش كيف متي اذا لو انا او ثم مع حكم لي له لها الذي التي ولا لا و يا ان كان كانت هذا هذه قبل بعد كل قد حتي عند يريد ابغي ابي اريد وانا لم ولم'.split(' ').forEach(function(w){STOP[w]=1});
 var root=function(w){var x=w;if(x.length>4)x=x.replace(/^[وفبلك](?=ال)/,'');if(x.length>3&&x.indexOf('لل')===0)x=x.slice(2);if(x.length>4&&x.indexOf('ال')===0)x=x.slice(2);if(x.length>4)x=x.replace(/(ها|هم|نا|تي|ات|ين|ون)$/,'');if(x.length>3)x=x.replace(/[يه]$/,'');return x};
 var U=D.idx.map(function(u){u.T=nz(u.t).split(' ').map(root);u.P=nz(u.p.join(' ')).split(' ').map(root);u.A=nz(u.a).split(' ').map(root);return u});
 var has=function(a,k){return a.some(function(t){return t===k||(k.length>2&&t.indexOf(k)===0)||(t.length>2&&k.indexOf(t)===0&&k.length-t.length<3)})};
@@ -36,7 +36,7 @@ function snip(u,q){var W=nz(q).split(' ').filter(function(w){return w.length>1&&
 function mk(t,q){var W=nz(q).split(' ').filter(function(w){return w.length>1&&!STOP[w]}).map(root);return t.split(/(\s+)/).map(function(x){var r=root(nz(x));return r&&W.some(function(k){return r===k||(k.length>2&&r.indexOf(k)===0)||(r.length>2&&k.indexOf(r)===0&&k.length-r.length<3)})?'<mark>'+x+'</mark>':x}).join('')}
 var sTm;function drawS(){var q=$('sxi').value.trim(),B=$('sxr');$('sxc').hidden=!q;clearTimeout(sTm);if(!q){B.innerHTML=$('sugT').innerHTML;return}var L=find(q);
 if(!L.length){B.innerHTML='<p class="note">لم أجد هذه المسألة في الحلقات المنشورة<br>وتُضاف حلقات جديدة بإذن الله</p>'+$('sugT').innerHTML;sTm=setTimeout(function(){hit('bahth-la-natija')},1500);return}
-B.innerHTML='<div class="cnt">'+(L.length===1?'وجدنا موضعًا واحدًا':L.length===2?'وجدنا موضعين':'وجدنا '+AR(L.length)+' مواضع')+'</div>'+L.map(function(r){return'<a class="r" href="'+R+r.u.h+'">'+D.calic+'<div><em>'+r.u.e+'</em><b>'+r.u.t+'</b><p>'+mk(snip(r.u,q),q)+'</p></div></a>'}).join('');sTm=setTimeout(function(){hit('bahth')},1500)}
+B.innerHTML='<div class="cnt">'+(L.length===1?'وجدنا موضعًا واحدًا':L.length===2?'وجدنا موضعين':'وجدنا '+AR(L.length)+' مواضع')+'</div>'+L.map(function(r){return'<a class="r" href="'+R+r.u.h+'">'+(r.u.c?r.u.c.replace('@R@',R):D.calic)+'<div><em>'+r.u.e+'</em><b>'+r.u.t+'</b><p>'+mk(snip(r.u,q),q)+'</p></div></a>'}).join('');sTm=setTimeout(function(){hit('bahth')},1500)}
 function openS(){$('sx').hidden=false;document.body.style.overflow='hidden';drawS();$('sxi').focus();try{history.pushState({sx:1},'')}catch(e){}}
 function hideS(){if($('sx').hidden)return;$('sx').hidden=true;document.body.style.overflow=''}
 addEventListener('popstate',hideS);
