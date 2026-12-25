@@ -251,6 +251,4 @@ h2,h3,b,.sr,.gr,.ps,.sp span,.sp small,.why{text-wrap:balance}.hq{font-size:min(
 @media(min-width:1880px){.door,.dk .door{--rd:58px}}
 }
 
-.dur.rc{margin-top:3px;font-size:14px;font-weight:500;line-height:23px}
 a.nx{color:inherit;text-decoration:none}a.nx u{background:var(--btn);color:var(--bt)}
-.rc a{color:inherit;text-decoration:underline;text-underline-offset:4px}
