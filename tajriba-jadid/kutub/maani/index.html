@@ -41,6 +41,8 @@ h1{font:700 clamp(30px,8.4vw,44px)/1.45 Amiri,serif;margin:0}
 .next b{font:700 22px/1.5 Amiri,serif}
 footer{text-align:center;padding:30px 16px 44px}
 .credit{font:700 26px/1.6 Amiri,serif;margin:0 auto;display:table;padding:0 6px;background:linear-gradient(90deg,light-dark(#C4512A,#F2A27A),light-dark(#C98A12,#F3CF72));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.shr{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:8px 24px;border:2px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font:900 16px/1.4 Tajawal,sans-serif;cursor:pointer;transition:transform .15s}.shr svg{width:18px;height:18px}.shr:active{transform:scale(.96)}.shr:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.toast{position:fixed;inset:auto 16px 24px;margin:auto;width:fit-content;max-width:90%;padding:10px 22px;border-radius:99px;background:#3B2416;color:#fff;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}.toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -82,10 +84,41 @@ footer{text-align:center;padding:30px 16px 44px}
 </main>
 <div class="end">
  <a class="dl" href="maani.pdf" download="معاني ما تقوله في صلاتك.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>تحميل الكتاب PDF</a>
+ <button class="shr" type="button" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>شارك الكتاب</button>
  <a class="next" href="/tajriba-jadid/maani/#ikhtibar"><small>بعد القراءة</small><b>اختبر نفسك</b></a>
  <a class="next" href="/kutub/fitna/"><small>الكتاب التالي</small><b>لا تأمن على نفسك الفتنة</b></a>
 </div>
 </div>
 <footer><p class="credit">إعداد: حميد بن علي هزازي</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const MSG=`ما معنى «وتعالى جَدُّك»؟
+
+وما معنى «التحيات لله»؟
+
+وما معنى «إنك حميد مجيد»؟
+
+وما «فتنة المحيا والممات»
+التي تستعيذ بالله منها؟
+
+كلمات تقولها في صلاتك كل يوم
+فهل تعرف معناها؟
+
+كتاب مصور سهل القراءة 📖
+يرافقك من تكبيرة الإحرام إلى السلام
+
+اقرأه واستحضر معانيه وأنت تصلي
+لعلك تجد بإذن الله
+لذة وخشوعا في صلاتك 🤍
+
+اقرأه من جوالك أو حمّله ⤵︎
+
+https://hameed9507.github.io/kutub/maani/
+
+وأرسله إلى أهلك ومن تحب
+فالدال على الخير له مثل أجر فاعله`;
+const say=m=>{const o=document.getElementById("toast");o.textContent=m;o.classList.add("on");clearTimeout(say.k);say.k=setTimeout(()=>o.classList.remove("on"),2400)};
+document.getElementById("shr").onclick=async()=>{try{if(navigator.share){await navigator.share({text:MSG});return}await navigator.clipboard.writeText(MSG);say("نُسخت الرسالة مع الرابط")}catch(e){}};
+</script>
 </body>
 </html>
