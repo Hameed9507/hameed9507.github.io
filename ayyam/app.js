@@ -58,7 +58,7 @@ else if(e.target.id==='dim')closeSh()});
 document.addEventListener('touchstart',function(){},{passive:true});
 var cnt=function(n,one,two,few,many){return n===1?one:n===2?two:n<=10?AR(n)+' '+few:AR(n)+' '+many};
 /* الرئيسية */
-if($('gs')){var ts=[].slice.call(document.querySelectorAll('.tabs button'));var tab=function(i){ts.forEach(function(t,j){t.setAttribute('aria-selected',i===j)});[].forEach.call(document.querySelectorAll('#gs section'),function(s,j){s.hidden=i!==j})};ts.forEach(function(t,i){t.onclick=function(){tab(i)}});tab(0);
+if($('gs')){var ts=[].slice.call(document.querySelectorAll('.tabs button'));var tab=function(i){ts.forEach(function(t,j){t.setAttribute('aria-selected',i===j)});[].forEach.call(document.querySelectorAll('#gs section'),function(s,j){s.hidden=i!==j})};ts.forEach(function(t,i){t.onclick=function(){tab(i)}});var nw=document.querySelector('#gs .nw');tab(nw?Math.max(0,[].indexOf.call(document.querySelectorAll('#gs section'),nw.closest('section'))):0);
 done.forEach(function(n){var d=document.querySelector('.door[data-n="'+n+'"]');d&&d.classList.add('dn')});
 var last=get('last',0);if(last){$('go').textContent='تابع من حيث توقفت';$('go').href=last+'/'+get('step','')}
 if(done.length&&done.length<14)$('pr').textContent='أتممت '+cnt(done.length,'حلقة واحدة','حلقتين','حلقات','حلقة')+' وبقيت '+cnt(14-done.length,'حلقة واحدة','حلقتان','حلقات','حلقة')+' ليكتمل القمر';if(done.length===14)$('pr').textContent='اكتمل القمر فالحمد لله';
