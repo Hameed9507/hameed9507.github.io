@@ -168,3 +168,5 @@ header h1{margin:6px 0 0}.sub{display:table;margin:3px auto 0}.cta{margin:calc((
 #road{height:200px}#homes,#fork{height:158px}
 .ahl{margin:16px 0 0;font:700 19px/1.7 Naskh;color:var(--ink)}
 @media(min-width:720px){#road{height:290px}#homes,#fork{height:236px}.ahl{font-size:23px}.bk .fb b{font-size:21px}}
+.kh small{display:block;margin-top:1px;font:700 14.5px/1.6 Naskh;color:#8A5A12}.dk .kh small{color:#E9C27A}@media(min-width:720px){.kh small{font-size:17px}}
+.sbx.op{padding:9px 8px 11px;margin:2px 0 12px;border-radius:18px}.sbx>div>p{text-wrap:balance}@media(max-width:389px){.sbx>div{font-size:15px}}
