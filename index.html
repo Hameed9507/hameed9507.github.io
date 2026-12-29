@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>زاد المسلم والمسلمة</title>
 <meta name="description" content="ابدأ بما يهمك ولو بدقائق">
+<meta property="og:site_name" content="زاد المسلم والمسلمة">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"زاد المسلم والمسلمة","alternateName":["زاد المسلم","hameed9507.github.io"],"url":"https://hameed9507.github.io/"}</script>
 <meta property="og:title" content="زاد المسلم والمسلمة">
 <meta property="og:description" content="ابدأ بما يهمك ولو بدقائق">
 <meta property="og:type" content="website">
@@ -366,7 +368,7 @@ list.innerHTML = SITES.map(s => `
   ${s.img ? `<span class="thumb${s.low ? ' low' : ''}"><img src="${esc(s.img)}" alt="" loading="lazy" decoding="async"><span class="ico${['maani','ayyam'].includes(s.icon) ? ' full' : ''}">${svg(s.icon)}</span></span>` : ''}
   <span class="body">
    <h2>${esc(s.title)}</h2>
-   <span class="lines"><span class="l1">${esc(s.lines[0])}</span>${s.lines[1] ? `<span class="l2">${[].concat(s.lines[1]).map(x => `<span class="nb">${esc(x)}</span>`).join(" ")}</span>` : ''}</span>
+   <span class="lines"><span class="l1">${esc(s.lines[0])}</span> ${s.lines[1] ? `<span class="l2">${[].concat(s.lines[1]).map(x => `<span class="nb">${esc(x)}</span>`).join(" ")}</span>` : ''}</span>
    <span class="go">ادخل الموقع ${arrow}</span>
   </span>
  </a></li>`).join('');
