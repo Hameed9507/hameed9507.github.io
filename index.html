@@ -379,10 +379,10 @@ document.getElementById('soon').innerHTML = `
  </div></li>`;
 
 /* مكتبة الزاد: لإضافة كتاب سطر واحد هنا ومجلد في kutub */
-const BOOKS = [{"slug": "jumua", "title": "رسالة من القلب", "pages": 13}, {"slug": "maani", "title": "معاني ما تقوله في صلاتك", "pages": 23, "added": "2026-12-26"}, {"slug": "musalla", "title": "قبل أن تقوم من مصلاك", "pages": 27, "added": "2026-12-30"}, {"slug": "fitna", "title": "لا تأمن على نفسك الفتنة", "pages": 18, "added": "2026-12-14"}, {"slug": "uhibbuka", "title": "والله إني لأحبك لله", "pages": 13}, {"slug": "taysir", "title": "يسّروا لهم الحلال", "pages": 20}, {"slug": "muqarana", "title": "لا تجعلي المقارنة تهدم بيتك", "pages": 17}, {"slug": "mustashar", "title": "احذر ممن يشير عليك بهدم بيتك", "pages": 21}, {"slug": "banat", "title": "البنات هبة ورحمة", "pages": 13}, {"slug": "ab", "title": "كان يملأ البيت بحضوره", "pages": 13}, {"slug": "mutaqaid", "title": "تقاعدت عن الوظيفة لا عن العطاء", "pages": 16}];
+const BOOKS = [{"slug": "jumua", "title": "رسالة من القلب", "pages": 13}, {"slug": "maani", "title": "معاني ما تقوله في صلاتك", "pages": 23, "added": "2026-12-26"}, {"slug": "musalla", "title": "قبل أن تقوم من مصلاك", "pages": 27, "v": 2, "added": "2026-12-30"}, {"slug": "fitna", "title": "لا تأمن على نفسك الفتنة", "pages": 18, "added": "2026-12-14"}, {"slug": "uhibbuka", "title": "والله إني لأحبك لله", "pages": 13}, {"slug": "taysir", "title": "يسّروا لهم الحلال", "pages": 20}, {"slug": "muqarana", "title": "لا تجعلي المقارنة تهدم بيتك", "pages": 17}, {"slug": "mustashar", "title": "احذر ممن يشير عليك بهدم بيتك", "pages": 21}, {"slug": "banat", "title": "البنات هبة ورحمة", "pages": 13}, {"slug": "ab", "title": "كان يملأ البيت بحضوره", "pages": 13}, {"slug": "mutaqaid", "title": "تقاعدت عن الوظيفة لا عن العطاء", "pages": 16}];
 document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  <li><a class="book" href="kutub/${b.slug}/">
-  <span class="cv"><img src="kutub/${b.slug}/cover.webp" alt="غلاف ${esc(b.title)}" width="420" height="747" loading="lazy" decoding="async"></span>
+  <span class="cv"><img src="kutub/${b.slug}/cover.webp${b.v?'?v='+b.v:''}" alt="غلاف ${esc(b.title)}" width="420" height="747" loading="lazy" decoding="async"></span>
   <b>${esc(b.title)}</b><small>${String(b.pages).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])} صفحة</small>
  </a></li>`).join('');
 /* ===== رف مكتبة الزاد الدوّار: يُبنى من BOOKS نفسها، ويبقى الصف القديم إن لم يدعم المتصفح العرض ثلاثي الأبعاد ===== */
@@ -432,7 +432,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  function spine(k){ const im = k.img; try{ const c = document.createElement('canvas'); c.width = 6; c.height = 24; const x = c.getContext('2d');
   x.drawImage(im, im.naturalWidth - 12, 0, 12, im.naturalHeight, 0, 0, 6, 24); const d = x.getImageData(4, 0, 2, 24).data; let r=0,g=0,bl=0,n=0;
   for (let j=0;j<d.length;j+=4){ r+=d[j]; g+=d[j+1]; bl+=d[j+2]; n++; } k.el.style.setProperty('--sc', `rgb(${r/n*.72|0},${g/n*.72|0},${bl/n*.72|0})`); }catch(e){} }
- function need(i){ const k = bks[i]; if (k.loaded) return; k.loaded = true; k.img.onload = () => spine(k); k.img.src = `kutub/${BOOKS[i].slug}/cover.webp`; }
+ function need(i){ const k = bks[i]; if (k.loaded) return; k.loaded = true; k.img.onload = () => spine(k); k.img.src = `kutub/${BOOKS[i].slug}/cover.webp${BOOKS[i].v?'?v='+BOOKS[i].v:''}`; }
  let pos = +(LS.get('zad:rafPos') || 0) % N || 0, intro = 1, W = 200, SP = 1, cur = -1;
  const wrap = d => { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; };
  function measure(){ W = bks[0].el.offsetWidth || 200; SP = Math.max(1, Math.min(1.5, stage.offsetWidth / (W * 3))); }
@@ -467,7 +467,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  // الكتاب الذي في الوسط: تُجهَّز صفحته الداخلية وتُحمَّل صفحة قراءته مسبقًا ليُفتح بسرعة
  let wt = 0;
  function warm(i){ clearTimeout(wt); wt = setTimeout(() => { const k = bks[i], b = BOOKS[i]; if (!k || k.warm) return; k.warm = true;
-  k.pg.src = `kutub/${b.slug}/02.webp`; [`kutub/${b.slug}/`, `kutub/${b.slug}/01.webp`].forEach(u => { try{ fetch(u, { priority: 'low' }).catch(() => {}) }catch(e){} }); }, 500); }
+  k.pg.src = `kutub/${b.slug}/02.webp`; [`kutub/${b.slug}/`, `kutub/${b.slug}/01.webp${b.v?'?v='+b.v:''}`].forEach(u => { try{ fetch(u, { priority: 'low' }).catch(() => {}) }catch(e){} }); }, 500); }
  const near = i => Math.round(pos) + wrap(i - Math.round(pos));
  // السحب بالإصبع: أفقيًّا فقط، والتمرير الرأسي للصفحة يبقى كما هو
  let drag = null;
@@ -513,7 +513,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  // الدرج: كل الكتب في شبكة
  const dr = document.createElement('div'); dr.className = 'zs-dr'; dr.hidden = true; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-modal', 'true'); dr.setAttribute('aria-labelledby', 'zsDrT'); dr.dir = 'rtl';
  dr.innerHTML = `<div class="zs-bd"></div><div class="zs-sheet"><div class="zs-hd"><h3 id="zsDrT">جميع الكتب<span>(${AD(N)})</span></h3><button class="zs-x" type="button">إغلاق</button></div>
-  <ul class="zs-grid">${BOOKS.map(b => `<li><a href="kutub/${b.slug}/"><img src="kutub/${b.slug}/cover.webp" alt="" width="420" height="747" loading="lazy" decoding="async"><b>${esc(b.title)}</b><small>${AD(b.pages)} صفحة</small></a></li>`).join('')}</ul></div>`;
+  <ul class="zs-grid">${BOOKS.map(b => `<li><a href="kutub/${b.slug}/"><img src="kutub/${b.slug}/cover.webp${b.v?'?v='+b.v:''}" alt="" width="420" height="747" loading="lazy" decoding="async"><b>${esc(b.title)}</b><small>${AD(b.pages)} صفحة</small></a></li>`).join('')}</ul></div>`;
  document.body.appendChild(dr);
  const sheet = dr.querySelector('.zs-sheet'); let lastFocus = null;
  function openDr(){ lastFocus = document.activeElement; dr.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => dr.classList.add('open'))); setTimeout(() => dr.querySelector('.zs-x').focus({ preventScroll: true }), 50); }
