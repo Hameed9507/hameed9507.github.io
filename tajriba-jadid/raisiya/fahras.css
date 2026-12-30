@@ -25,3 +25,4 @@
 @media(prefers-reduced-motion:reduce){.pill{transition:none}}
 
 @media(max-width:319px){.bh input{font-size:16px}}
+.rw small i{font-style:normal;white-space:nowrap}.bh-x{border:1px solid var(--line)}

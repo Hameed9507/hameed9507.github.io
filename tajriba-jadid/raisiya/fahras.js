@@ -85,8 +85,8 @@ if (typeof module !== 'undefined') module.exports = ZAD;
   out.className = 'bh-r'; out.hidden = true; out.setAttribute('aria-label', 'نتائج البحث');
   (quick || host).insertAdjacentElement('afterend', out);
   var live = document.createElement('p'); live.setAttribute('role', 'status'); live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0'; host.appendChild(live);
-  function meta(o) { return [o.y, o.s, o.m].filter(Boolean).join(' · '); }
-  function row(o) { return '<li><a href="' + esc(o.u) + '"><span><b>' + esc(o.t) + '</b><small>' + esc(meta(o)) + '</small></span>' + AR + '</a></li>'; }
+  function meta(o) { return [o.y, o.s, o.m].filter(Boolean).map(function (x) { return '<i>' + esc(x) + '</i>'; }).join(' · '); }
+  function row(o) { return '<li><a href="' + esc(o.u) + '"><span><b>' + esc(o.t) + '</b><small>' + (meta(o)) + '</small></span>' + AR + '</a></li>'; }
   function head(t) { return '<div class="bh-h"><b>' + esc(t) + '</b><button class="bh-x" type="button" data-x>إغلاق</button></div>'; }
   function kase(k) {
     return head(k.t) + '<ul class="rw">' + k.r.map(function (r) {
