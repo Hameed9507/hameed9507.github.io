@@ -52,7 +52,7 @@
     function show(i, dir) {
       if (fly) { fly.cancel(); fly = null; } sh.querySelectorAll('.kh-fly').forEach(function (x) { x.remove(); });
       var old = pg.innerHTML && pg.cloneNode(true); cur = (i + M.length) % M.length; var k = M[cur];
-      fill(pg, k, cur); if (k.slug) { pg.href = url(k); pg.removeAttribute('role'); } else { pg.removeAttribute('href'); pg.setAttribute('data-smp', ''); }
+      fill(pg, k, cur); if (k.slug) { pg.href = url(k); pg.removeAttribute('data-smp'); } else { pg.removeAttribute('href'); pg.setAttribute('data-smp', ''); }
       pg.setAttribute('aria-label', k.title + ' ' + TOPICS[k.topic][0] + ' ' + mins(k.min));
       $('.kh-cap').innerHTML = '<b>' + esc(k.title) + '</b><small>' + TOPICS[k.topic][0] + ' · ' + mins(k.min) + '</small>';
       $('.kh-w').innerHTML = acts(k);
