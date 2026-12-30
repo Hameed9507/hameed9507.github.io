@@ -295,7 +295,7 @@ footer{padding:26px 16px 40px}
 @media(max-width:379px){.thumb{width:84px}.sites .nb{white-space:normal}.sites .body{padding-inline:8px}.site .h2{white-space:normal;text-wrap:balance}.tmi .tmt b,.tmi .tmt small{white-space:normal}}
 @media(max-width:319px){h1,.sub{white-space:normal;text-wrap:balance}h1{font-size:30px}.q4{grid-template-columns:1fr}.sec{flex-direction:column}.sec a{flex-direction:row;min-height:52px}.site{flex-direction:column}.site .thumb{width:100%;aspect-ratio:16/8}.sites .thumb img{object-position:50% 58%}.zs-act,.dd-b{flex-direction:column}.new em{display:none}.zs-t{font-size:22px}.dh-r{gap:6px}.dh-all{width:auto;padding:3px 12px 0}.dh-all svg{display:none}.lib-head h2{font-size:30px}.credit{font-size:22px}.zs-grid{grid-template-columns:1fr 1fr}.new{flex-wrap:nowrap}.new i{display:none}.bh-h{padding-inline:12px 8px}}
 @media(min-width:700px){.q4{grid-template-columns:repeat(4,1fr);gap:10px}.q4 .pill{font-size:18px;padding-inline:8px;line-height:1.3}.sec{gap:10px}.sec a{flex:1 1 0;flex-direction:row;gap:9px;min-height:52px;font-size:19px}.sec svg{margin-top:-3px}}
-@media(min-width:700px) and (max-width:999px){.wrap{max-width:720px}.q4 .pill{font-size:17px}}
+@media(min-width:700px) and (max-width:999px){.wrap{max-width:720px}.q4{grid-template-columns:1fr 1fr}.sec a{flex:1 1 auto}}
 @media(min-width:1000px){.wrap header{padding-top:14px}.mark{width:36px;height:36px}h1{font-size:46px;line-height:1.25;margin-bottom:8px}.sub{font-size:22px}main{padding-top:12px}
  .bh{max-width:700px;margin:0 auto}.bh-r{max-width:820px;margin-inline:auto}
  .q4,.sec{margin-inline:calc((100% - min(1080px,92vw))/2);margin-top:10px}.q4 .pill{font-size:18px}
@@ -303,7 +303,7 @@ footer{padding:26px 16px 40px}
  #sites .thumb{width:112px;aspect-ratio:auto}
  .lib-head p,.dh .lib-head p{font-size:20px}.new{max-width:720px;margin-inline:auto}.dd-g li{display:flex;flex-direction:column}.dd-b{margin-top:auto}}
 </style>
-<link rel="stylesheet" href="fahras.css?v=1398b6f1">
+<link rel="stylesheet" href="fahras.css?v=e26247d1">
 <noscript><style>[data-bahth],.zs-dr{display:none}</style></noscript>
 </head>
 <body>
@@ -603,7 +603,6 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
  ['pointerdown', 'pointerenter'].forEach(k => all.addEventListener(k, ev => { if (k === 'pointerdown' || ev.pointerType === 'mouse'){ all3 = true; aim(); } })); ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => all.addEventListener(k, () => { all3 = false; aim(); }));
  addEventListener('scroll', aim, { passive: true }); addEventListener('resize', aim); addEventListener('pageshow', () => { gone = false; press = -1; aim(); });
  // دورة واحدة هادئة تعرض الدروس كلها، وتتوقف عند أول لمسة
- if (!RM) setInterval(() => { if (touched || !seen || document.hidden || press >= 0 || drag || fan < .95 || turns >= N || document.querySelector('.zs-dr.open')) return; turns++; go(1); }, 2600);
  aim(); fan = ft; draw();
  const norm = s => s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();
  const BK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>';
@@ -650,7 +649,7 @@ function khutab(L){ const s = document.getElementById('khutab'); s.hidden = !L.l
  s.innerHTML = `<div class="lib-head"><h2>خطب الجمعة</h2><p>خطب مكتوبة جاهزة للخطيب</p></div><ul class="dd-g" style="overflow:visible;padding:16px 0 0">${L.map(k => `<li style="--c:#6B3F20"><p class="dd-i">${esc(k.title)}<small>${esc(k.topic)}</small></p><div class="dd-b"><a class="r" href="/khutab/${k.slug}/">اقرأ الخطبة</a><a class="d" href="/khutab/${k.slug}/${k.slug}.pdf" download>حمّل الخطبة</a></div></li>`).join('')}</ul>`; }
 khutab(KHUTAB);
 </script>
-<script src="fahras.js?v=1398b6f1" defer></script>
+<script src="fahras.js?v=e26247d1" defer></script>
 <script src="/tathbit/tathbit.js" defer></script>
 </body>
 </html>

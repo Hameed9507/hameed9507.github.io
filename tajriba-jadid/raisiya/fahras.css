@@ -23,3 +23,5 @@
 .pill:active{transform:scale(.97)}
 .bh-x:focus-visible,.bh-c:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.rw a:focus-visible,.rw button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){.pill{transition:none}}
+
+@media(max-width:319px){.bh input{font-size:16px}}
