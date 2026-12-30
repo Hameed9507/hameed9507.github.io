@@ -8,7 +8,7 @@
   var TOPICS = { usra: ['الأسرة', '#A8482A'], salah: ['الصلاة', '#0C5C66'], akhlaq: ['الأخلاق', '#4A5C1E'], mawasim: ['المواسم', '#7A2B4B'] };
   var trial = /\/tajriba/.test(location.pathname), sample = !KHUTAB.length && trial;
   var DATA = sample ? [['الأولى', 'usra', 12], ['الثانية', 'salah', 14], ['الثالثة', 'akhlaq', 9], ['الرابعة', 'mawasim', 13], ['الخامسة', 'usra', 11], ['السادسة', 'salah', 17]].map(function (a) { return { title: 'عنوان الخطبة ' + a[0], topic: a[1], min: a[2] }; }) : KHUTAB;
-  var ROOT = document.currentScript.src.replace(/[^\/]*$/, ''), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SRC = document.currentScript.src, VER = (SRC.match(/\?.*$/) || [''])[0], ROOT = SRC.replace(/[^\/]*$/, ''), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var AD = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var mins = function (n) { return 'نحو ' + AD(n) + (n > 2 && n < 11 ? ' دقائق' : ' دقيقة'); };
@@ -38,7 +38,7 @@
   function home(L) {
     var s = document.getElementById('khutab'); if (!s) return; s.hidden = !L.length; if (!L.length) return;
     s.className = 'dh kh'; s.setAttribute('aria-labelledby', 'kh-t');
-    s.innerHTML = '<div class="lib-head"><h2 id="kh-t">خطب الجمعة</h2><p>خطب مكتوبة جاهزة للخطيب</p>' + (sample ? NOTE : '') + '</div><div class="kh-g"><div class="kh-st"><div class="kh-in"><img src="' + ROOT + 'hamil.webp" alt="" width="1320" height="1200" decoding="async" loading="lazy" draggable="false"><div class="kh-b">' +
+    s.innerHTML = '<div class="lib-head"><h2 id="kh-t">خطب الجمعة</h2><p>خطب مكتوبة جاهزة للخطيب</p>' + (sample ? NOTE : '') + '</div><div class="kh-g"><div class="kh-st"><div class="kh-in"><img src="' + ROOT + 'hamil.webp' + VER + '" alt="" width="1320" height="1200" decoding="async" loading="lazy" draggable="false"><div class="kh-b">' +
       Object.keys(TOPICS).map(function (t) { return '<button type="button" class="kh-tb" data-t="' + t + '" style="--c:' + TOPICS[t][1] + '" aria-pressed="false">' + TOPICS[t][0] + '</button>'; }).join('') +
       '</div><div class="kh-sh"><a class="kh-pg" draggable="false"></a></div></div></div><div class="kh-c"><ul class="kh-l"></ul><div class="kh-cap"></div><div class="kh-tp">' +
       Object.keys(TOPICS).map(function (t) { return '<button type="button" class="pill" data-t="' + t + '" style="--c:' + TOPICS[t][1] + '" aria-pressed="false">' + TOPICS[t][0] + '</button>'; }).join('') +
