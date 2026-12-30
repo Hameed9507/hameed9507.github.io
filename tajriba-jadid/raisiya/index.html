@@ -303,7 +303,7 @@ footer{padding:26px 16px 40px}
  #sites .thumb{width:112px;aspect-ratio:auto}
  .lib-head p,.dh .lib-head p{font-size:20px}.new{max-width:720px;margin-inline:auto}.dd-g li{display:flex;flex-direction:column}.dd-b{margin-top:auto}}
 </style>
-<link rel="stylesheet" href="fahras.css">
+<link rel="stylesheet" href="fahras.css?v=1398b6f1">
 <noscript><style>[data-bahth],.zs-dr{display:none}</style></noscript>
 </head>
 <body>
@@ -650,7 +650,7 @@ function khutab(L){ const s = document.getElementById('khutab'); s.hidden = !L.l
  s.innerHTML = `<div class="lib-head"><h2>خطب الجمعة</h2><p>خطب مكتوبة جاهزة للخطيب</p></div><ul class="dd-g" style="overflow:visible;padding:16px 0 0">${L.map(k => `<li style="--c:#6B3F20"><p class="dd-i">${esc(k.title)}<small>${esc(k.topic)}</small></p><div class="dd-b"><a class="r" href="/khutab/${k.slug}/">اقرأ الخطبة</a><a class="d" href="/khutab/${k.slug}/${k.slug}.pdf" download>حمّل الخطبة</a></div></li>`).join('')}</ul>`; }
 khutab(KHUTAB);
 </script>
-<script src="fahras.js" defer></script>
+<script src="fahras.js?v=1398b6f1" defer></script>
 <script src="/tathbit/tathbit.js" defer></script>
 </body>
 </html>
