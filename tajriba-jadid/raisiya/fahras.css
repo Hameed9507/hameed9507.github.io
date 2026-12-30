@@ -24,5 +24,5 @@
 .bh-x:focus-visible,.bh-c:focus-visible,.pill:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.rw a:focus-visible,.rw button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){.pill{transition:none}}
 
-@media(max-width:319px){.bh input{font-size:16px}}
+@media(max-width:319px){.bh input{font-size:15.5px;min-width:0}.bh-f{gap:3px;padding:0 5px 0 4px}.bh-l{width:34px;height:34px}.bh-c:not(.on){display:none}}
 .rw small i{font-style:normal;white-space:nowrap}.bh-x{border:1px solid var(--line)}
