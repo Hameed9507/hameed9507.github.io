@@ -1,6 +1,5 @@
 /* خطب الجمعة: ملف واحد لقسم الرئيسية ولصفحة «جميع الخطب»
-   لإضافة خطبة: سطر في أول KHUTAB، ومجلد /khutab/<slug>/ فيه صفحة القراءة وملفان:
-   <slug>.pdf نسخة الجوال، و<slug>-a4.pdf نسخة الطباعة A4
+   لإضافة خطبة: سطر في أول KHUTAB، ومجلد /khutab/<slug>/ فيه صفحة القراءة وملف <slug>.pdf نسخة الجوال
    مثال السطر: {slug:'...', title:'...', topic:'iman أو usra أو akhlaq أو mawasim', min:12, k:'كلمات للبحث'}
    القسم مخفي في الموقع المنشور ما دامت KHUTAB فارغة. والعينة تظهر في نسخة التجربة وحدها */
 (function () {
@@ -24,17 +23,15 @@
   var BK = sv('<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/>'), DN = sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 2.6), GR = sv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'), CK = sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'), AR = function (d) { return sv('<path d="' + d + '"/>', 2.8); };
   var NOTE = '<p class="kh-smp">عينة للتجربة وعناوينها مؤقتة</p>';
   var url = function (k) { return ROOT + k.slug + '/'; };
-  /* زرا القراءة والتحميل، والتحميل يعرض النسختين */
+  /* زرا القراءة والتحميل */
   function acts(k) {
     var n = ' aria-label="اقرأ ' + esc(k.title) + '"', m = ' aria-label="حمّل ' + esc(k.title) + '"';
     return '<div class="kh-a">' + (k.slug ? '<a class="r" href="' + url(k) + '"' + n + '>' : '<button type="button" class="r" data-smp' + n + '>') + BK + 'اقرأ الخطبة' + (k.slug ? '</a>' : '</button>') +
-      '<button type="button" class="d" data-dl aria-expanded="false"' + m + '>' + DN + 'حمّل الخطبة</button></div><div class="kh-dl" hidden>' +
-      [['', 'للقراءة من الجوال'], ['-a4', 'للطباعة على ورق A4']].map(function (v) { return k.slug ? '<a href="' + url(k) + k.slug + v[0] + '.pdf" download="' + esc(k.title) + (v[0] ? ' للطباعة' : '') + '.pdf">' + v[1] + '</a>' : '<button type="button" data-smp>' + v[1] + '</button>'; }).join('') + '</div><p class="kh-say" role="status"></p>';
+      (k.slug ? '<a class="d" href="' + url(k) + k.slug + '.pdf" download="' + esc(k.title) + '.pdf"' + m + '>' : '<button type="button" class="d" data-smp' + m + '>') + DN + 'حمّل الخطبة' + (k.slug ? '</a>' : '</button>') + '</div><p class="kh-say" role="status"></p>';
   }
   function wire(host) {
     host.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dl]'), s = e.target.closest('[data-smp]');
-      if (b) { var p = b.closest('.kh-a').nextElementSibling; p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); }
+      var s = e.target.closest('[data-smp]');
       if (s) { e.preventDefault(); var t = s.closest('.kh-c,li') || host; t = t.querySelector('.kh-say') || host.querySelector('.kh-say'); t.textContent = 'هذه عينة ولم تُنشر الخطبة بعد'; clearTimeout(t._t); t._t = setTimeout(function () { t.textContent = ''; }, 3200); }
     });
   }
