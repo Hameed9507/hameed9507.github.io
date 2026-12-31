@@ -67,7 +67,7 @@ a.site:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .top{display:flex;align-items:center;gap:10px}
 .ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--card))}
 .ico svg{width:44px;height:44px;display:block}
-.site h2{font:700 32px/1.25 Amiri,serif;margin:0;white-space:nowrap;flex:none;font-size:clamp(22px,7.2vw,32px)}.site.soon h2{white-space:normal;flex:initial}
+.site .h2,.site h2{font:700 32px/1.25 Amiri,serif;margin:0;white-space:nowrap;flex:none;font-size:clamp(22px,7.2vw,32px)}.site.soon h2{white-space:normal;flex:initial}
 .lines{display:flex;flex-direction:column;gap:2px}
 .l1{font-weight:700;font-size:clamp(16px,4.6vw,18px);line-height:1.5;white-space:nowrap}
 .l2{font-weight:500;font-size:clamp(13.5px,3.85vw,15px);white-space:normal;text-wrap:balance;line-height:1.5;color:var(--soft)}
@@ -92,6 +92,22 @@ a.site:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(min-width:1000px){#sites{grid-template-columns:1fr 1fr;gap:20px;margin-inline:calc((100% - min(1080px,92vw))/2)}#sites .site{height:100%}#sites li{display:grid}#sites li:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 10px);justify-self:center}}
 .site.soon .body{justify-content:center}.tmi .tmch{display:grid;place-items:center}
 @media(prefers-color-scheme:dark){.tmi .tmic{background:#3A2A20;color:#F0A27E}}
+/* بطاقة الصلاة: أربعة صفوف مرتبة كما يعيشها المصلي */
+.grp{background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--c);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(60,30,10,.08);height:100%}
+.grp h2{font:700 clamp(28px,8vw,36px)/1.35 Amiri,serif;margin:0;padding:12px 16px 8px;text-align:center}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp a{display:flex;align-items:center;gap:14px;padding:11px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none;transition:background .15s}
+.grp a:hover,.grp a:active{background:color-mix(in srgb,var(--c) 8%,var(--card))}.grp a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.grp img{flex:none;width:clamp(74px,21vw,92px);aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;box-shadow:0 0 0 1px var(--line)}
+.gt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.gw{font-weight:900;font-size:15px;line-height:1.5;color:var(--c)}
+.gt b{font:700 clamp(19px,5.75vw,26px)/1.45 Amiri,serif;white-space:nowrap}
+.gt b i{font-style:normal;color:light-dark(#B85412,#FFCC68)}.gt b i.fi{color:light-dark(#0B63C9,#7DB2FF)}
+.gt small{font-weight:500;font-size:clamp(14.5px,4vw,16px);line-height:1.5;color:var(--soft);white-space:nowrap}
+.grp svg{flex:none;width:20px;height:20px;color:var(--c)}
+@media(max-width:389px){.grp a{gap:10px;padding:10px 12px}}@media(max-width:340px){.grp a{gap:8px;padding:10px 9px}.grp img{width:62px}.gt b{font-size:18px}.gt small{font-size:13.5px}.grp svg{width:16px}}
+@media(min-width:1000px){#sites>li:nth-child(2){grid-column:2;grid-row:1/3}#sites>li:last-child:nth-child(odd){grid-column:1;width:auto;justify-self:stretch}.grp ul{display:grid}.grp{display:grid;grid-template-rows:auto 1fr}}
+.khr[hidden]{display:none}.khr{margin-top:26px}.khr i{width:48px;height:48px}
 /* library shelf */
 .lib{margin:34px 0 6px}
 .lib-head{text-align:center;margin-bottom:14px}
@@ -204,7 +220,7 @@ footer{text-align:center;padding:36px 16px 44px}
  .wrap{max-width:820px;padding:0 28px}
  .shelf{margin:0 -28px;padding:6px 28px 18px;scroll-padding-inline:28px}
  body{font-size:19px}
- .site h2{font-size:38px}.l1{font-size:21px}.l2{font-size:17.5px}
+ .l1{font-size:21px}.l2{font-size:17.5px}
  .ico{width:62px;height:62px}.ico svg{width:50px;height:50px}
  .go{font-size:17px;padding:12px 20px 11px;min-height:46px}.go svg{width:18px;height:18px}
  .thumb{width:124px}
@@ -253,7 +269,62 @@ footer{text-align:center;padding:36px 16px 44px}
 @media(prefers-color-scheme:dark){.dh-pk{filter:brightness(.82) drop-shadow(0 8px 12px rgba(0,0,0,.6))}.dh-s{filter:brightness(.93);box-shadow:0 -3px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,240,215,.14)}.dh-all,.dh-ar{background:#F3E6D3}.dd-g img{filter:brightness(.93)}.dd-b .r{background:color-mix(in srgb,var(--c) 82%,#fff)}}
 @media(prefers-reduced-motion:reduce){.dh-all,.dh-ar,.dd-b a{transition:none!important}}
 @media(prefers-reduced-motion:reduce){a.site{transition:none}a.site:hover{transform:none}}
+/* ===== الرئيسية الجديدة ===== */
+.wrap header{padding:clamp(14px,3.6vw,22px) 0 0}
+.mark{width:42px;height:42px;margin-bottom:0}
+h1{font-size:clamp(32px,10vw,52px);line-height:1.3;margin:0 0 18px}
+.sub{margin:0;font-size:clamp(19px,5.2vw,24px);line-height:1.5}
+main{padding:16px 0 8px}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}.q4[hidden]{display:none}
+.q4 .pill{padding-inline:6px;font-size:17px;line-height:1.3;display:flex;flex-wrap:wrap;column-gap:.28em}.q4 .pill span{white-space:nowrap}
+.sec{display:flex;gap:8px;margin:12px 0 0}
+.sec a{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:5px 6px 0;border-radius:16px;background:var(--card);border:1px solid light-dark(#D3BC94,#5A483B);color:var(--ink);text-decoration:none;font:900 clamp(15.5px,4.15vw,18px)/1.3 Tajawal,sans-serif;white-space:nowrap;transition:transform .15s}
+.sec svg{flex:none;width:21px;height:21px;color:light-dark(#A0622F,#E2B985)}
+.sec a:active{transform:scale(.97)}.sec a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sites{margin:16px 0 0}
+.sites .site{box-shadow:0 6px 18px rgba(60,30,10,.07)}
+.l1{font-size:18px;white-space:normal;text-wrap:balance}.l2,.site .l2{font-size:17px}
+.go{min-height:48px;font-size:17px;padding:12px 20px 10px}
+.go svg{width:17px;height:17px}
+.site[href$="/arihna/"] .go{background:light-dark(#BA5530,#BF5228)}
+.qanat .go{background:#147A41}
+.new{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 16px 12px 12px;min-height:76px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(60,30,10,.07)}
+.new i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg2);color:light-dark(#BA5530,#F0A27E);display:grid;place-items:center}.new i svg{width:24px;height:24px}
+.new span{flex:1}.new b{display:block;font-weight:900;font-size:19px;line-height:1.5}.new small{display:block;font-weight:500;font-size:17px;line-height:1.5;color:var(--soft);text-wrap:balance}
+.new em{flex:none;font:900 15px/1 Tajawal;color:#fff;background:#BA5530;border-radius:999px;padding:8px 12px 6px}.new>svg{flex:none;width:18px;height:18px;color:var(--soft)}
+.new:active{transform:scale(.985)}.new:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tmi .tb-new{display:none}.tmi .tmt b{font-size:18px}.tmi .tmt small{font-size:17px}
+.allb{margin:10px auto 0;gap:8px;min-height:48px;padding:3px 20px 0;background:transparent;border:1.5px solid light-dark(#C9A877,#7A6248);color:var(--ink);font:900 17px/1.2 Tajawal,sans-serif}.allb svg{width:18px;height:18px;margin-top:-3px}
+.lib-head p,.dh .lib-head p{font-size:clamp(16px,4.3vw,18px);white-space:normal;text-wrap:balance}
+.zs-snd{width:44px;height:44px}.zs-m{font-size:17px}.zs-t{min-height:0}.zs-info{padding-top:0}
+.zs-btn{font-size:17px;padding-top:3px}
+.dh-st{margin-top:14px}.dh-ar{width:48px;height:48px}.dh-all{text-decoration:none;height:50px;font-size:18px}
+@media(max-width:399px){.dh-ar{width:46px;height:46px}.dh-all{font-size:17px}}
+.dd-i{margin:0;padding:12px 14px 0;font-weight:700;font-size:17px;line-height:1.5}.dd-i small{display:block;font-weight:500;font-size:16px;color:var(--soft)}
+.dd-b a{min-height:48px;font-size:17px;padding-top:3px}.zs-x{min-height:44px;font-size:16px}
+.zs-grid small,.zs-grid b{font-size:16px}
+.share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:320px;margin:18px auto 0;min-height:52px;padding-top:3px;background:var(--card);border:1.5px solid light-dark(#C9A877,#7A6248);border-radius:999px;color:var(--ink);font:900 18px/1 Tajawal,sans-serif;cursor:pointer}.share svg{width:21px;height:21px;margin-top:-3px;color:light-dark(#BA5530,#F0A27E)}
+.share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.qanat p{font-size:clamp(16px,4.3vw,18px)}
+footer{padding:26px 16px 40px}
+/* الشاشة الضيقة وتكبير النص */
+@media(max-width:379px){.thumb{width:84px}.sites .nb{white-space:normal}.sites .body{padding-inline:8px}.site .h2{white-space:normal;text-wrap:balance}.tmi .tmt b,.tmi .tmt small{white-space:normal}}
+@media(max-width:319px){h1,.sub{white-space:normal;text-wrap:balance}h1{font-size:30px}.q4{grid-template-columns:1fr}.sec{flex-direction:column}.sec a{flex-direction:row;min-height:52px}.site{flex-direction:column}.site .thumb{width:100%;aspect-ratio:16/8}.sites .thumb img{object-position:50% 58%}.zs-act,.dd-b{flex-direction:column}.new em{display:none}.zs-t{font-size:22px}.dh-r{gap:6px}.dh-all{width:auto;padding:3px 12px 0}.dh-all svg{display:none}.lib-head h2{font-size:30px}.credit{font-size:22px}.zs-grid{grid-template-columns:1fr 1fr}.new{flex-wrap:nowrap}.new i{display:none}.bh-h{padding-inline:12px 8px}}
+@media(min-width:700px){.q4{grid-template-columns:repeat(4,1fr);gap:10px}.q4 .pill{font-size:18px;padding-inline:8px;line-height:1.3}.sec{gap:10px}.sec a{flex:1 1 0;flex-direction:row;gap:9px;min-height:52px;font-size:19px}.sec svg{margin-top:-3px}}
+@media(min-width:700px) and (max-width:999px){.wrap{max-width:720px}.q4{grid-template-columns:1fr 1fr}.sec a{flex:1 1 auto}}
+@media(min-width:1000px){.wrap header{padding-top:14px}.mark{width:36px;height:36px}h1{font-size:46px;line-height:1.25;margin-bottom:17px}.sub{font-size:22px}main{padding-top:12px}
+ main .bh{max-width:700px;margin:0 auto}main .bh-r{max-width:820px;margin-inline:auto}
+ .q4,.sec{margin-inline:calc((100% - min(1080px,92vw))/2);margin-top:10px}.q4 .pill{font-size:18px}
+ #sites{margin-top:16px;gap:14px 20px}.l1{font-size:20px}.l2,.site .l2{font-size:17.5px;line-height:1.4}.site .h2{font-size:34px;line-height:1.2}.sites .body{gap:6px;padding-block:10px}.go{min-height:48px;padding:12px 22px 10px;font-size:17px}
+ #sites .thumb{width:112px;aspect-ratio:auto}
+ .lib-head p,.dh .lib-head p{font-size:20px}.new{max-width:720px;margin-inline:auto}.dd-g li{display:flex;flex-direction:column}.dd-b{margin-top:auto}}
+/* إطاران مميزان: نحاسي للخطباء وأزرق لإضافة الموقع */
+.khr,.tmlist{border:2px solid var(--fc)!important}.khr{--fc:light-dark(#B4532A,#E08A5C)}.tmlist{--fc:light-dark(#0B63C9,#7DB2FF)}
+.khr>svg,.tmi .tmch{color:var(--fc)!important}.tmi .tmic{color:var(--fc)!important;background:color-mix(in srgb,var(--fc) 12%,var(--card))!important}.khr i{background:color-mix(in srgb,var(--fc) 12%,var(--card))!important}
+.khr,.tmi{box-sizing:border-box;min-height:88px!important;padding:14px 16px!important;gap:14px!important}.khr i,.tmi .tmic{width:50px!important;height:50px!important;flex:none!important;margin:0!important}.khr>svg,.tmi .tmch,.tmi .tmch svg{width:20px!important;height:20px!important;margin:0!important}.khr span,.tmt{padding-top:4px}.khr b,.tmt b{font-size:19px!important;font-weight:900!important;line-height:1.5!important}.khr small,.tmt small{font-size:17px!important;line-height:1.5!important}
 </style>
+<link rel="stylesheet" href="/mawduat/fahras.css?v=20261231">
+<noscript><style>[data-bahth],.zs-dr{display:none}</style></noscript>
 </head>
 <body>
 <div class="wrap">
@@ -265,22 +336,46 @@ footer{text-align:center;padding:36px 16px 44px}
  </svg>
  <h1>زاد المسلم والمسلمة</h1>
  <p class="sub">تعلم اليوم ما تحتاجه كل يوم</p>
- <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
 </header>
 
 <main>
- <ul class="sites" id="sites"></ul>
+ <div data-bahth="/"></div>
+ <nav class="q4" data-quick aria-label="أسئلة شائعة"><a class="pill" href="/arihna/tahara/sifat-wudu/">كيف أتوضأ؟</a><a class="pill" href="/arihna/sahw/">سهوت في صلاتي</a><a class="pill" href="/ayyam/4/"><span>ما الذي</span> <span>يفسد الصيام؟</span></a><a class="pill" href="/mawduat/#zawaj" role="button" data-many="durus-zawj durus-zawja" data-title="كيف أختار شريك حياتي؟"><span>كيف أختار</span> <span>شريك حياتي؟</span></a></nav>
+ <nav class="sec" aria-label="أقسام الموقع"><a href="/mawduat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>الموضوعات</a><a href="/mawduat/#kutub" data-open="kutub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>الكتب</a><a href="/mawduat/#durus" data-open="durus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M8.500 8.500h7M8.500 12h7M8.500 15.500h4"/></svg>الدروس الأسبوعية</a></nav>
+ <ul class="sites" id="sites">
+ <li><a class="site" href="/usul/" style="--c:light-dark(#2D4634,#4A7256)">
+   <span class="thumb low"><img src="/suwar/usul.jpg" alt="" width="540" height="960" decoding="async"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#EBCF9E"/></linearGradient></defs>
+  <path d="M6 12c6-2.5 12-2.5 18 1v26c-6-3.5-12-3.5-18-1z" fill="url(#bP)" stroke="#9A6236" stroke-width="1"/>
+  <path d="M42 12c-6-2.5-12-2.5-18 1v26c6-3.5 12-3.5 18-1z" fill="url(#bP)" stroke="#9A6236" stroke-width="1"/>
+  <path d="M10 18c3.5-1 7-1 10 .6M10 23c3.5-1 7-1 10 .6M28 18.6c3-1.6 6.5-1.6 10-.6M28 23.6c3-1.6 6.5-1.6 10-.6" stroke="#C08A55" stroke-width="1" stroke-linecap="round"/>
+  <path d="M6 38c6-2 12-2 18 1 6-3 12-3 18-1v3c-6-2-12-2-18 1-6-3-12-3-18-1z" fill="#8A5530"/></svg></span></span>
+   <span class="body"><b class="h2" role="heading" aria-level="2">ثلاثة الأصول</b><span class="lines"><span class="l1">دروس في متن ثلاثة الأصول</span> <span class="l2"><span class="nb">من شرح الشيخ ابن عثيمين رحمه الله</span> <span class="nb">مع اختبار لكل درس</span></span></span><span class="go">تعلم العقيدة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span>
+  </a></li>
+ <li><section class="grp" style="--c:light-dark(#8A4B26,#C98A5E)" aria-labelledby="grp-t"><h2 id="grp-t">الصلاة</h2>
+  <ul>
+   <li><a href="/arihna/tahara/" style="--c:light-dark(#0057CC,#7DB2FF)"><img src="/suwar/tahara.jpg?v=2" alt="" style="object-position:50% 45%" loading="lazy" decoding="async"><span class="gt"><span class="gw">قبل الصلاة</span><b>مفتاح الصلاة</b><small>أحكام الطهارة</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li>
+   <li><a href="/arihna/" style="--c:light-dark(#B4481F,#F0A27E)"><img src="/suwar/salah.jpg" alt="" style="object-position:50% 48%" loading="lazy" decoding="async"><span class="gt"><span class="gw">أحكام الصلاة</span><b>أرِحنا بها</b><small>حلقات بالفيديو مع اختبار</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li>
+   <li><a href="/maani/" style="--c:light-dark(#0C5C66,#6CC5D1)"><img src="/suwar/maani.jpg" alt="" style="object-position:50% 54%" loading="lazy" decoding="async"><span class="gt"><span class="gw">في صلاتك</span><b>معاني ما تقوله <i class="fi">في</i> صلاتك</b><small>ما معنى «وتعالى جدك»؟</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li>
+   <li><a href="/maani/adhkar/" style="--c:light-dark(#284F76,#9CC6EE)"><img src="/maani/adhkar/jalisun.webp" alt="" style="object-position:50% 50%" loading="lazy" decoding="async"><span class="gt"><span class="gw">بعد السلام</span><b>معاني ما تقوله <i>بعد</i> صلاتك</b><small>ما معنى «اللهم أنت السلام»؟</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li>
+  </ul></section></li>
+ <li><a class="site" href="/ayyam/" style="--c:light-dark(#5A2A5C,#8A5594)">
+   <span class="thumb"><img src="/suwar/ayyam.jpg" alt="" width="540" height="960" decoding="async" loading="lazy"><span class="ico full"><svg viewBox="0 0 48 48" aria-hidden="true"><image href="/ayyam/assets/icon-192.png" width="48" height="48"/></svg></span></span>
+   <span class="body"><b class="h2" role="heading" aria-level="2">أيامًا معدودات</b><span class="lines"><span class="l1">أحكام الصيام وآداب رمضان</span> <span class="l2"><span class="nb">بالفيديو مع اختبار لكل حلقة</span></span></span><span class="go">تعلم الصيام <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></span>
+  </a></li>
+ </ul>
+ <!-- الجديد: موضع واحد لأحدث مادة من أي قسم -->
+ <a class="new" href="/arihna/adhan/"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M10.300 9.200v5.600l4.700-2.800z" fill="currentColor"/></svg></i><span><b>الأذان والإقامة</b><small>أحدث حلقة في أحكام الصلاة</small></span><em>جديد</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
  <section class="lib" aria-labelledby="lib-t">
-  <div class="lib-head"><h2 id="lib-t">مكتبة الزاد</h2><p>رسائل قصيرة تهم كل مسلم ومسلمة</p></div>
+  <div class="lib-head"><h2 id="lib-t">مكتبة الزاد</h2><p>رسائل قصيرة تهم كل مسلم ومسلمة</p><a class="pill allb" id="zsAll" href="/mawduat/#kutub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>جميع الكتب (١١)</a></div>
   <ul class="shelf" id="shelf"></ul>
   <div class="zs" id="zs" hidden></div>
  </section>
  <!--durus--><section class="dh" id="durus" aria-labelledby="dh-t">
-  <div class="lib-head"><h2 id="dh-t">الدروس الأسبوعية</h2><p>دروس جاهزة للأئمة وينتفع بها كل مسلم ومسلمة</p></div>
-  <div class="dh-st" id="dhSt"><div class="dh-w"><a class="dh-s" href="durus/ribat/" style="--c:#4A5216" aria-label="درس فذلكم الرباط"><span class="dh-i"><img src="durus/ribat/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>فذلكم <br>الرباط</span></span></span></a><a class="dh-s" href="durus/tusahib/" style="--c:#0C5C66" aria-label="درس انظر من تصاحب"><span class="dh-i"><img data-src="durus/tusahib/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>انظر <br>من تصاحب</span></span></span></a><a class="dh-s" href="durus/kasb/" style="--c:#7A1F3D" aria-label="درس الكسب الحلال وبركة المال"><span class="dh-i"><img data-src="durus/kasb/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>الكسب الحلال <br>وبركة المال</span></span></span></a><a class="dh-s" href="durus/jumua/" style="--c:#1F3A68" aria-label="درس خطر التهاون بصلاة الجمعة"><span class="dh-i"><img data-src="durus/jumua/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>خطر التهاون <br>بصلاة الجمعة</span></span></span></a><a class="dh-s" href="durus/haqq/" style="--c:#8A3B1A" aria-label="درس من اقتطع حق امرئ مسلم"><span class="dh-i"><img data-src="durus/haqq/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>من اقتطع <br>حق امرئ مسلم</span></span></span></a><a class="dh-s" href="durus/mutahabbun/" style="--c:#4A2A6A" aria-label="درس المتحابون في الله"><span class="dh-i"><img data-src="durus/mutahabbun/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>المتحابون <br>في الله</span></span></span></a><a class="dh-s" href="durus/sarratk/" style="--c:#2A5490" aria-label="درس إذا سرتك حسنتك"><span class="dh-i"><img data-src="durus/sarratk/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>إذا سرتك <br>حسنتك</span></span></span></a><a class="dh-s" href="durus/walidayn/" style="--c:#6B4423" aria-label="درس لا تنس والديك من دعائك"><span class="dh-i"><img data-src="durus/walidayn/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>لا تنس والديك <br>من دعائك</span></span></span></a><a class="dh-s" href="durus/zawj/" style="--c:#17603F" aria-label="درس اختيار الزوج دين وخلق"><span class="dh-i"><img data-src="durus/zawj/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>اختيار الزوج <br>دين وخلق</span></span></span></a><a class="dh-s" href="durus/zawja/" style="--c:#8A2F5C" aria-label="درس فاظفر بذات الدين"><span class="dh-i"><img data-src="durus/zawja/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>فاظفر <br>بذات الدين</span></span></span></a></div>
-  <svg class="dh-pk m" viewBox="0 0 420 186" aria-hidden="true"><defs><linearGradient id="lem" x2="0" y2="1"><stop offset="0" stop-color="#A4683A"/><stop offset=".12" stop-color="#8C532B"/><stop offset="1" stop-color="#5F3318"/></linearGradient><filter id="ltm" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="8" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale=".9" result="l"><feDistantLight azimuth="230" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter></defs><path d="M14,20 H140.0 C165.0,20 165.0,46 210.0,46 C255.0,46 255.0,20 280.0,20 H406 Q420,20 420,36 V160 Q420,186 394,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" fill="url(#lem)"/><path d="M14,20 H140.0 C165.0,20 165.0,46 210.0,46 C255.0,46 255.0,20 280.0,20 H406 Q420,20 420,36 V160 Q420,186 394,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" filter="url(#ltm)" style="mix-blend-mode:multiply" opacity=".55"/><path d="M14,21 H140.0 C165.0,21 165.0,47 210.0,47 C255.0,47 255.0,21 280.0,21 H406" fill="none" stroke="#E2AC78" stroke-opacity=".75" stroke-width="1.600"/><path d="M18,31 H136.0 C160.0,31 160.0,57 210.0,57 C260.0,57 260.0,31 284.0,31 H402 Q409,31 409,40 V156 Q409,175 390,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#3d200c" stroke-width="3" stroke-dasharray="8 6" opacity=".45" transform="translate(0,1)"/><path d="M18,31 H136.0 C160.0,31 160.0,57 210.0,57 C260.0,57 260.0,31 284.0,31 H402 Q409,31 409,40 V156 Q409,175 390,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#F1CF9E" stroke-width="2" stroke-dasharray="8 6"/></svg><svg class="dh-pk w" viewBox="0 0 1000 186" aria-hidden="true"><defs><linearGradient id="lew" x2="0" y2="1"><stop offset="0" stop-color="#A4683A"/><stop offset=".12" stop-color="#8C532B"/><stop offset="1" stop-color="#5F3318"/></linearGradient><filter id="ltw" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="8" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale=".9" result="l"><feDistantLight azimuth="230" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter></defs><path d="M14,20 H430.0 C455.0,20 455.0,46 500.0,46 C545.0,46 545.0,20 570.0,20 H986 Q1000,20 1000,36 V160 Q1000,186 974,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" fill="url(#lew)"/><path d="M14,20 H430.0 C455.0,20 455.0,46 500.0,46 C545.0,46 545.0,20 570.0,20 H986 Q1000,20 1000,36 V160 Q1000,186 974,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" filter="url(#ltw)" style="mix-blend-mode:multiply" opacity=".55"/><path d="M14,21 H430.0 C455.0,21 455.0,47 500.0,47 C545.0,47 545.0,21 570.0,21 H986" fill="none" stroke="#E2AC78" stroke-opacity=".75" stroke-width="1.600"/><path d="M18,31 H426.0 C450.0,31 450.0,57 500.0,57 C550.0,57 550.0,31 574.0,31 H982 Q989,31 989,40 V156 Q989,175 970,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#3d200c" stroke-width="3" stroke-dasharray="8 6" opacity=".45" transform="translate(0,1)"/><path d="M18,31 H426.0 C450.0,31 450.0,57 500.0,57 C550.0,57 550.0,31 574.0,31 H982 Q989,31 989,40 V156 Q989,175 970,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#F1CF9E" stroke-width="2" stroke-dasharray="8 6"/></svg><div class="dh-r"><button class="dh-ar" id="dhPrev" type="button" aria-label="الدرس السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="dh-all" id="dhAll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>عرض الكل (١٠)</span></button><button class="dh-ar" id="dhNext" type="button" aria-label="الدرس التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
+  <div class="lib-head"><h2 id="dh-t">الدروس الأسبوعية</h2><p>دروس جاهزة للأئمة وينتفع بها كل مسلم ومسلمة</p><a class="pill allb" id="dhAll" href="/mawduat/#durus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>جميع الدروس (١٠)</a></div>
+  <div class="dh-st" id="dhSt"><div class="dh-w"><a class="dh-s" href="/durus/ribat/" style="--c:#4A5216" aria-label="درس فذلكم الرباط"><span class="dh-i"><img src="/durus/ribat/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>فذلكم <br>الرباط</span></span></span></a><a class="dh-s" href="/durus/tusahib/" style="--c:#0C5C66" aria-label="درس انظر من تصاحب"><span class="dh-i"><img data-src="/durus/tusahib/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>انظر <br>من تصاحب</span></span></span></a><a class="dh-s" href="/durus/kasb/" style="--c:#7A1F3D" aria-label="درس الكسب الحلال وبركة المال"><span class="dh-i"><img data-src="/durus/kasb/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>الكسب الحلال <br>وبركة المال</span></span></span></a><a class="dh-s" href="/durus/jumua/" style="--c:#1F3A68" aria-label="درس خطر التهاون بصلاة الجمعة"><span class="dh-i"><img data-src="/durus/jumua/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>خطر التهاون <br>بصلاة الجمعة</span></span></span></a><a class="dh-s" href="/durus/haqq/" style="--c:#8A3B1A" aria-label="درس من اقتطع حق امرئ مسلم"><span class="dh-i"><img data-src="/durus/haqq/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>من اقتطع <br>حق امرئ مسلم</span></span></span></a><a class="dh-s" href="/durus/mutahabbun/" style="--c:#4A2A6A" aria-label="درس المتحابون في الله"><span class="dh-i"><img data-src="/durus/mutahabbun/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>المتحابون <br>في الله</span></span></span></a><a class="dh-s" href="/durus/sarratk/" style="--c:#2A5490" aria-label="درس إذا سرتك حسنتك"><span class="dh-i"><img data-src="/durus/sarratk/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>إذا سرتك <br>حسنتك</span></span></span></a><a class="dh-s" href="/durus/walidayn/" style="--c:#6B4423" aria-label="درس لا تنس والديك من دعائك"><span class="dh-i"><img data-src="/durus/walidayn/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>لا تنس والديك <br>من دعائك</span></span></span></a><a class="dh-s" href="/durus/zawj/" style="--c:#17603F" aria-label="درس اختيار الزوج دين وخلق"><span class="dh-i"><img data-src="/durus/zawj/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>اختيار الزوج <br>دين وخلق</span></span></span></a><a class="dh-s" href="/durus/zawja/" style="--c:#8A2F5C" aria-label="درس فاظفر بذات الدين"><span class="dh-i"><img data-src="/durus/zawja/f.webp" alt="" width="1000" height="900" decoding="async" draggable="false"><span class="dh-h"><span>فاظفر <br>بذات الدين</span></span></span></a></div>
+  <svg class="dh-pk m" viewBox="0 0 420 186" aria-hidden="true"><defs><linearGradient id="lem" x2="0" y2="1"><stop offset="0" stop-color="#A4683A"/><stop offset=".12" stop-color="#8C532B"/><stop offset="1" stop-color="#5F3318"/></linearGradient><filter id="ltm" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="8" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale=".9" result="l"><feDistantLight azimuth="230" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter></defs><path d="M14,20 H140.0 C165.0,20 165.0,46 210.0,46 C255.0,46 255.0,20 280.0,20 H406 Q420,20 420,36 V160 Q420,186 394,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" fill="url(#lem)"/><path d="M14,20 H140.0 C165.0,20 165.0,46 210.0,46 C255.0,46 255.0,20 280.0,20 H406 Q420,20 420,36 V160 Q420,186 394,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" filter="url(#ltm)" style="mix-blend-mode:multiply" opacity=".55"/><path d="M14,21 H140.0 C165.0,21 165.0,47 210.0,47 C255.0,47 255.0,21 280.0,21 H406" fill="none" stroke="#E2AC78" stroke-opacity=".75" stroke-width="1.600"/><path d="M18,31 H136.0 C160.0,31 160.0,57 210.0,57 C260.0,57 260.0,31 284.0,31 H402 Q409,31 409,40 V156 Q409,175 390,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#3d200c" stroke-width="3" stroke-dasharray="8 6" opacity=".45" transform="translate(0,1)"/><path d="M18,31 H136.0 C160.0,31 160.0,57 210.0,57 C260.0,57 260.0,31 284.0,31 H402 Q409,31 409,40 V156 Q409,175 390,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#F1CF9E" stroke-width="2" stroke-dasharray="8 6"/></svg><svg class="dh-pk w" viewBox="0 0 1000 186" aria-hidden="true"><defs><linearGradient id="lew" x2="0" y2="1"><stop offset="0" stop-color="#A4683A"/><stop offset=".12" stop-color="#8C532B"/><stop offset="1" stop-color="#5F3318"/></linearGradient><filter id="ltw" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="8" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale=".9" result="l"><feDistantLight azimuth="230" elevation="58"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="in"/></filter></defs><path d="M14,20 H430.0 C455.0,20 455.0,46 500.0,46 C545.0,46 545.0,20 570.0,20 H986 Q1000,20 1000,36 V160 Q1000,186 974,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" fill="url(#lew)"/><path d="M14,20 H430.0 C455.0,20 455.0,46 500.0,46 C545.0,46 545.0,20 570.0,20 H986 Q1000,20 1000,36 V160 Q1000,186 974,186 H26 Q0,186 0,160 V36 Q0,20 14,20Z" filter="url(#ltw)" style="mix-blend-mode:multiply" opacity=".55"/><path d="M14,21 H430.0 C455.0,21 455.0,47 500.0,47 C545.0,47 545.0,21 570.0,21 H986" fill="none" stroke="#E2AC78" stroke-opacity=".75" stroke-width="1.600"/><path d="M18,31 H426.0 C450.0,31 450.0,57 500.0,57 C550.0,57 550.0,31 574.0,31 H982 Q989,31 989,40 V156 Q989,175 970,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#3d200c" stroke-width="3" stroke-dasharray="8 6" opacity=".45" transform="translate(0,1)"/><path d="M18,31 H426.0 C450.0,31 450.0,57 500.0,57 C550.0,57 550.0,31 574.0,31 H982 Q989,31 989,40 V156 Q989,175 970,175 H30 Q11,175 11,156 V40 Q11,31 18,31Z" fill="none" stroke="#F1CF9E" stroke-width="2" stroke-dasharray="8 6"/></svg><div class="dh-r"><button class="dh-ar" id="dhPrev" type="button" aria-label="الدرس السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><a class="dh-all" id="dhRead" href="/durus/ribat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg><span>اقرأ الدرس</span></a><button class="dh-ar" id="dhNext" type="button" aria-label="الدرس التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
  </section><!--/durus-->
- <ul class="soonlist" id="soon"></ul>
+ <!-- موضع سطر الخطباء: يضاف مع أول خطبة، ونموذجه في tajriba-jadid/tartib -->
  <!--tathbit--><div class="tmenu"><div class="tmlist"><button class="tmi" type="button" data-tb="add"><span class="tmic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><span class="tmt"><b>أضف الموقع إلى جوالك</b><small>لتجده بين تطبيقاتك</small></span><span class="tb-new">جديد</span><span class="tmch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div></div>
  <a class="qanat" href="https://whatsapp.com/channel/0029VbBbxweBFLgVYGaeFb2l" target="_blank" rel="noopener">
   <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.7.6 3.3 1.6 4.6L4 20.6l4.9-1.5c.9.3 2 .5 3.1.5 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z" fill="currentColor"/><path d="M8.2 10.4h7.6M8.2 13.4h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
@@ -288,6 +383,7 @@ footer{text-align:center;padding:36px 16px 44px}
   <p>تصلك المقاطع والرسائل الجديدة أولًا بأول<br>في قناة مفاتيح السعادة على الواتساب</p>
   <span class="go">تابع القناة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>
  </a>
+ <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.600"/><circle cx="6" cy="12" r="2.600"/><circle cx="18" cy="19" r="2.600"/><path d="M8.400 10.700l7.200-4.300M8.400 13.300l7.200 4.300"/></svg><span>شارك الموقع</span></button>
 </main>
 </div>
 
@@ -296,96 +392,17 @@ footer{text-align:center;padding:36px 16px 44px}
 </footer>
 
 <script>
-/* لإضافة موقع جديد: سطر واحد في هذه المصفوفة
-   lines سطران: الأول عريض والثاني أصغر منه
-   icon من الأيقونات في ICONS بالأسفل، وimg اختيارية */
-const SITES = [
- {title:"ثلاثة الأصول", lines:["دروس في متن ثلاثة الأصول",["من شرح الشيخ ابن عثيمين رحمه الله","مع اختبار لكل درس"]], url:"https://hameed9507.github.io/usul/", color:"light-dark(#2D4634,#4A7256)", icon:"book", low:1, img:"/suwar/usul.jpg"},
- {title:"مفتاح الصلاة", lines:["أحكام الطهارة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/tahara/", color:"#0063E6", icon:"drop", img:"/suwar/tahara.jpg?v=2"},
- {title:"معاني ما تقوله في صلاتك", lines:["كلمات تقولها كل يوم","فهل تعرف معناها؟"], url:"https://hameed9507.github.io/maani/", color:"light-dark(#0C5C66,#17808D)", icon:"maani", img:"/suwar/maani.jpg"},
- {title:"أرِحنا بها", lines:["سلسلة في أحكام الصلاة","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/arihna/", color:"#E0663A", icon:"mihrab", img:"/suwar/salah.jpg"},
- {title:"أيامًا معدودات", lines:["أحكام الصيام وآداب رمضان","بالفيديو مع اختبار لكل حلقة"], url:"https://hameed9507.github.io/ayyam/", color:"light-dark(#5A2A5C,#8A5594)", icon:"ayyam", img:"/suwar/ayyam.jpg"},
-];
-
-/* أيقونات مرسومة بإضاءة دافئة */
-const ICONS = {
- /* أيقونة موقع أيامًا معدودات نفسها */
- ayyam:`<image href="/ayyam/assets/icon-192.png" width="48" height="48"/>`,
- /* محراب فيه مصل راكع: أيقونة المعاني */
- maani:`<g transform="scale(.4)"><defs><linearGradient id="mnt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C5C66"/><stop offset="1" stop-color="#053F4B"/></linearGradient><linearGradient id="mnw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#FFEFC9"/></linearGradient></defs>
-<clipPath id="mnc"><rect width="120" height="120" rx="30"/></clipPath><g clip-path="url(#mnc)"><rect width="120" height="120" fill="url(#mnt)"/>
-<path d="M17 120V58C17 36 42 29 60 9C78 29 103 36 103 58V120Z" fill="#F0B849"/>
-<path d="M25 120V60C25 42 47 35 60 21C73 35 95 42 95 60V120Z" fill="url(#mnw)"/>
-<g fill="none" stroke-linecap="round" stroke-width="6.5"><path d="M74 49H46" stroke="#D08A12"/><path d="M81 61H39" stroke="#D08A12"/></g>
-<g transform="translate(-4 0)"><g stroke="#4A2814" stroke-linecap="round" fill="none"><path d="M46 82L47 112" stroke-width="9"/><path d="M47 113H54" stroke-width="5.500"/><path d="M47 80H70" stroke-width="13"/><path d="M68 83L51 97" stroke-width="5.500"/></g><circle cx="82" cy="80" r="7.600" fill="#4A2814"/></g></g></g>`,
- /* قطرة ماء صافية */
- drop:`<defs>
-  <linearGradient id="dG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC8FF"/><stop offset="1" stop-color="#0063E6"/></linearGradient>
-  <radialGradient id="dF" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9BD3FF" stop-opacity=".9"/><stop offset="1" stop-color="#9BD3FF" stop-opacity="0"/></radialGradient></defs>
-  <ellipse cx="24" cy="44" rx="15" ry="3" fill="url(#dF)"/>
-  <path d="M24 4C24 4 10 20 10 29a14 14 0 0 0 28 0C38 20 24 4 24 4z" fill="url(#dG)"/>
-  <path d="M17 30a8 8 0 0 0 6 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>`,
- /* محراب يخرج منه ضوء */
- mihrab:`<defs>
-  <linearGradient id="mS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A8"/><stop offset="1" stop-color="#D39A5B"/></linearGradient>
-  <radialGradient id="mG" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".45" stop-color="#F7BE6A"/><stop offset="1" stop-color="#C66A2B"/></radialGradient>
-  <radialGradient id="mF" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A6" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A6" stop-opacity="0"/></radialGradient></defs>
-  <ellipse cx="24" cy="44" rx="17" ry="3.2" fill="url(#mF)"/>
-  <path d="M8 44V22C8 12.5 15.5 5.5 24 3c8.5 2.5 16 9.5 16 19v22z" fill="url(#mS)" stroke="#9A6236" stroke-width=".9"/>
-  <path d="M15 44V25.5C15 18.5 19 13.5 24 11c5 2.5 9 7.5 9 14.5V44z" fill="url(#mG)" stroke="#9A6236" stroke-width=".7"/>
-  <path d="M24 13.5v4" stroke="#8A5530" stroke-width=".8"/>
-  <path d="M22 17.5h4l-.6 3.6h-2.8z" fill="#8A5530"/>
-  <circle cx="24" cy="22.4" r="1.5" fill="#FFF8E4"/>
-  <rect x="5" y="43" width="38" height="2.8" rx="1.2" fill="#8A5530"/>`,
- /* فانوس مضيء */
- lantern:`<defs>
-  <radialGradient id="lH" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD48A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD48A" stop-opacity="0"/></radialGradient>
-  <radialGradient id="lG" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".5" stop-color="#F6B862"/><stop offset="1" stop-color="#D27F31"/></radialGradient>
-  <linearGradient id="lM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A4B"/><stop offset="1" stop-color="#8A5530"/></linearGradient></defs>
-  <circle cx="24" cy="25" r="20" fill="url(#lH)"/>
-  <circle cx="24" cy="4.6" r="2.2" fill="none" stroke="#8A5530" stroke-width="1.2"/>
-  <path d="M16.5 12.5L24 6.8l7.5 5.7z" fill="url(#lM)"/>
-  <rect x="15.5" y="12.3" width="17" height="3.2" rx="1" fill="#8A5530"/>
-  <path d="M17 15.5h14l2 18.5H15z" fill="url(#lG)" stroke="#8A5530" stroke-width="1"/>
-  <path d="M24 15.5V34M20.3 15.5L19.4 34M27.7 15.5l.9 18.5" stroke="#8A5530" stroke-width=".8" opacity=".75"/>
-  <path d="M24 20.5c2.2 2.8 2.7 5.3 0 8.2-2.7-2.9-2.2-5.4 0-8.2z" fill="#FFFBEA"/>
-  <rect x="13.8" y="33.6" width="20.4" height="3.2" rx="1" fill="#8A5530"/>
-  <path d="M18 36.8h12l-2 4.4h-8z" fill="url(#lM)"/>`,
- /* كتاب مفتوح */
- book:`<defs><linearGradient id="bP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#EBCF9E"/></linearGradient></defs>
-  <path d="M6 12c6-2.5 12-2.5 18 1v26c-6-3.5-12-3.5-18-1z" fill="url(#bP)" stroke="#9A6236" stroke-width="1"/>
-  <path d="M42 12c-6-2.5-12-2.5-18 1v26c6-3.5 12-3.5 18-1z" fill="url(#bP)" stroke="#9A6236" stroke-width="1"/>
-  <path d="M10 18c3.5-1 7-1 10 .6M10 23c3.5-1 7-1 10 .6M28 18.6c3-1.6 6.5-1.6 10-.6M28 23.6c3-1.6 6.5-1.6 10-.6" stroke="#C08A55" stroke-width="1" stroke-linecap="round"/>
-  <path d="M6 38c6-2 12-2 18 1 6-3 12-3 18-1v3c-6-2-12-2-18 1-6-3-12-3-18-1z" fill="#8A5530"/>`
-};
-const svg = k => '<svg viewBox="0 0 48 48" aria-hidden="true">'+(ICONS[k]||ICONS.book)+'</svg>';
-const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-const list = document.getElementById('sites');
-list.innerHTML = SITES.map(s => `
- <li><a class="site" href="${esc(s.url)}" style="--c:${esc(s.color)}">
-  ${s.img ? `<span class="thumb${s.low ? ' low' : ''}"><img src="${esc(s.img)}" alt="" loading="lazy" decoding="async"><span class="ico${['maani','ayyam'].includes(s.icon) ? ' full' : ''}">${svg(s.icon)}</span></span>` : ''}
-  <span class="body">
-   <h2>${esc(s.title)}</h2>
-   <span class="lines"><span class="l1">${esc(s.lines[0])}</span> ${s.lines[1] ? `<span class="l2">${[].concat(s.lines[1]).map(x => `<span class="nb">${esc(x)}</span>`).join(" ")}</span>` : ''}</span>
-   <span class="go">ادخل الموقع ${arrow}</span>
-  </span>
- </a></li>`).join('');
-
-document.getElementById('soon').innerHTML = `
- <li><div class="site soon" aria-label="مواقع قادمة بإذن الله">
-  <span class="body"><span class="ico">${svg('lantern')}</span><h2>مواقع قادمة بإذن الله</h2></span>
- </div></li>`;
 
 /* مكتبة الزاد: لإضافة كتاب سطر واحد هنا ومجلد في kutub */
 const BOOKS = [{"slug": "jumua", "title": "رسالة من القلب", "pages": 13}, {"slug": "maani", "title": "معاني ما تقوله في صلاتك", "pages": 23, "added": "2026-12-26"}, {"slug": "musalla", "title": "قبل أن تقوم من مصلاك", "pages": 27, "v": 2, "added": "2026-12-30"}, {"slug": "fitna", "title": "لا تأمن على نفسك الفتنة", "pages": 18, "added": "2026-12-14"}, {"slug": "uhibbuka", "title": "والله إني لأحبك لله", "pages": 13}, {"slug": "taysir", "title": "يسّروا لهم الحلال", "pages": 20}, {"slug": "muqarana", "title": "لا تجعلي المقارنة تهدم بيتك", "pages": 17}, {"slug": "mustashar", "title": "احذر ممن يشير عليك بهدم بيتك", "pages": 21}, {"slug": "banat", "title": "البنات هبة ورحمة", "pages": 13}, {"slug": "ab", "title": "كان يملأ البيت بحضوره", "pages": 13}, {"slug": "mutaqaid", "title": "تقاعدت عن الوظيفة لا عن العطاء", "pages": 16}];
 document.getElementById('shelf').innerHTML = BOOKS.map(b => `
- <li><a class="book" href="kutub/${b.slug}/">
-  <span class="cv"><img src="kutub/${b.slug}/cover.webp${b.v?'?v='+b.v:''}" alt="غلاف ${esc(b.title)}" width="420" height="747" loading="lazy" decoding="async"></span>
+ <li><a class="book" href="/kutub/${b.slug}/">
+  <span class="cv"><img src="/kutub/${b.slug}/cover.webp${b.v?'?v='+b.v:''}" alt="غلاف ${esc(b.title)}" width="420" height="747" loading="lazy" decoding="async"></span>
   <b>${esc(b.title)}</b><small>${String(b.pages).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])} صفحة</small>
  </a></li>`).join('');
 /* ===== رف مكتبة الزاد الدوّار: يُبنى من BOOKS نفسها، ويبقى الصف القديم إن لم يدعم المتصفح العرض ثلاثي الأبعاد ===== */
+const ZADO = {};
 (function(){
  const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
  const N = BOOKS.length, shelf = document.getElementById('shelf'), host = document.getElementById('zs');
@@ -404,14 +421,13 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
   <button class="zs-arr r" type="button" id="zsPrev" aria-label="الكتاب السابق">${ARR('M9 6l6 6-6 6')}</button>
   <button class="zs-arr l" type="button" id="zsNext" aria-label="الكتاب التالي">${ARR('M15 6l-6 6 6 6')}</button>
   <div class="zs-info" aria-live="polite"><h3 class="zs-t" id="zsT"></h3><p class="zs-m" id="zsM"></p>
-   <div class="zs-act"><a class="zs-read zs-btn" id="zsRead" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>اقرأ الكتاب</a>
-   <button class="zs-all zs-btn" type="button" id="zsAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>عرض الكل (${AD(N)})</button></div>
+   <div class="zs-act"><a class="zs-read zs-btn" id="zsRead" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>اقرأ الكتاب</a></div>
   </div>`;
  // الصوت: يعمل بفعل الزائر فقط، وزر السماعة يكتمه ويُحفظ اختياره
  const SND = { on: LS.get('zad:sawt') !== '0', ctx: null, buf: {} };
  const SPK = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke-linejoin="round"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
  function sndInit(){ if (SND.ctx || !SND.on) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; SND.ctx = new AC();
-  ['rafa', 'fath'].forEach(n => fetch(`sawt/${n}.mp3`).then(r => r.arrayBuffer()).then(a => SND.ctx.decodeAudioData(a)).then(b => { SND.buf[n] = b; }).catch(() => {})); }
+  ['rafa', 'fath'].forEach(n => fetch(`/sawt/${n}.mp3`).then(r => r.arrayBuffer()).then(a => SND.ctx.decodeAudioData(a)).then(b => { SND.buf[n] = b; }).catch(() => {})); }
  function play(n, vol){ if (!SND.on || !SND.ctx || !SND.buf[n]) return; if (SND.ctx.state === 'suspended') SND.ctx.resume();
   const s = SND.ctx.createBufferSource(), g = SND.ctx.createGain(); g.gain.value = vol; s.buffer = SND.buf[n]; s.connect(g).connect(SND.ctx.destination); s.start(); }
  const buzz = () => { try{ navigator.vibrate && navigator.vibrate(8) }catch(e){} };
@@ -432,7 +448,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  function spine(k){ const im = k.img; try{ const c = document.createElement('canvas'); c.width = 6; c.height = 24; const x = c.getContext('2d');
   x.drawImage(im, im.naturalWidth - 12, 0, 12, im.naturalHeight, 0, 0, 6, 24); const d = x.getImageData(4, 0, 2, 24).data; let r=0,g=0,bl=0,n=0;
   for (let j=0;j<d.length;j+=4){ r+=d[j]; g+=d[j+1]; bl+=d[j+2]; n++; } k.el.style.setProperty('--sc', `rgb(${r/n*.72|0},${g/n*.72|0},${bl/n*.72|0})`); }catch(e){} }
- function need(i){ const k = bks[i]; if (k.loaded) return; k.loaded = true; k.img.onload = () => spine(k); k.img.src = `kutub/${BOOKS[i].slug}/cover.webp${BOOKS[i].v?'?v='+BOOKS[i].v:''}`; }
+ function need(i){ const k = bks[i]; if (k.loaded) return; k.loaded = true; k.img.onload = () => spine(k); k.img.src = `/kutub/${BOOKS[i].slug}/cover.webp${BOOKS[i].v?'?v='+BOOKS[i].v:''}`; }
  let pos = +(LS.get('zad:rafPos') || 0) % N || 0, intro = 1, W = 200, SP = 1, cur = -1;
  const wrap = d => { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; };
  function measure(){ W = bks[0].el.offsetWidth || 200; SP = Math.max(1, Math.min(1.5, stage.offsetWidth / (W * 3))); }
@@ -455,7 +471,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
   const c = ((Math.round(pos) % N) + N) % N;
   if (c !== cur){ cur = c; const b = BOOKS[c];
    $t.innerHTML = esc(b.title) + (isNew(b) ? '<span class="zs-new">جديد</span>' : '');
-   $m.textContent = `${AD(b.pages)} صفحة · ${AD(c + 1)} من ${AD(N)}`; $read.href = `kutub/${b.slug}/`; }
+   $m.textContent = `${AD(b.pages)} صفحة · ${AD(c + 1)} من ${AD(N)}`; $read.href = `/kutub/${b.slug}/`; }
  }
  // الحركة إلى موضع بتباطؤ طبيعي
  let anim = 0;
@@ -467,7 +483,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  // الكتاب الذي في الوسط: تُجهَّز صفحته الداخلية وتُحمَّل صفحة قراءته مسبقًا ليُفتح بسرعة
  let wt = 0;
  function warm(i){ clearTimeout(wt); wt = setTimeout(() => { const k = bks[i], b = BOOKS[i]; if (!k || k.warm) return; k.warm = true;
-  k.pg.src = `kutub/${b.slug}/02.webp`; [`kutub/${b.slug}/`, `kutub/${b.slug}/01.webp${b.v?'?v='+b.v:''}`].forEach(u => { try{ fetch(u, { priority: 'low' }).catch(() => {}) }catch(e){} }); }, 500); }
+  k.pg.src = `/kutub/${b.slug}/02.webp`; [`/kutub/${b.slug}/`, `/kutub/${b.slug}/01.webp${b.v?'?v='+b.v:''}`].forEach(u => { try{ fetch(u, { priority: 'low' }).catch(() => {}) }catch(e){} }); }, 500); }
  const near = i => Math.round(pos) + wrap(i - Math.round(pos));
  // السحب بالإصبع: أفقيًّا فقط، والتمرير الرأسي للصفحة يبقى كما هو
  let drag = null;
@@ -485,8 +501,8 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  document.getElementById('zsPrev').onclick = () => step(-1);
  stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(1); } else if (e.key === 'ArrowRight') { e.preventDefault(); step(-1); } else if (e.key === 'Enter') open(); });
  // فتح الكتاب: يخرج من الرف نحو القارئ ثم تُفتح صفحته
- function open(){ const k = bks[cur], b = BOOKS[cur], href = `kutub/${b.slug}/`; LS.set('zad:rafPos', cur);
-  if (!k.pg.src) k.pg.src = `kutub/${b.slug}/02.webp`;
+ function open(){ const k = bks[cur], b = BOOKS[cur], href = `/kutub/${b.slug}/`; LS.set('zad:rafPos', cur);
+  if (!k.pg.src) k.pg.src = `/kutub/${b.slug}/02.webp`;
   if (RM){ location.href = href; return; } const base = k.el.style.transform, t0 = performance.now(); let sfx = false, nav = false;
   k.lt.style.opacity = 0;
   const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -513,12 +529,12 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
  // الدرج: كل الكتب في شبكة
  const dr = document.createElement('div'); dr.className = 'zs-dr'; dr.hidden = true; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-modal', 'true'); dr.setAttribute('aria-labelledby', 'zsDrT'); dr.dir = 'rtl';
  dr.innerHTML = `<div class="zs-bd"></div><div class="zs-sheet"><div class="zs-hd"><h3 id="zsDrT">جميع الكتب<span>(${AD(N)})</span></h3><button class="zs-x" type="button">إغلاق</button></div>
-  <ul class="zs-grid">${BOOKS.map(b => `<li><a href="kutub/${b.slug}/"><img src="kutub/${b.slug}/cover.webp${b.v?'?v='+b.v:''}" alt="" width="420" height="747" loading="lazy" decoding="async"><b>${esc(b.title)}</b><small>${AD(b.pages)} صفحة</small></a></li>`).join('')}</ul></div>`;
+  <ul class="zs-grid">${BOOKS.map(b => `<li><a href="/kutub/${b.slug}/"><img src="/kutub/${b.slug}/cover.webp${b.v?'?v='+b.v:''}" alt="" width="420" height="747" loading="lazy" decoding="async"><b>${esc(b.title)}</b><small>${AD(b.pages)} صفحة</small></a></li>`).join('')}</ul></div>`;
  document.body.appendChild(dr);
  const sheet = dr.querySelector('.zs-sheet'); let lastFocus = null;
  function openDr(){ lastFocus = document.activeElement; dr.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => dr.classList.add('open'))); setTimeout(() => dr.querySelector('.zs-x').focus({ preventScroll: true }), 50); }
  function closeDr(){ dr.classList.remove('open'); sheet.style.transform = ''; document.documentElement.style.overflow = ''; setTimeout(() => { dr.hidden = true; }, RM ? 0 : 380); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
- document.getElementById('zsAll').onclick = openDr;
+ document.getElementById('zsAll').onclick = e => { e.preventDefault(); openDr(); }; ZADO.kutub = openDr;
  dr.querySelector('.zs-bd').onclick = closeDr; dr.querySelector('.zs-x').onclick = closeDr;
  addEventListener('keydown', e => { if (e.key === 'Escape' && !dr.hidden) closeDr(); });
  const hd = dr.querySelector('.zs-hd'); let sy = null;
@@ -534,7 +550,7 @@ document.getElementById('shelf').innerHTML = BOOKS.map(b => `
 })();
 
 /* الدروس الأسبوعية: لإضافة درس سطر واحد في أول هذه المصفوفة ومجلد في durus */
-const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ثلاثة أعمال تمحو الخطايا وترفع الدرجات", "c": "#4A5216", "file": "فذلكم الرباط", "k": "الوضوء المسجد الصلاة انتظار الخطايا الذنوب المكاره"}, {"slug": "tusahib", "title": "انظر من تصاحب", "sub": "حديث يراجع به المرء صداقاته", "c": "#0C5C66", "file": "انظر من تصاحب", "k": "الصديق الصحبة الجليس الأصحاب الشباب خليله"}, {"slug": "kasb", "title": "الكسب الحلال وبركة المال", "sub": "حديث يراجع به المرء مصادر رزقه", "c": "#7A1F3D", "file": "الكسب الحلال وبركة المال", "k": "الرزق التجارة الحرام الربا البيع الرشوة الفلوس"}, {"slug": "jumua", "title": "خطر التهاون بصلاة الجمعة", "sub": "وعيد يوقظ القلب قبل أن يطبع عليه", "c": "#1F3A68", "file": "خطر التهاون بصلاة الجمعة", "k": "ترك الجمعة الخطبة يوم الجمعة النوم"}, {"slug": "haqq", "title": "من اقتطع حق امرئ مسلم", "sub": "حقوق العباد لا يبيحها صغرها", "c": "#8A3B1A", "file": "من اقتطع حق امرئ مسلم", "k": "اليمين الحلف الكذب الظلم الدين الحقوق الغموس"}, {"slug": "mutahabbun", "title": "المتحابون في الله", "sub": "أربع صلات إذا كانت لله أوجبت محبته", "c": "#4A2A6A", "file": "المتحابون في الله", "k": "الأخوة المحبة الزيارة المجالس الحب في الله"}, {"slug": "sarratk", "title": "إذا سرتك حسنتك", "sub": "ميزان تعرف به حياة الإيمان في قلبك", "c": "#2A5490", "file": "إذا سرتك حسنتك", "k": "الإيمان القلب الرياء الذنب الطاعة المدح عاجل بشرى المؤمن"}, {"slug": "walidayn", "title": "لا تنس والديك من دعائك", "sub": "دعاء يسير ينفعهما ولو رحلا", "c": "#6B4423", "file": "لا تنس والديك من دعائك", "k": "بر الوالدين الأم الأب الميت الدعاء الصدقة الجارية"}, {"slug": "zawj", "title": "اختيار الزوج دين وخلق", "sub": "معيار نبوي في قبول الخاطب", "c": "#17603F", "file": "اختيار الزوج دين وخلق", "k": "الزواج الخاطب الخطبة الولي البنت العريس"}, {"slug": "zawja", "title": "فاظفر بذات الدين", "sub": "كيف يختار الشاب شريكة حياته؟", "c": "#8A2F5C", "file": "اختيار الزوجة", "k": "الزواج اختيار الزوجة الخطوبة الشاب العروس"}];
+const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ثلاثة أعمال تمحو الخطايا وترفع الدرجات", "c": "#4A5216", "file": "فذلكم الرباط", "k": "الوضوء المسجد الصلاة انتظار الخطايا الذنوب المكاره", "t": "الوضوء والصلاة", "n": "١٠ صفحات"}, {"slug": "tusahib", "title": "انظر من تصاحب", "sub": "حديث يراجع به المرء صداقاته", "c": "#0C5C66", "file": "انظر من تصاحب", "k": "الصديق الصحبة الجليس الأصحاب الشباب خليله", "t": "الصحبة", "n": "٩ صفحات"}, {"slug": "kasb", "title": "الكسب الحلال وبركة المال", "sub": "حديث يراجع به المرء مصادر رزقه", "c": "#7A1F3D", "file": "الكسب الحلال وبركة المال", "k": "الرزق التجارة الحرام الربا البيع الرشوة الفلوس", "t": "الكسب والمال", "n": "٩ صفحات"}, {"slug": "jumua", "title": "خطر التهاون بصلاة الجمعة", "sub": "وعيد يوقظ القلب قبل أن يطبع عليه", "c": "#1F3A68", "file": "خطر التهاون بصلاة الجمعة", "k": "ترك الجمعة الخطبة يوم الجمعة النوم", "t": "صلاة الجمعة", "n": "٧ صفحات"}, {"slug": "haqq", "title": "من اقتطع حق امرئ مسلم", "sub": "حقوق العباد لا يبيحها صغرها", "c": "#8A3B1A", "file": "من اقتطع حق امرئ مسلم", "k": "اليمين الحلف الكذب الظلم الدين الحقوق الغموس", "t": "حقوق الناس", "n": "٨ صفحات"}, {"slug": "mutahabbun", "title": "المتحابون في الله", "sub": "أربع صلات إذا كانت لله أوجبت محبته", "c": "#4A2A6A", "file": "المتحابون في الله", "k": "الأخوة المحبة الزيارة المجالس الحب في الله", "t": "الأخوة في الله", "n": "٧ صفحات"}, {"slug": "sarratk", "title": "إذا سرتك حسنتك", "sub": "ميزان تعرف به حياة الإيمان في قلبك", "c": "#2A5490", "file": "إذا سرتك حسنتك", "k": "الإيمان القلب الرياء الذنب الطاعة المدح عاجل بشرى المؤمن", "t": "الإيمان والقلب", "n": "٧ صفحات"}, {"slug": "walidayn", "title": "لا تنس والديك من دعائك", "sub": "دعاء يسير ينفعهما ولو رحلا", "c": "#6B4423", "file": "لا تنس والديك من دعائك", "k": "بر الوالدين الأم الأب الميت الدعاء الصدقة الجارية", "t": "بر الوالدين", "n": "٧ صفحات"}, {"slug": "zawj", "title": "اختيار الزوج دين وخلق", "sub": "معيار نبوي في قبول الخاطب", "c": "#17603F", "file": "اختيار الزوج دين وخلق", "k": "الزواج الخاطب الخطبة الولي البنت العريس", "t": "اختيار الزوج", "n": "٨ صفحات"}, {"slug": "zawja", "title": "فاظفر بذات الدين", "sub": "كيف يختار الشاب شريكة حياته؟", "c": "#8A2F5C", "file": "اختيار الزوجة", "k": "الزواج اختيار الزوجة الخطوبة الشاب العروس", "t": "اختيار الزوجة", "n": "٧ صفحات"}];
 (function(){
  const st = document.getElementById('dhSt'), all = document.getElementById('dhAll'); if (!st || !all) return;
  const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), N = DURUS.length;
@@ -556,7 +572,9 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
    else { const q = Math.max(0, d), y = 216 - 54 * Math.min(q, 4) + (d < 0 ? -d * W * .95 : 0) + o.y + f * (70 + q * 53); tr = `translate(${(d < 0 ? -d * 34 : 0).toFixed(1)}px,${y.toFixed(1)}px) rotate(${(d < 0 ? -d * 5 : 0).toFixed(2)}deg) scale(${(1 - Math.min(q, 4.6) * .048).toFixed(4)})`; op = cl(5 - d, 0, 1); z = 100 - Math.round(d * 10); o.tx.style.transform = ''; }
    o.el.style.transform = tr; o.el.style.opacity = op.toFixed(3); o.el.style.zIndex = z; o.h.style.opacity = cl(a * (d < 0 && !w ? 0 : 2.2), 0, 1).toFixed(3); o.tx.style.opacity = cl((a - .3) * 2.4, 0, 1).toFixed(3);
    o.g += ((i === press ? 1 : 0) - o.g) * .22; o.el.style.setProperty('--g', o.g.toFixed(2)); }); }
- function kick(){ if (!run){ last = performance.now(); run = requestAnimationFrame(tick); } }
+ const rd = document.getElementById('dhRead'); let shown = -1;
+ function name(){ const c = ((Math.round(PT) % N) + N) % N; if (c === shown) return; shown = c; rd.href = `/durus/${DURUS[c].slug}/`; rd.setAttribute('aria-label', 'اقرأ درس ' + DURUS[c].title); }
+ function kick(){ name(); if (!run){ last = performance.now(); run = requestAnimationFrame(tick); } }
  function tick(n){ let left = Math.min(.05, (n - last) / 1000), live = !!drag; last = n;
   if (RM){ P = PT; fan = 1; pv = fv = 0; S.forEach(o => { o.y = 0; o.v = 0; }); left = 0; }
   while (left > 0){ const k = Math.min(left, .008); left -= k; S.forEach(o => { o.v += ((o.t - o.y) * 260 - o.v * 20) * k; o.y += o.v * k; }); fv += ((ft - fan) * 85 - fv * 14) * k; fan += fv * k; if (!drag){ pv += ((PT - P) * 60 - pv * 13.5) * k; P += pv * k; } }
@@ -570,7 +588,7 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
   o.el.addEventListener('focus', () => { if (o.el.matches(':focus-visible')){ hand(); set(i); } }); o.el.addEventListener('blur', () => set(-1));
   o.el.addEventListener('click', ev => { if (moved){ ev.preventDefault(); return; } if (RM || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; ev.preventDefault(); if (gone) return; press = i; gone = true; aim(); setTimeout(() => { location.href = o.el.href; }, 280); }); });
  // السحب الأفقي يقلب الأوراق، والتمرير الرأسي للصفحة كما هو
- st.addEventListener('pointerdown', ev => { moved = false; if (ev.button || ev.target.closest('button')) return; hand(); drag = { x: ev.clientX, y: ev.clientY, p: P, on: false, id: ev.pointerId, l: ev.clientX, t: ev.timeStamp, v: 0 }; });
+ st.addEventListener('pointerdown', ev => { moved = false; if (ev.button || ev.target.closest('button,#dhRead')) return; hand(); drag = { x: ev.clientX, y: ev.clientY, p: P, on: false, id: ev.pointerId, l: ev.clientX, t: ev.timeStamp, v: 0 }; });
  st.addEventListener('pointermove', ev => { if (!drag || ev.pointerId !== drag.id) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
   if (!drag.on){ if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ drag = null; press = -1; aim(); return; } if (Math.abs(dx) < 9) return; press = -1; drag.on = moved = true; try{ st.setPointerCapture(ev.pointerId) }catch(_){} aim(); }
   const dt = ev.timeStamp - drag.t; if (dt > 0) drag.v = (ev.clientX - drag.l) / dt; drag.l = ev.clientX; drag.t = ev.timeStamp; P = drag.p + dx / (wide.matches ? 230 : 190); PT = P; pv = 0; kick(); });
@@ -579,7 +597,6 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
  ['pointerdown', 'pointerenter'].forEach(k => all.addEventListener(k, ev => { if (k === 'pointerdown' || ev.pointerType === 'mouse'){ all3 = true; aim(); } })); ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => all.addEventListener(k, () => { all3 = false; aim(); }));
  addEventListener('scroll', aim, { passive: true }); addEventListener('resize', aim); addEventListener('pageshow', () => { gone = false; press = -1; aim(); });
  // دورة واحدة هادئة تعرض الدروس كلها، وتتوقف عند أول لمسة
- if (!RM) setInterval(() => { if (touched || !seen || document.hidden || press >= 0 || drag || fan < .95 || turns >= N || document.querySelector('.zs-dr.open')) return; turns++; go(1); }, 2600);
  aim(); fan = ft; draw();
  const norm = s => s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();
  const BK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>';
@@ -587,7 +604,7 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
  const dr = document.createElement('div'); dr.className = 'zs-dr dd'; dr.hidden = true; dr.setAttribute('role','dialog'); dr.setAttribute('aria-modal','true'); dr.setAttribute('aria-labelledby','ddT'); dr.dir = 'rtl';
  dr.innerHTML = `<div class="zs-bd"></div><div class="zs-sheet"><div class="zs-hd"><h3 id="ddT">جميع الدروس<span>(${AD(N)})</span></h3><button class="zs-x" type="button">إغلاق</button></div>
   <div class="dd-f"><input type="search" id="ddQ" placeholder="ابحث عن درس" aria-label="ابحث عن درس" autocomplete="off" enterkeyhint="search"></div>
-  <ul class="dd-g">${DURUS.map(d => `<li style="--c:${d.c}"><a class="im" href="durus/${d.slug}/" aria-label="اقرأ درس ${esc(d.title)}"><img src="durus/${d.slug}/r.webp" alt="${esc(d.title)}" width="1000" height="454" loading="lazy" decoding="async"></a><div class="dd-b"><a class="r" href="durus/${d.slug}/">${BK}اقرأ الدرس</a><a class="d" href="durus/${d.slug}/${d.slug}.pdf" download="${esc(d.file)}.pdf">${DN}حمل الدرس</a></div></li>`).join('')}</ul><p class="dd-n" id="ddN" role="status" hidden>لم نجد درسًا بهذا اللفظ<br>جرب كلمة أخرى</p></div>`;
+  <ul class="dd-g">${DURUS.map(d => `<li style="--c:${d.c}"><a class="im" href="/durus/${d.slug}/" aria-label="اقرأ درس ${esc(d.title)}"><img src="/durus/${d.slug}/r.webp" alt="${esc(d.title)}" width="1000" height="454" loading="lazy" decoding="async"></a><p class="dd-i">${esc(d.title)}<small>${esc(d.t)} · ${d.n}</small></p><div class="dd-b"><a class="r" href="/durus/${d.slug}/">${BK}اقرأ الدرس</a><a class="d" href="/durus/${d.slug}/${d.slug}.pdf" download="${esc(d.file)}.pdf">${DN}حمّل الدرس</a></div></li>`).join('')}</ul><p class="dd-n" id="ddN" role="status" hidden>لم نجد درسًا بهذا اللفظ<br>جرب كلمة أخرى</p></div>`;
  document.body.appendChild(dr);
  const sheet = dr.querySelector('.zs-sheet'), q = dr.querySelector('#ddQ'), li = [...dr.querySelectorAll('.dd-g li')], ul = dr.querySelector('.dd-g'), no = dr.querySelector('#ddN');
  const T = DURUS.map(d => norm(d.title + ' ' + d.sub + ' ' + d.k)); let back = null;
@@ -595,7 +612,7 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
  q.addEventListener('input', find);
  function open(){ back = document.activeElement; q.value = ''; find(); dr.hidden = false; document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => dr.classList.add('open'))); setTimeout(() => dr.querySelector('.zs-x').focus({ preventScroll: true }), 50); }
  function close(){ dr.classList.remove('open'); sheet.style.transform = ''; document.documentElement.style.overflow = ''; setTimeout(() => { dr.hidden = true; }, RM ? 0 : 380); back && back.focus && back.focus({ preventScroll: true }); }
- all.onclick = open; dr.querySelector('.zs-bd').onclick = close; dr.querySelector('.zs-x').onclick = close;
+ all.onclick = ev => { ev.preventDefault(); open(); }; ZADO.durus = open; dr.querySelector('.zs-bd').onclick = close; dr.querySelector('.zs-x').onclick = close;
  addEventListener('keydown', ev => { if (dr.hidden) return; if (ev.key === 'Escape') close(); if (ev.key === 'Tab'){ const f = [...dr.querySelectorAll('button,input,a')].filter(x => x.offsetParent), a = f[0], z = f[f.length - 1]; if (ev.shiftKey && document.activeElement === a){ ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z){ ev.preventDefault(); a.focus(); } } });
  const hd = dr.querySelector('.zs-hd'); let sy = null;
  hd.addEventListener('pointerdown', ev => { if (ev.target.closest('.zs-x')) return; sy = ev.clientY; sheet.style.transition = 'none'; try{ hd.setPointerCapture(ev.pointerId) }catch(_){} });
@@ -603,7 +620,24 @@ const DURUS = [{"slug": "ribat", "title": "فذلكم الرباط", "sub": "ث�
  const up = ev => { if (sy === null) return; const d = ev.clientY - sy; sy = null; sheet.style.transition = ''; if (d > 90) close(); else sheet.style.transform = ''; };
  hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
 })();
+/* أزرار الأقسام تفتح القوائم في مكانها، وزر الرجوع في الجوال يغلق القائمة ولا يخرج من الموقع */
+document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { const f = ZADO[a.dataset.open]; if (!f) return; e.preventDefault(); f(); }));
+(function(){
+ const D = [...document.querySelectorAll('.zs-dr')]; let on = false;
+ const mo = new MutationObserver(() => { const now = D.some(d => d.classList.contains('open')); if (now === on) return; on = now;
+  if (now) { if (!(history.state && history.state.q)) history.pushState({ q: 1 }, ''); } else if (history.state && history.state.q) history.back(); });
+ D.forEach(d => mo.observe(d, { attributes: true, attributeFilter: ['class'] }));
+ addEventListener('popstate', () => { D.forEach(d => { if (d.classList.contains('open')) d.querySelector('.zs-x').click(); }); });
+})();
+/* شارك الموقع */
+document.getElementById('share').onclick = async function(){
+ const u = 'https://hameed9507.github.io/', t = 'زاد المسلم والمسلمة\nابدأ بما يهمك ولو بدقائق', l = this.querySelector('span');
+ if (navigator.share) { try { await navigator.share({ text: t + '\n', url: u }); } catch (e) {} return; }
+ try { await navigator.clipboard.writeText(t + '\n' + u); l.textContent = 'نُسخ الرابط'; } catch (e) { l.textContent = 'تعذر النسخ'; }
+ setTimeout(() => { l.textContent = 'شارك الموقع'; }, 2200);
+};
 </script>
+<script src="/mawduat/fahras.js?v=20261231" defer></script>
 <script src="/tathbit/tathbit.js" defer></script>
 </body>
 </html>
