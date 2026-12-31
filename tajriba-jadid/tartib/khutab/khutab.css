@@ -69,3 +69,13 @@
 @media(max-width:389px) and (min-width:320px){.kh-a>*{font-size:17px;gap:6px}.kh-f .pill{font-size:16px}.kh-n{gap:9px}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kh-in{filter:brightness(.86)}}:root[data-theme=dark] .kh-in{filter:brightness(.86)}
 @media(prefers-reduced-motion:reduce){.kh *{transition:none!important}}
+/* مقاسات متزنة لصفحة الخطب: خط واضح دون مبالغة */
+.kh-p h1{font-size:clamp(30px,8vw,38px)}.kh-p h1 img{width:42px;height:42px}.kh-p h1+.in{font-size:16px;margin-top:6px}.kh-p .home{font-size:19px}
+.kh-p .kh-a{gap:9px}.kh-p .kh-a>*{min-height:44px;font-size:15.5px;font-weight:700;gap:7px;padding-top:3px;border-width:1px}.kh-p .kh-a svg{width:17px;height:17px;margin-top:-3px}
+.kh-p #khutab .kh-a{max-width:340px;margin-inline:auto}.kh-p .kh-ar{width:44px;height:44px}.kh-p .kh-ar svg{width:18px;height:18px}
+.kh-p .kh-q{height:50px;border-width:1.5px}.kh-p .kh-q input{font-size:16.5px;font-weight:500}.kh-p .kh-q svg{width:19px;height:19px}
+.kh-p .kh-f .pill{min-height:44px;font-size:15.5px;font-weight:700}.kh-p .kh-lb{font-size:15px}.kh-p .kh-s h2{font-size:18px;font-weight:700}.kh-p .kh-s span{font-size:14.5px;font-weight:500}.kh-p .kh-s .kh-x{min-height:44px;font-size:15px;font-weight:700}
+.kh-p .kh-ul{gap:13px}.kh-p .kh-ul li{border-top-width:4px;border-radius:18px;padding:11px 15px 15px;box-shadow:0 3px 12px rgba(60,30,10,.06)}
+.kh-p .kh-ul h3{font-size:23px;line-height:1.55}.kh-p .kh-ul p:not(.kh-say){font-size:14.5px;font-weight:500;gap:10px;margin:1px 0 11px}.kh-p .kh-ul em{font-size:13.5px;font-weight:700;padding:6px 12px 4px}.kh-p .kh-ul p svg{width:16px;height:16px}
+.kh-p .kh-l b{font-size:20px}.kh-p .kh-l small{font-size:14.5px}.kh-p .kh-l button{min-height:52px}.kh-p .kh-no p{font-size:17px}
+@media(max-width:319px){.kh-p .kh-ul h3{font-size:21px}}
