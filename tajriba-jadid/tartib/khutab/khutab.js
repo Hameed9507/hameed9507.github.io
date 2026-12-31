@@ -41,7 +41,7 @@
   /* ===== حامل الخطبة: أوراق الخطب ترتفع خلفه وتدور، وطول الصفحة ثابت مهما زاد العدد ===== */
   function home(L) {
     var s = document.getElementById('khutab'); if (!s) return; s.hidden = !L.length; if (!L.length) return;
-    var N = L.length, FH = 152, CAP = Math.max(0, Math.min(4, N - 1));
+    var N = L.length, FH = 134, CAP = Math.max(0, Math.min(4, N - 1));
     s.className = 'dh kh'; s.setAttribute('aria-label', 'خطب الجمعة');
     s.innerHTML = (sample ? NOTE : '') + '<button type="button" class="kh-all" aria-haspopup="dialog">' + GR + '<span>جميع الخطب (' + AD(N) + ')</span></button>' +
       '<div class="kh-st"><div class="kh-in"><div class="kh-fan">' + L.map(function (k, i) { return '<button type="button" class="kh-up" data-u="' + i + '" style="--c:' + TOPICS[k.topic][1] + '" aria-label="ضع على الحامل ' + esc(k.title) + '"><b>' + esc(k.title) + '</b></button>'; }).join('') + '</div><img src="' + ROOT + 'hamil.webp' + VER + '" alt="" width="1320" height="1200" decoding="async" draggable="false"><div class="kh-b">' +
@@ -60,7 +60,7 @@
     var off = function (i) { var d = (((i - P) % N) + N) % N; return d > N - 1 ? d - N : d; };
     function draw() {
       U.forEach(function (o, i) {
-        var d = off(i), vis = d > .01 && d < CAP + .98, q = Math.min(d, CAP + .4), y = d < 1 ? 62 - 88 * d : -26 - 40 * (q - 1);
+        var d = off(i), vis = d > .01 && d < CAP + .98, q = Math.min(d, CAP), y = d < 1 ? 62 - 84 * d : -22 - 36 * (q - 1);
         o.el.style.visibility = vis ? '' : 'hidden'; o.el.tabIndex = vis && d > .5 && d < CAP + .5 ? 0 : -1; if (!vis) return;
         y = 62 + (y - 62) * fan + o.y;
         o.el.style.transform = 'translateY(' + y.toFixed(1) + 'px) scale(' + (1 - Math.max(0, q - 1) * .045).toFixed(4) + ')'; o.el.style.opacity = Math.max(0, Math.min(1, CAP + 1 - d)).toFixed(3); o.el.style.zIndex = 100 - Math.round(d * 10);
