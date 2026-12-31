@@ -1,11 +1,18 @@
 /* خطب الجمعة: ملف واحد لقسم الرئيسية ولصفحة «جميع الخطب»
    لإضافة خطبة: سطر في أول KHUTAB، ومجلد /khutab/<slug>/ فيه صفحة القراءة وملفان:
-   <slug>.pdf نسخة الجوال، و<slug>-a4.pdf ورقة A4 بوجهين
-   مثال السطر: {slug:'...', title:'...', topic:'usra', min:12, k:'كلمات للبحث'}
+   <slug>.pdf نسخة الجوال، و<slug>-a4.pdf نسخة الطباعة A4
+   مثال السطر: {slug:'...', title:'...', topic:'iman أو usra أو akhlaq أو mawasim', min:12, k:'كلمات للبحث'}
    القسم مخفي في الموقع المنشور ما دامت KHUTAB فارغة. والعينة تظهر في نسخة التجربة وحدها */
 (function () {
-  var KHUTAB = [];
-  var TOPICS = { usra: ['الأسرة', '#A8482A'], salah: ['الصلاة', '#0C5C66'], akhlaq: ['الأخلاق', '#4A5C1E'], mawasim: ['المواسم', '#7A2B4B'] };
+  var KHUTAB = [
+    {"slug": "hatta-takuna-saida", "title": "حتى تكون سعيدًا", "topic": "iman", "min": 15, "k": "سعادة طمأنينة هم حزن قلق ضيق قناعة صبر رضا مقارنة ديون صلاة قرآن"},
+    {"slug": "muharramat", "title": "محرمات استهان بها كثير من الناس", "topic": "akhlaq", "min": 15, "k": "محرمات ذنوب معاصي تمائم عرافين أبراج غش مجاهرة أذى فخر أنساب طلاق كلاب توبة طمأنينة الصلاة"},
+    {"slug": "madakhil-alshaytan", "title": "مداخل الشيطان وحصون المؤمن", "topic": "iman", "min": 14, "k": "شيطان إبليس وسوسة شبهات شهوات غضب تسويف أذكار تحصين معوذات رؤيا"},
+    {"slug": "hamasat-lilshabab", "title": "همسات للشباب", "topic": "usra", "min": 14, "k": "شباب أبناء والدين بر صلاة أصحاب جوال نظر زواج تدخين مستقبل تربية"},
+    {"slug": "utruk-almakan", "title": "اترك المكان أجمل مما وجدته", "topic": "akhlaq", "min": 14, "k": "بيئة نظافة بر رحلات تخييم شجر احتطاب صيد أذى الطريق سيول نار أمطار"},
+    {"slug": "alghanima-albarida", "title": "الغنيمة الباردة", "topic": "mawasim", "min": 12, "k": "شتاء برد صيام قيام ليل فجر وضوء حمى مرض صدقة محتاج"}
+  ];
+  var TOPICS = { iman: ['الإيمان', '#0C5C66'], usra: ['الأسرة', '#A8482A'], akhlaq: ['الأخلاق', '#4A5C1E'], mawasim: ['المواسم', '#7A2B4B'] };
   var trial = /\/tajriba/.test(location.pathname), sample = !KHUTAB.length && trial;
   var DATA = sample ? [['الأولى', 'usra', 12], ['الثانية', 'salah', 14], ['الثالثة', 'akhlaq', 9], ['الرابعة', 'mawasim', 13], ['الخامسة', 'usra', 11], ['السادسة', 'salah', 17]].map(function (a) { return { title: 'عنوان الخطبة ' + a[0], topic: a[1], min: a[2] }; }) : KHUTAB;
   var SRC = document.currentScript.src, VER = (SRC.match(/\?.*$/) || [''])[0], ROOT = SRC.replace(/[^\/]*$/, ''), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,13 +23,13 @@
   var sv = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var BK = sv('<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/>'), DN = sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 2.6), GR = sv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'), CK = sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'), AR = function (d) { return sv('<path d="' + d + '"/>', 2.8); };
   var NOTE = '<p class="kh-smp">عينة للتجربة وعناوينها مؤقتة</p>';
-  var url = function (k) { return '/khutab/' + k.slug + '/'; };
+  var url = function (k) { return ROOT + k.slug + '/'; };
   /* زرا القراءة والتحميل، والتحميل يعرض النسختين */
   function acts(k) {
     var n = ' aria-label="اقرأ ' + esc(k.title) + '"', m = ' aria-label="حمّل ' + esc(k.title) + '"';
     return '<div class="kh-a">' + (k.slug ? '<a class="r" href="' + url(k) + '"' + n + '>' : '<button type="button" class="r" data-smp' + n + '>') + BK + 'اقرأ الخطبة' + (k.slug ? '</a>' : '</button>') +
       '<button type="button" class="d" data-dl aria-expanded="false"' + m + '>' + DN + 'حمّل الخطبة</button></div><div class="kh-dl" hidden>' +
-      [['', 'للقراءة من الجوال'], ['-a4', 'للطباعة في ورقة بوجهين']].map(function (v) { return k.slug ? '<a href="' + url(k) + k.slug + v[0] + '.pdf" download="' + esc(k.title) + (v[0] ? ' للطباعة' : '') + '.pdf">' + v[1] + '</a>' : '<button type="button" data-smp>' + v[1] + '</button>'; }).join('') + '</div><p class="kh-say" role="status"></p>';
+      [['', 'للقراءة من الجوال'], ['-a4', 'للطباعة على ورق A4']].map(function (v) { return k.slug ? '<a href="' + url(k) + k.slug + v[0] + '.pdf" download="' + esc(k.title) + (v[0] ? ' للطباعة' : '') + '.pdf">' + v[1] + '</a>' : '<button type="button" data-smp>' + v[1] + '</button>'; }).join('') + '</div><p class="kh-say" role="status"></p>';
   }
   function wire(host) {
     host.addEventListener('click', function (e) {

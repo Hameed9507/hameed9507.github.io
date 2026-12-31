@@ -1,0 +1,4 @@
+(function(){var r=document.documentElement,S=[.88,1,1.14,1.3,1.48],i=1;try{var v=+localStorage.getItem('khutab-khat');if(v>=0&&v<S.length&&localStorage.getItem('khutab-khat')!==null)i=v}catch(e){}
+var b=document.querySelectorAll('.fz button');function set(){r.style.setProperty('--z',S[i]);b[0].disabled=i===S.length-1;b[1].disabled=i===0}set();
+b.forEach(function(x,n){x.onclick=function(){var m=[].find.call(document.querySelectorAll('.s p,.s blockquote'),function(e){return e.getBoundingClientRect().bottom>70}),y=m?m.getBoundingClientRect().top:0;i=Math.max(0,Math.min(S.length-1,i+(n?-1:1)));set();if(m)scrollBy({top:m.getBoundingClientRect().top-y,behavior:'instant'});try{localStorage.setItem('khutab-khat',i)}catch(e){}}});
+var u=document.querySelector('.up'),f=function(){u.classList.toggle('off',scrollY<900)};addEventListener('scroll',f,{passive:true});f()})();
