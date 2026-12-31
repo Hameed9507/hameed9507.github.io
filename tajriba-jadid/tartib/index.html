@@ -326,7 +326,7 @@ footer{padding:26px 16px 40px}
 /* أعلى الصفحة: هادئ، والأسئلة تنفتح عند لمس البحث */
 .qs{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .3s cubic-bezier(.3,.7,.3,1),opacity .25s,visibility .3s}.qs.on{grid-template-rows:1fr;visibility:visible;opacity:1}.qs[hidden]{display:none}
 .qs>div{overflow:hidden;min-height:0}.qs p{margin:0;padding:12px 0 0;text-align:center;font-weight:700;font-size:16px;line-height:1.5;color:var(--soft)}.qs .q4{margin:8px 0 0;padding:0 2px 2px}.qs .q4 .pill{background:var(--card)}
-a.pill.tsf{display:flex;width:max-content;margin:16px auto 0;background:transparent;font-size:16.5px}main>.sites{margin-top:26px}.bh-l{cursor:pointer}
+a.pill.tsf{display:flex;width:max-content;min-height:56px;margin:16px auto 0;padding:3px 26px 0 24px;gap:12px;background:light-dark(#FFFBF4,#33271E);border:2px solid light-dark(#D9A877,#8A6A4A);box-shadow:0 5px 14px rgba(60,30,10,.10);font:900 19px/1.3 Tajawal,sans-serif}.tsf svg{width:27px!important;height:27px!important}main>.sites{margin-top:26px}.bh-l{cursor:pointer}
 @media(min-width:700px){.qs p{padding-top:14px}}
 @media(prefers-reduced-motion:reduce){.qs{transition:none}}
 </style>
@@ -348,7 +348,7 @@ a.pill.tsf{display:flex;width:max-content;margin:16px auto 0;background:transpar
 <main>
  <div data-bahth="/"></div>
  <div class="qs" data-quick><div><p>قد تبحث عن</p><nav class="q4" aria-label="أسئلة شائعة"><a class="pill" href="/arihna/tahara/sifat-wudu/">كيف أتوضأ؟</a><a class="pill" href="/arihna/sahw/">سهوت في صلاتي</a><a class="pill" href="/ayyam/4/"><span>ما الذي</span> <span>يفسد الصيام؟</span></a><a class="pill" href="/mawduat/#zawaj" role="button" data-many="durus-zawj durus-zawja" data-title="كيف أختار شريك حياتي؟"><span>كيف أختار</span> <span>شريك حياتي؟</span></a></nav></div></div>
- <a class="pill allb tsf" href="/mawduat/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>تصفح الموضوعات</a>
+ <a class="pill allb tsf" href="/mawduat/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="13" y="2" width="9" height="9" rx="2.6" style="fill:light-dark(#2D5A40,#6FB089)"/><rect x="2" y="2" width="9" height="9" rx="2.6" style="fill:light-dark(#C05A30,#E58A60)"/><rect x="13" y="13" width="9" height="9" rx="2.6" style="fill:light-dark(#6A2F7A,#B78AD0)"/><rect x="2" y="13" width="9" height="9" rx="2.6" style="fill:light-dark(#1F62B5,#7DB2FF)"/></svg>تصفح الموضوعات</a>
  <ul class="sites" id="sites">
  <li><a class="site" href="/usul/" style="--c:light-dark(#2D4634,#4A7256)">
    <span class="thumb low"><img src="/suwar/usul.jpg" alt="" width="540" height="960" decoding="async"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#EBCF9E"/></linearGradient></defs>
