@@ -120,7 +120,7 @@ const MSG=`كلمات نقولها بعد كل صلاة مفروضة
 https://hameed9507.github.io/kutub/musalla/
 
 اقرأه ثم أرسله إلى من تحب
-فالدال على الخير له مثل أجر فاعله`;
+فالدال على الخير كفاعله 🌹`;
 const say=m=>{const o=document.getElementById("toast");o.textContent=m;o.classList.add("on");clearTimeout(say.k);say.k=setTimeout(()=>o.classList.remove("on"),2400)};
 document.getElementById("shr").onclick=async()=>{try{if(navigator.share){await navigator.share({text:MSG});return}await navigator.clipboard.writeText(MSG);say("نُسخت الرسالة مع الرابط")}catch(e){}};
 </script>
