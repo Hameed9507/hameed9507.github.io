@@ -98,26 +98,28 @@ footer{text-align:center;padding:30px 16px 44px}
 <footer><p class="credit">إعداد: حميد بن علي هزازي</p></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const MSG=`سلّمت من صلاتك
-ثم قلت أستغفر الله
-فلماذا تستغفر وقد أديت عبادة؟
+const MSG=`كلمات نقولها بعد كل صلاة مفروضة
+فهل نعرف معناها؟ 🤍
 
-وتقول «ولا ينفع ذا الجَدّ منك الجَدّ»
-فما الجَدّ المقصود هنا؟
+لماذا نستغفر الله بعد الصلاة؟
 
-كلمات تقولها بعد الصلوات الخمس
-فهل تعرف معناها؟
+وما معنى «اللهم لا مانع لما أعطيت»؟
 
-كتاب مصور سهل القراءة 📖
-تجد فيه معنى كل ذكر
-وموقفا من يومك
-وما يعينك ليحضر قلبك 🤍
+وماذا يعني «ولا ينفع ذا الجَدّ منك الجَدّ»؟
 
-اقرأه من جوالك أو حمّله ⤵︎
+وما معنى «لا حول ولا قوة إلا بالله»؟
+
+ستجد الجواب في هذا الكتاب
+📖 قبل أن تقوم من مصلاك
+معاني ما تقوله بعد صلاتك
+
+كتاب مصور سهل القراءة
+يشرح لك معنى كل ذكر بكلمات واضحة
+وفي آخره اختبر نفسك ✏️
 
 https://hameed9507.github.io/kutub/musalla/
 
-وأرسله إلى أهلك ومن تحب
+اقرأه ثم أرسله إلى من تحب
 فالدال على الخير له مثل أجر فاعله`;
 const say=m=>{const o=document.getElementById("toast");o.textContent=m;o.classList.add("on");clearTimeout(say.k);say.k=setTimeout(()=>o.classList.remove("on"),2400)};
 document.getElementById("shr").onclick=async()=>{try{if(navigator.share){await navigator.share({text:MSG});return}await navigator.clipboard.writeText(MSG);say("نُسخت الرسالة مع الرابط")}catch(e){}};
