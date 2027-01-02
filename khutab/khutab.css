@@ -121,3 +121,6 @@
 @supports(height:1svh){.kh .kh-st{--w:calc((100svh - 268px - var(--bn,0px))*.859)}}
 .kh-p #khutab{margin-inline:calc(-1*max(5vw,16px))}.kh-p #khutab .kh-c{padding-inline:max(5vw,16px)}
 @media(min-width:700px){.kh-p #khutab{margin-inline:0}}
+
+/* أزرار المشاركة */
+.kh-sr{margin-top:9px!important}.kd-p .kh-sr{margin-top:-5px!important}.kh-p .kh-shp{max-width:380px;margin:26px auto 0}

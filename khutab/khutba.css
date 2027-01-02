@@ -26,3 +26,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(min-width:700px){main{gap:15px;padding:20px 22px 110px}.s{padding:20px 30px 24px}.c{padding:13px 22px 17px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.bar,.dl,.nx,.up,.tj{display:none!important}}
+/* المشاركة */
+.dl{display:flex;flex-wrap:wrap;gap:9px}.dl a{min-width:0}.dl button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:inherit;font:700 15.5px/1.6 KN,"Noto Naskh Arabic",serif;padding:1px 16px 4px;cursor:pointer}.dl a{padding-inline:16px}
+.rs{background:light-dark(var(--b),#1C2735)}

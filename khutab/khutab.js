@@ -4,6 +4,7 @@
    القسم مخفي في الموقع المنشور ما دامت KHUTAB فارغة. والعينة تظهر في نسخة التجربة وحدها */
 (function () {
   var KHUTAB = [
+    {"slug": "risalat-walad", "title": "رسالة من ولد إلى والده", "topic": "usra", "min": 14, "k": "أب والد ولد ابن بنت أبناء تربية فجر دخان تدخين جوال غضب زوجة أم عمرة بر الوالدين غربة"},
     {"slug": "hatta-takuna-saida", "title": "حتى تكون سعيدًا", "topic": "iman", "min": 15, "k": "سعادة طمأنينة هم حزن قلق ضيق قناعة صبر رضا مقارنة ديون صلاة قرآن"},
     {"slug": "muharramat", "title": "محرمات استهان بها كثير من الناس", "topic": "akhlaq", "min": 15, "k": "محرمات ذنوب معاصي تمائم عرافين أبراج غش مجاهرة أذى فخر أنساب طلاق كلاب توبة طمأنينة الصلاة"},
     {"slug": "madakhil-alshaytan", "title": "مداخل الشيطان وحصون المؤمن", "topic": "iman", "min": 14, "k": "شيطان إبليس وسوسة شبهات شهوات غضب تسويف أذكار تحصين معوذات رؤيا"},
@@ -21,15 +22,25 @@
   var norm = function (s) { return s.replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').toLowerCase(); };
   var sv = function (p, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var BK = sv('<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/>'), DN = sv('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 2.6), GR = sv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'), CK = sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'), AR = function (d) { return sv('<path d="' + d + '"/>', 2.8); };
+  var SHR = sv('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.400 10.700l7.200-4.300M8.400 13.300l7.200 4.300"/>');
   var NOTE = '<p class="kh-smp">عينة للتجربة وعناوينها مؤقتة</p>';
   var url = function (k) { return ROOT + k.slug + '/'; };
   /* زرا القراءة والتحميل */
   function acts(k) {
     var n = ' aria-label="اقرأ ' + esc(k.title) + '"', m = ' aria-label="حمّل ' + esc(k.title) + '"';
     return '<div class="kh-a">' + (k.slug ? '<a class="r" href="' + url(k) + '"' + n + '>' : '<button type="button" class="r" data-smp' + n + '>') + BK + 'اقرأ الخطبة' + (k.slug ? '</a>' : '</button>') +
-      (k.slug ? '<a class="d" href="' + url(k) + k.slug + '.pdf" download="' + esc(k.title) + '.pdf"' + m + '>' : '<button type="button" class="d" data-smp' + m + '>') + DN + 'حمّل الخطبة' + (k.slug ? '</a>' : '</button>') + '</div><p class="kh-say" role="status"></p>';
+      (k.slug ? '<a class="d" href="' + url(k) + k.slug + '.pdf" download="' + esc(k.title) + '.pdf"' + m + '>' : '<button type="button" class="d" data-smp' + m + '>') + DN + 'حمّل الخطبة' + (k.slug ? '</a>' : '</button>') + '</div>' + (k.slug ? '<div class="kh-a kh-sr"><button type="button" data-sh="' + k.slug + '" aria-label="شارك ' + esc(k.title) + '">' + SHR + '<span>شارك الخطبة</span></button></div>' : '') + '<p class="kh-say" role="status"></p>';
   }
+  /* المشاركة: قائمة الجوال إن وجدت، وإلا يُنسخ الرابط */
+  function send(t, u, b) {
+    if (navigator.share) { navigator.share({ text: t + '\n', url: u }).catch(function () {}); return; }
+    var l = b.querySelector('span'), o = l.dataset.o || (l.dataset.o = l.textContent), say = function (m) { l.textContent = m; clearTimeout(b._t); b._t = setTimeout(function () { l.textContent = o; }, 2200); };
+    if (!navigator.clipboard) return say('تعذر النسخ'); navigator.clipboard.writeText(t + '\n' + u).then(function () { say('نُسخ الرابط'); }, function () { say('تعذر النسخ'); });
+  }
+  var SITE = 'https://hameed9507.github.io/';
+  [].forEach.call(document.querySelectorAll('[data-shp]'), function (b) { b.onclick = function () { if (b.dataset.shp === 'khutab') send('خطب الجمعة\nخطب مكتوبة جاهزة للخطيب', SITE + 'khutab/', b); else send('زاد المسلم والمسلمة\nتعلم اليوم ما تحتاجه كل يوم', SITE, b); }; });
   function wire(host) {
+    host.addEventListener('click', function (e) { var b = e.target.closest('[data-sh]'); if (!b) return; var k = DATA.filter(function (x) { return x.slug === b.dataset.sh; })[0]; send('خطبة جمعة: ' + k.title, SITE + 'khutab/' + k.slug + '/', b); });
     host.addEventListener('click', function (e) {
       var s = e.target.closest('[data-smp]');
       if (s) { e.preventDefault(); var t = s.closest('.kh-c,li') || host; t = t.querySelector('.kh-say') || host.querySelector('.kh-say'); t.textContent = 'هذه عينة ولم تُنشر الخطبة بعد'; clearTimeout(t._t); t._t = setTimeout(function () { t.textContent = ''; }, 3200); }
